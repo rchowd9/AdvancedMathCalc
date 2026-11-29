@@ -543,3 +543,8 @@ function galoisField(p) {
             `(a*b) mod ${p}`
     };
 }
+
+function matrixGroup
+{
+    
+}
