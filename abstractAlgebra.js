@@ -546,5 +546,10 @@ function galoisField(p) {
 
 function matrixGroup
 {
-    
+
+}
+
+function specialLinearGroup
+{
+
 }
