@@ -382,9 +382,19 @@ function symmetryGroup(n) {
     };
 }
 
-function rotationGroup
-{
-    
+function rotationGroup(n) {
+
+    const rotations = [];
+
+    for (let i = 0; i < n; i++) {
+        rotations.push(`r^${i}`);
+    }
+
+    return {
+        group: `C${n}`,
+        order: n,
+        elements: rotations
+    };
 }
 
 function improperSymmetry
