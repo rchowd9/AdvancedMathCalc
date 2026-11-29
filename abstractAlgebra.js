@@ -370,3 +370,8 @@ function corollary(
         derived: true
     };
 }
+
+function symmetryGroup
+{
+    
+}
