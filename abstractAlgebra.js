@@ -583,3 +583,8 @@ function abstractCyclicGroup
 {
 
 }
+
+function dihedralGroup
+{
+
+}
