@@ -603,9 +603,25 @@ function automorphism(
     };
 }
 
-function generalLinearGroup
-{
+// =======================================
+// General Linear Group GL(n)
+// det(A) ≠ 0
+// =======================================
 
+function generalLinearGroup(matrix) {
+
+    const determinant =
+        math.det(matrix);
+
+    return {
+        determinant,
+        invertible:
+            Math.abs(determinant) >
+            1e-10,
+        inGL:
+            Math.abs(determinant) >
+            1e-10
+    };
 }
 
 // =======================================
