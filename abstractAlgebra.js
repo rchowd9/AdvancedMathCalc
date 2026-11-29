@@ -415,3 +415,8 @@ function congruenceClass
 {
     
 }
+
+function galoisField
+{
+    
+}
