@@ -563,3 +563,8 @@ function generalLinearGroup
 {
 
 }
+
+function unitaryGroup
+{
+
+}
