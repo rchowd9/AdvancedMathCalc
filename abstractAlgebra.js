@@ -553,3 +553,8 @@ function specialLinearGroup
 {
 
 }
+
+function automorphism
+{
+
+}
