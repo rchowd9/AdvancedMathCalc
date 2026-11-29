@@ -544,9 +544,21 @@ function galoisField(p) {
     };
 }
 
-function matrixGroup
-{
+// =======================================
+// Matrix Group
+// Set of invertible matrices
+// =======================================
 
+function matrixGroup(matrices) {
+
+    return {
+        matrices,
+        count: matrices.length,
+        invertibleMatrices:
+            matrices.filter(m =>
+                Math.abs(math.det(m)) > 1e-10
+            )
+    };
 }
 
 // =======================================
