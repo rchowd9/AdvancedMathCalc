@@ -390,3 +390,8 @@ function isomorphism
 {
     
 }
+
+function icosahedralGroup
+{
+    
+}
