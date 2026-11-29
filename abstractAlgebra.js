@@ -608,9 +608,38 @@ function generalLinearGroup
 
 }
 
-function unitaryGroup
-{
+// =======================================
+// Unitary Group U(n)
+// A*A = I
+// =======================================
 
+function unitaryGroup(matrix) {
+
+    const conjugateTranspose =
+        math.conj(
+            math.transpose(matrix)
+        );
+
+    const product =
+        math.multiply(
+            conjugateTranspose,
+            matrix
+        );
+
+    const identity =
+        math.identity(
+            matrix.length
+        );
+
+    const isUnitary =
+        math.deepEqual(
+            product,
+            identity
+        );
+
+    return {
+        unitary: isUnitary
+    };
 }
 
 function abstractGroup
