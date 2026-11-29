@@ -525,7 +525,21 @@ function congruenceClass(
     return values;
 }
 
-function galoisField
-{
-    
+function galoisField(p) {
+
+    const elements = [];
+
+    for (let i = 0; i < p; i++) {
+        elements.push(i);
+    }
+
+    return {
+        field: `GF(${p})`,
+        order: p,
+        elements,
+        addition:
+            `(a+b) mod ${p}`,
+        multiplication:
+            `(a*b) mod ${p}`
+    };
 }
