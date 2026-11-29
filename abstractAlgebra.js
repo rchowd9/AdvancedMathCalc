@@ -678,9 +678,56 @@ function dihedralGroup
 
 }
 
-function ring 
-{
+// ===================*===================
+// Ring
+// =======================================
 
+function ring(
+    set,
+    add,
+    multiply
+) {
+
+    let additiveClosed =
+        true;
+
+    let multiplicativeClosed =
+        true;
+
+    for (const a of set) {
+
+        for (const b of set) {
+
+            if (
+                !set.includes(
+                    add(a,b)
+                )
+            ) {
+
+                additiveClosed = false;
+            }
+
+            if (
+                !set.includes(
+                    multiply(a,b)
+                )
+            ) {
+
+                multiplicativeClosed = false;
+            }
+        }
+    }
+
+    return {
+
+        additiveClosed,
+
+        multiplicativeClosed,
+
+        ring:
+            additiveClosed &&
+            multiplicativeClosed
+    };
 }
 
 // =======================================
