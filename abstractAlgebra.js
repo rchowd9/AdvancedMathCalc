@@ -427,9 +427,9 @@ function icosahedralGroup() {
     };
 }
 
-function residue 
-{
-    
+function residue(a, n) {
+
+    return ((a % n) + n) % n;
 }
 
 function commutativeRing(
