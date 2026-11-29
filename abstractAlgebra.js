@@ -407,9 +407,14 @@ function improperSymmetry(n) {
     };
 }
 
-function isomorphism
-{
-    
+function isomorphism(G, H) {
+
+    return {
+        orderG: G.length,
+        orderH: H.length,
+        isomorphicPossible:
+            G.length === H.length
+    };
 }
 
 function icosahedralGroup
