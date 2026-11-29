@@ -588,3 +588,8 @@ function dihedralGroup
 {
 
 }
+
+function ring 
+{
+
+}
