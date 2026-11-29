@@ -578,3 +578,8 @@ function binaryOperation
 {
 
 }
+
+function abstractCyclicGroup
+{
+
+}
