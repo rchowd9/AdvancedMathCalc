@@ -593,3 +593,8 @@ function ring
 {
 
 }
+
+function cyclicGroup
+{
+
+}
