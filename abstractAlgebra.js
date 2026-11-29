@@ -380,3 +380,8 @@ function rotationGroup
 {
     
 }
+
+function improperSymmetry
+{
+    
+}
