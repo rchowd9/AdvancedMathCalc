@@ -658,9 +658,36 @@ function unitaryGroup(matrix) {
     };
 }
 
-function abstractGroup
-{
+// =======================================
+// Abstract Group
+// =======================================
 
+function abstractGroup(
+    set,
+    operation
+) {
+
+    let closed = true;
+
+    for (const a of set) {
+
+        for (const b of set) {
+
+            if (
+                !set.includes(
+                    operation(a,b)
+                )
+            ) {
+
+                closed = false;
+            }
+        }
+    }
+
+    return {
+        elements: set,
+        closed
+    };
 }
 
 function binaryOperation
