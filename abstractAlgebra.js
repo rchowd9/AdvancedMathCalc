@@ -375,3 +375,8 @@ function symmetryGroup
 {
     
 }
+
+function rotationGroup
+{
+    
+}
