@@ -573,3 +573,8 @@ function abstractGroup
 {
 
 }
+
+function binaryOperation
+{
+
+}
