@@ -395,3 +395,8 @@ function icosahedralGroup
 {
     
 }
+
+function residue 
+{
+    
+}
