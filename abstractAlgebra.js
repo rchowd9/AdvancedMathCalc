@@ -458,9 +458,49 @@ function commutativeRing(
     };
 }
 
-function field 
-{
-    
+function field(
+    set,
+    add,
+    multiply
+) {
+
+    const hasZero =
+        set.includes(0);
+
+    let inverses = true;
+
+    for (const a of set) {
+
+        if (a === 0) {
+            continue;
+        }
+
+        let found = false;
+
+        for (const b of set) {
+
+            if (
+                multiply(a,b) === 1
+            ) {
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+
+            inverses = false;
+            break;
+        }
+    }
+
+    return {
+        hasZero,
+        multiplicativeInverses:
+            inverses,
+        field:
+            hasZero && inverses
+    };
 }
 
 function congruenceClass
