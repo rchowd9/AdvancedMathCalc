@@ -558,3 +558,8 @@ function automorphism
 {
 
 }
+
+function generalLinearGroup
+{
+
+}
