@@ -400,3 +400,8 @@ function residue
 {
     
 }
+
+function commutativeRing
+{
+    
+}
