@@ -385,3 +385,8 @@ function improperSymmetry
 {
     
 }
+
+function isomorphism
+{
+    
+}
