@@ -417,9 +417,14 @@ function isomorphism(G, H) {
     };
 }
 
-function icosahedralGroup
-{
-    
+function icosahedralGroup() {
+
+    return {
+        name: "Icosahedral Group",
+        notation: "Ih",
+        rotationalOrder: 60,
+        fullOrder: 120
+    };
 }
 
 function residue 
