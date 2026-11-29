@@ -568,3 +568,8 @@ function unitaryGroup
 {
 
 }
+
+function abstractGroup
+{
+
+}
