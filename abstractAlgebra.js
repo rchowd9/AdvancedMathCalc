@@ -397,9 +397,14 @@ function rotationGroup(n) {
     };
 }
 
-function improperSymmetry
-{
-    
+function improperSymmetry(n) {
+
+    return {
+        operation: `S${n}`,
+        description:
+            "Rotation followed by reflection.",
+        order: n
+    };
 }
 
 function isomorphism
