@@ -683,8 +683,30 @@ function ring
 
 }
 
-function cyclicGroup
-{
+// =======================================
+// Cyclic Group
+// Zn under addition mod n
+// =======================================
 
+function cyclicGroup(n) {
+
+    const elements = [];
+
+    for (
+        let i = 0;
+        i < n;
+        i++
+    ) {
+
+        elements.push(i);
+    }
+
+    return {
+
+        order: n,
+
+        generator: 1,
+
+        elements
+    };
 }
-
