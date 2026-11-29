@@ -503,9 +503,26 @@ function field(
     };
 }
 
-function congruenceClass
-{
-    
+function congruenceClass(
+    a,
+    n,
+    limit = 50
+) {
+
+    const values = [];
+
+    for (
+        let k = -limit;
+        k <= limit;
+        k++
+    ) {
+
+        values.push(
+            a + k * n
+        );
+    }
+
+    return values;
 }
 
 function galoisField
