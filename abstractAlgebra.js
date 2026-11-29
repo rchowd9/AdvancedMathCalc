@@ -371,9 +371,15 @@ function corollary(
     };
 }
 
-function symmetryGroup
-{
-    
+function symmetryGroup(n) {
+
+    return {
+        polygonSides: n,
+        group: `D${n}`,
+        rotations: n,
+        reflections: n,
+        order: 2 * n
+    };
 }
 
 function rotationGroup
