@@ -549,9 +549,23 @@ function matrixGroup
 
 }
 
-function specialLinearGroup
-{
+// =======================================
+// Special Linear Group SL(n)
+// det(A) = 1
+// =======================================
 
+function specialLinearGroup(matrix) {
+
+    const determinant =
+        math.det(matrix);
+
+    return {
+        determinant,
+        inSL:
+            Math.abs(
+                determinant - 1
+            ) < 1e-10
+    };
 }
 
 function automorphism
@@ -598,3 +612,4 @@ function cyclicGroup
 {
 
 }
+
