@@ -432,9 +432,30 @@ function residue
     
 }
 
-function commutativeRing
-{
-    
+function commutativeRing(
+    set,
+    multiply
+) {
+
+    for (const a of set) {
+
+        for (const b of set) {
+
+            if (
+                multiply(a,b) !==
+                multiply(b,a)
+            ) {
+
+                return {
+                    commutative: false
+                };
+            }
+        }
+    }
+
+    return {
+        commutative: true
+    };
 }
 
 function field 
