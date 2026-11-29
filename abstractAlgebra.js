@@ -690,9 +690,17 @@ function abstractGroup(
     };
 }
 
-function binaryOperation
-{
+// =======================================
+// Binary Operation
+// =======================================
 
+function binaryOperation(
+    a,
+    b,
+    operation
+) {
+
+    return operation(a,b);
 }
 
 // =======================================
