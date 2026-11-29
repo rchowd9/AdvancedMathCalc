@@ -580,9 +580,27 @@ function specialLinearGroup(matrix) {
     };
 }
 
-function automorphism
-{
+// =======================================
+// Automorphism
+// Structure-preserving bijection
+// =======================================
 
+function automorphism(
+    domain,
+    mapping
+) {
+
+    const image =
+        domain.map(mapping);
+
+    const bijection =
+        new Set(image).size ===
+        domain.length;
+
+    return {
+        automorphism: bijection,
+        image
+    };
 }
 
 function generalLinearGroup
