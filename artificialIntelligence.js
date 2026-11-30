@@ -218,9 +218,25 @@ function skolemConstant(
     };
 }
 
-function herbrandTheorem()
-{
+function herbrandTheorem(constants = [], functions = []) {
 
+    const universe = [...constants];
+
+    for (const fn of functions) {
+
+        for (const constant of constants) {
+
+            universe.push(
+                `${fn}(${constant})`
+            );
+        }
+    }
+
+    return {
+        theorem:
+            "A first-order formula is satisfiable iff a set of ground instances is satisfiable.",
+        herbrandUniverse: universe
+    };
 }
 
 function unification
