@@ -888,3 +888,8 @@ function fundamentalTheoremOfHomorphism
 {
     
 }
+
+function simpleGroup
+{
+    
+}
