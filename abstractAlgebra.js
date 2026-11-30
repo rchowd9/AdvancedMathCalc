@@ -940,9 +940,23 @@ function homomorphism(
     };
 }
 
-function groupHomorphism()
-{
-    
+// ======================================
+// Group Homomorphism
+// Specialized version
+// ======================================
+
+function groupHomorphism(
+    group,
+    operation,
+    mapping
+) {
+
+    return homomorphism(
+        group,
+        operation,
+        operation,
+        mapping
+    );
 }
 
 // ======================================
