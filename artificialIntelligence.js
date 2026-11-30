@@ -277,9 +277,29 @@ function unification(term1, term2) {
     };
 }
 
-function generalizedModusPonens
-{
-    
+function generalizedModusPonens(
+    rule,
+    facts
+) {
+
+    const premises =
+        rule.premises;
+
+    const conclusion =
+        rule.conclusion;
+
+    const satisfied =
+        premises.every(
+            p => facts.includes(p)
+        );
+
+    return {
+        canInfer: satisfied,
+        inference:
+            satisfied
+                ? conclusion
+                : null
+    };
 }
 
 function generalizedResolution
