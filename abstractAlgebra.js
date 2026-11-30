@@ -889,7 +889,7 @@ function fundamentalTheoremOfHomorphism
     
 }
 
-function simpleGroup
+function simpleGroup()
 {
     
 }
