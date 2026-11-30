@@ -897,4 +897,4 @@ function simpleGroup()
 function correspendenceTheorem()
 {
     
-}
+} 
