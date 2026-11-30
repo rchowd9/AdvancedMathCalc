@@ -218,6 +218,8 @@ function skolemConstant(
     };
 }
 
+function herbrandTheorem()
+
 const artificialIntelligenceFunctions = {
     unaryRelation,
     nAryRelation,
