@@ -239,9 +239,42 @@ function herbrandTheorem(constants = [], functions = []) {
     };
 }
 
-function unification
-{
-    
+function unification(term1, term2) {
+
+    if (term1 === term2) {
+
+        return {
+            unified: true,
+            substitution: {}
+        };
+    }
+
+    const variablePattern =
+        /^[a-z]$/;
+
+    if (variablePattern.test(term1)) {
+
+        return {
+            unified: true,
+            substitution: {
+                term2
+            }
+        };
+    }
+
+    if (variablePattern.test(term2)) {
+
+        return {
+            unified: true,
+            substitution: {
+                term1
+            }
+        };
+    }
+
+    return {
+        unified: false
+    };
 }
 
 function generalizedModusPonens
