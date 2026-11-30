@@ -233,6 +233,11 @@ function generalizedModusPonens
     
 }
 
+function generalizedResolution
+{
+    
+}
+
 const artificialIntelligenceFunctions = {
     unaryRelation,
     nAryRelation,
