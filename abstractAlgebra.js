@@ -863,3 +863,8 @@ function cyclicGroup(n) {
         elements
     };
 }
+
+function quotientGroup
+{
+    
+}
