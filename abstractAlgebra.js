@@ -878,3 +878,8 @@ function groupHomorphism
 {
     
 }
+
+function canonicalHomorphism
+{
+    
+}
