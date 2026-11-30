@@ -899,9 +899,45 @@ function quotientGroup(group, normalSubgroup) {
     };
 }
 
-function homomorphism()
-{
+// ======================================
+// Generic Homomorphism Test
+// f(a*b)=f(a)*f(b)
+// ======================================
 
+function homomorphism(
+    domain,
+    operationDomain,
+    operationCodomain,
+    mapping
+) {
+
+    for (const a of domain) {
+
+        for (const b of domain) {
+
+            const left =
+                mapping(
+                    operationDomain(a,b)
+                );
+
+            const right =
+                operationCodomain(
+                    mapping(a),
+                    mapping(b)
+                );
+
+            if (left !== right) {
+
+                return {
+                    homomorphism: false
+                };
+            }
+        }
+    }
+
+    return {
+        homomorphism: true
+    };
 }
 
 function groupHomorphism()
