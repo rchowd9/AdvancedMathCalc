@@ -866,5 +866,15 @@ function cyclicGroup(n) {
 
 function quotientGroup
 {
+
+}
+
+function homomorphism
+{
+
+}
+
+function groupHomorphism
+{
     
 }
