@@ -895,3 +895,6 @@ function simpleGroup()
 }
 
 function correspendenceTheorem()
+{
+    
+}
