@@ -879,7 +879,7 @@ function groupHomorphism
     
 }
 
-function canonicalHomorphism
+function canonicalHomorphism()
 {
     
 }
