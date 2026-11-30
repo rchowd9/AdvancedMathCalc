@@ -978,9 +978,25 @@ function canonicalHomomorphism(
     };
 }
 
-function fundamentalTheoremOfHomorphism()
-{
-    
+f// ======================================
+// First Isomorphism Theorem
+// G/ker(f) ≅ Im(f)
+// ======================================
+
+function fundamentalTheoremOfHomorphism(
+    kernel,
+    image
+) {
+
+    return {
+        theorem:
+            "G/ker(f) ≅ Im(f)",
+        kernel,
+        image,
+        applies:
+            kernel.length > 0 &&
+            image.length > 0
+    };
 }
 
 function simpleGroup()
