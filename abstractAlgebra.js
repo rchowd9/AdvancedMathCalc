@@ -999,9 +999,22 @@ function fundamentalTheoremOfHomorphism(
     };
 }
 
-function simpleGroup()
-{
-    
+// ======================================
+// Simple Group
+// No nontrivial normal subgroups
+// ======================================
+
+function simpleGroup(
+    order,
+    normalSubgroups = []
+) {
+
+    return {
+        order,
+        simple:
+            normalSubgroups.length <= 2,
+        normalSubgroups
+    };
 }
 
 // ======================================
