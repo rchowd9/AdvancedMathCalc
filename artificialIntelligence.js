@@ -220,6 +220,11 @@ function skolemConstant(
 
 function herbrandTheorem()
 {
+
+}
+
+function unification
+{
     
 }
 
