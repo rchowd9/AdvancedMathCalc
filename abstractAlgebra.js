@@ -864,7 +864,7 @@ function cyclicGroup(n) {
     };
 }
 
-function quotientGroup
+function quotientGroup()
 {
 
 }
