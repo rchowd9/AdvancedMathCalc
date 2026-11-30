@@ -1004,7 +1004,24 @@ function simpleGroup()
     
 }
 
-function correspendenceTheorem()
-{
-    
-} 
+// ======================================
+// Correspondence Theorem
+// ======================================
+
+function correspendenceTheorem(
+    subgroup,
+    normalSubgroup
+) {
+
+    return {
+        theorem:
+            "Subgroups containing N correspond to subgroups of G/N",
+        subgroup,
+        normalSubgroup,
+        quotientImage:
+            subgroup.filter(
+                x =>
+                    !normalSubgroup.includes(x)
+            )
+    };
+}
