@@ -884,7 +884,7 @@ function canonicalHomorphism()
     
 }
 
-function fundamentalTheoremOfHomorphism
+function fundamentalTheoremOfHomorphism()
 {
     
 }
