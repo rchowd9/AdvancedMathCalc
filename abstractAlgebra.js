@@ -945,9 +945,23 @@ function groupHomorphism()
     
 }
 
-function canonicalHomorphism()
-{
-    
+// ======================================
+// Canonical Homomorphism
+// π:G→G/N
+// ======================================
+
+function canonicalHomomorphism(
+    element,
+    normalSubgroup
+) {
+
+    return {
+        representative: element,
+        coset:
+            normalSubgroup.map(
+                n => element + n
+            )
+    };
 }
 
 function fundamentalTheoremOfHomorphism()
