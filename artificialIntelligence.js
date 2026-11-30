@@ -302,10 +302,51 @@ function generalizedModusPonens(
     };
 }
 
-function generalizedResolution
-{
-    
+function generalizedResolution(
+    clause1,
+    clause2
+) {
+
+    const resolvent = [];
+
+    for (const literal1 of clause1) {
+
+        const complement =
+            literal1.startsWith("~")
+                ? literal1.slice(1)
+                : "~" + literal1;
+
+        if (
+            clause2.includes(
+                complement
+            )
+        ) {
+
+            const remaining1 =
+                clause1.filter(
+                    x => x !== literal1
+                );
+
+            const remaining2 =
+                clause2.filter(
+                    x => x !== complement
+                );
+
+            return {
+                resolved: true,
+                resolvent: [
+                    ...remaining1,
+                    ...remaining2
+                ]
+            };
+        }
+    }
+
+    return {
+        resolved: false
+    };
 }
+
 
 const artificialIntelligenceFunctions = {
     unaryRelation,
