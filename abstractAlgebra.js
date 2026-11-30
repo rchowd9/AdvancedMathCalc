@@ -864,9 +864,39 @@ function cyclicGroup(n) {
     };
 }
 
-function quotientGroup()
-{
+// ======================================
+// Quotient Group G/N
+// ======================================
 
+function quotientGroup(group, normalSubgroup) {
+
+    const cosets = [];
+
+    for (const g of group) {
+
+        const coset = normalSubgroup.map(
+            n => g + n
+        );
+
+        const exists = cosets.some(
+            c =>
+                JSON.stringify(c.sort()) ===
+                JSON.stringify(
+                    [...coset].sort()
+                )
+        );
+
+        if (!exists) {
+            cosets.push(coset);
+        }
+    }
+
+    return {
+        group,
+        normalSubgroup,
+        quotientGroup: cosets,
+        order: cosets.length
+    };
 }
 
 function homomorphism()
