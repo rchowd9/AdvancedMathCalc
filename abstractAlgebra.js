@@ -883,3 +883,8 @@ function canonicalHomorphism
 {
     
 }
+
+function fundamentalTheoremOfHomorphism
+{
+    
+}
