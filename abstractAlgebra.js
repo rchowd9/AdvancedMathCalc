@@ -869,7 +869,7 @@ function quotientGroup()
 
 }
 
-function homomorphism
+function homomorphism()
 {
 
 }
