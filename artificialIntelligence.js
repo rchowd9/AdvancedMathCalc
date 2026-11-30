@@ -228,6 +228,11 @@ function unification
     
 }
 
+function generalizedModusPonens
+{
+    
+}
+
 const artificialIntelligenceFunctions = {
     unaryRelation,
     nAryRelation,
