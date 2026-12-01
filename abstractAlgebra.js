@@ -1063,3 +1063,8 @@ function sylowTheorem
 {
 
 }
+
+function cauchyTheorem
+{
+
+}
