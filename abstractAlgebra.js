@@ -1053,3 +1053,8 @@ function cayleyTheorem
 {
 
 }
+
+function burnsidesLemma
+{
+
+}
