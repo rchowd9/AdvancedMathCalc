@@ -1058,3 +1058,8 @@ function burnsidesLemma
 {
 
 }
+
+function sylowTheorem
+{
+
+}
