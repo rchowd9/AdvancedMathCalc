@@ -1048,3 +1048,8 @@ function orbitStablizer
 {
 
 }
+
+function cayleyTheorem
+{
+
+}
