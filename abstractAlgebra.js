@@ -1073,3 +1073,8 @@ function finiteAbelianGroup
 {
 
 }
+
+function freeGroup
+{
+
+}
