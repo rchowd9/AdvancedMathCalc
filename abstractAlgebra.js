@@ -1038,3 +1038,8 @@ function correspendenceTheorem(
             )
     };
 }
+
+function groupAction
+{
+    
+}
