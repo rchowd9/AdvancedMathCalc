@@ -1041,5 +1041,10 @@ function correspendenceTheorem(
 
 function groupAction
 {
-    
+
+}
+
+function orbitStablizer
+{
+
 }
