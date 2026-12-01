@@ -1078,3 +1078,8 @@ function freeGroup
 {
 
 }
+
+function feitThompsonTheorem
+{
+
+}
