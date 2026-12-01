@@ -1083,3 +1083,8 @@ function feitThompsonTheorem
 {
 
 }
+
+function jordanHolderTheorem
+{
+
+}
