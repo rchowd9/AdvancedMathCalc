@@ -1068,3 +1068,8 @@ function cauchyTheorem
 {
 
 }
+
+function finiteAbelianGroup
+{
+
+}
