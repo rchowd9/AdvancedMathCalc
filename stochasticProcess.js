@@ -7,3 +7,7 @@ function ehrenfestChain
 {
 
 }
+
+function wrightFisherModel{
+
+}
