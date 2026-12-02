@@ -64,10 +64,17 @@ function wrightFisherModel(
     };
 }
 
-function twostageMarkov
-{
+function twostageMarkov(
+    P1,
+    P2
+) {
 
+    return math.multiply(
+        P1,
+        P2
+    );
 }
+
 
 function transitionProbability
 {
