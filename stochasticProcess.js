@@ -47,3 +47,8 @@ function stationaryMeasure
 {
 
 }
+
+function asymptoticFrequency
+{
+
+}
