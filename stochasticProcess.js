@@ -291,14 +291,61 @@ function doublyStochastic(P) {
     return true;
 }
 
-function renewalChain
-{
+function renewalChain(
+    returnProbabilities
+) {
 
+    return {
+        renewal:
+            returnProbabilities
+                .reduce(
+                    (a,b)=>a+b,
+                    0
+                ),
+        probabilities:
+            returnProbabilities
+    };
 }
 
-function period
-{
+function period(
+    P,
+    state,
+    iterations = 20
+) {
 
+    const returns = [];
+
+    let power = math.clone(P);
+
+    for (
+        let n = 1;
+        n <= iterations;
+        n++
+    ) {
+
+        if (
+            power[state][state] > 0
+        ) {
+
+            returns.push(n);
+        }
+
+        power =
+            math.multiply(
+                power,
+                P
+            );
+    }
+
+    if (
+        returns.length === 0
+    ) {
+        return 0;
+    }
+
+    return returns.reduce(
+        (a,b)=>math.gcd(a,b)
+    );
 }
 
 function aperiodicChain(P) {
