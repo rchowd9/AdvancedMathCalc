@@ -1205,3 +1205,16 @@ function freeGroup(
         freeGroup: true
     };
 }
+
+function jordanHolderTheorem(
+    compositionSeries
+) {
+
+    return {
+        compositionSeries,
+        length:
+            compositionSeries.length,
+        theorem:
+            "Composition factors are unique up to order and isomorphism."
+    };
+}
