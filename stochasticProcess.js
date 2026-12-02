@@ -203,9 +203,12 @@ function renewalChain(
     };
 }
 
-function stationaryMeasure
-{
+function stationaryMeasure(P) {
 
+    return {
+        measure:
+            stationaryDistribution(P)
+    };
 }
 
 function asymptoticFrequency
