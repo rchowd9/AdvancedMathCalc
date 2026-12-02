@@ -1164,3 +1164,14 @@ function cauchyTheorem(
             `${prime} divides |G|`
     };
 }
+
+function finiteAbelianGroup(
+    order
+) {
+
+    return {
+        order,
+        theorem:
+            "Every finite abelian group is a direct product of cyclic groups."
+    };
+}
