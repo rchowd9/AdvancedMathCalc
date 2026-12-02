@@ -72,3 +72,8 @@ function detailedBalance
 {
 
 }
+
+function metropolisHastings
+{
+
+}
