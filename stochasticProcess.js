@@ -51,9 +51,17 @@ function ehrenfestChain(
     };
 }
 
-function wrightFisherModel
-{
+function wrightFisherModel(
+    populationSize,
+    alleleFrequency
+) {
 
+    return {
+        populationSize,
+        expectedCopies:
+            populationSize *
+            alleleFrequency
+    };
 }
 
 function twostageMarkov
