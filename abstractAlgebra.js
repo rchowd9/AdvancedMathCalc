@@ -1218,3 +1218,252 @@ function jordanHolderTheorem(
             "Composition factors are unique up to order and isomorphism."
     };
 }
+
+// Calculator integration for abstract-algebra expressions.
+const ABSTRACT_ALGEBRA_FUNCTIONS = {
+    cardinality,
+    emptySet,
+    set,
+    russellParadox,
+    complement,
+    subset,
+    relation,
+    transitivity,
+    equivalenceRelation,
+    image,
+    preimage,
+    injection,
+    surjection,
+    bijection,
+    invertible,
+    identityPermutation,
+    inversePermutation,
+    permutationMultiplication,
+    transposition,
+    disjointCycle,
+    permutationGroup,
+    corollary,
+    symmetryGroup,
+    rotationGroup,
+    improperSymmetry,
+    isomorphism,
+    icosahedralGroup,
+    residue,
+    commutativeRing,
+    field,
+    congruenceClass,
+    galoisField,
+    matrixGroup,
+    specialLinearGroup,
+    automorphism,
+    generalLinearGroup,
+    unitaryGroup,
+    abstractGroup,
+    binaryOperation,
+    abstractCyclicGroup,
+    ring,
+    cyclicGroup,
+    quotientGroup,
+    homomorphism,
+    groupHomorphism,
+    canonicalHomomorphism,
+    fundamentalTheoremOfHomorphism,
+    simpleGroup,
+    correspendenceTheorem,
+    groupAction,
+    orbitStablizer,
+    cayleyTheorem,
+    burnsidesLemma,
+    sylowTheorem,
+    cauchyTheorem,
+    finiteAbelianGroup,
+    feitThompsonTheorem,
+    freeGroup,
+    jordanHolderTheorem
+};
+
+function normalizeAbstractAlgebraName(name) {
+    return name.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+}
+
+const ABSTRACT_ALGEBRA_MODE_NAMES = new Set(
+    Object.keys(ABSTRACT_ALGEBRA_FUNCTIONS).map(normalizeAbstractAlgebraName)
+);
+
+function splitAbstractAlgebraArguments(statement) {
+    if (!statement.trim()) return [];
+
+    const args = [];
+    let start = 0;
+    let depth = 0;
+    let quote = null;
+    let escaped = false;
+
+    for (let i = 0; i < statement.length; i++) {
+        const char = statement[i];
+        if (quote) {
+            if (escaped) escaped = false;
+            else if (char === "\\") escaped = true;
+            else if (char === quote) quote = null;
+            continue;
+        }
+        if (char === '"' || char === "'") {
+            quote = char;
+        } else if (char === "(" || char === "[" || char === "{") {
+            depth++;
+        } else if (char === ")" || char === "]" || char === "}") {
+            depth--;
+        } else if (char === "," && depth === 0) {
+            args.push(statement.slice(start, i).trim());
+            start = i + 1;
+        }
+    }
+    args.push(statement.slice(start).trim());
+    return args;
+}
+
+function parseAbstractAlgebraArgument(argument) {
+    const value = argument.trim();
+    if (!value) return "";
+
+    if (/^[-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?$/.test(value)) {
+        return Number(value);
+    }
+    if (value === "true") return true;
+    if (value === "false") return false;
+    if (value === "null") return null;
+
+    if ((value.startsWith("[") && value.endsWith("]")) ||
+        (value.startsWith("{") && value.endsWith("}"))) {
+        try {
+            return JSON.parse(value.replace(/'/g, '"'));
+        } catch (_) {
+            const inner = value.slice(1, -1).trim();
+            if (!inner) return [];
+            return splitAbstractAlgebraArguments(inner).map(parseAbstractAlgebraArgument);
+        }
+    }
+
+    if ((value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))) {
+        return value.slice(1, -1);
+    }
+    return value;
+}
+
+function formatAbstractAlgebraValue(value) {
+    if (typeof value === "undefined") return "undefined";
+    if (typeof value === "string") return value;
+    if (typeof value === "object") return JSON.stringify(value, null, 2);
+    return String(value);
+}
+
+function compileAbstractAlgebraFunction(expression) {
+    if (typeof expression === "function") return expression;
+    if (typeof expression !== "string") {
+        throw new Error("A function expression is required for this operation.");
+    }
+    if (!window.math?.create) {
+        throw new Error("The calculator math engine is unavailable.");
+    }
+    const mathInstance = window.math.create();
+    const node = mathInstance.parse(expression);
+    return (value) => node.compile().evaluate({ x: value });
+}
+
+function abstractAlgebraSteps(name, args, result) {
+    const steps = [
+        `Operation: ${name}`,
+        `Input: ${args.map(formatAbstractAlgebraValue).join(", ")}`,
+    ];
+
+    switch (name) {
+        case "cardinality":
+            steps.push(`Remove duplicate elements: ${formatAbstractAlgebraValue(result.set)}`);
+            steps.push(`Count the remaining distinct elements: ${result.cardinality}`);
+            break;
+        case "complement":
+            steps.push("Remove every element that also appears in the subset.");
+            break;
+        case "subset":
+            steps.push(result ? "Every element of A occurs in B." : "Some element of A does not occur in B.");
+            break;
+        case "equivalenceRelation":
+            steps.push(`Reflexive: ${result.reflexive}`);
+            steps.push(`Symmetric: ${result.symmetric}`);
+            steps.push(`Transitive: ${result.transitive}`);
+            steps.push(`Equivalence relation: ${result.equivalence}`);
+            break;
+        case "identityPermutation":
+            steps.push("Create the permutation that sends each i to i.");
+            break;
+        case "inversePermutation":
+            steps.push("For each position i, place i in position permutation[i].");
+            break;
+        case "permutationMultiplication":
+            steps.push("Compose the permutations from right to left.");
+            break;
+        case "injection":
+            steps.push("Apply the function to every domain element.");
+            steps.push("Compare the number of distinct outputs with the domain size.");
+            break;
+        case "surjection":
+            steps.push("Apply the function to every domain element.");
+            steps.push("Check whether every codomain element occurs.");
+            break;
+        case "bijection":
+            steps.push("Check injectivity and surjectivity.");
+            break;
+        case "modularArithmetic":
+            steps.push("Add the modulus until the value is in [0, n).");
+            break;
+        case "chineseRemainderTheorem":
+            steps.push("Compute the product of the moduli.");
+            steps.push("Compute each partial product and modular inverse.");
+            steps.push("Combine the terms and reduce modulo the product.");
+            break;
+        case "extendedEuclid":
+            steps.push("Apply Euclid's algorithm to find the gcd.");
+            steps.push("Back-substitute to obtain integer coefficients.");
+            break;
+        default:
+            steps.push("Apply the abstract-algebra definition for this operation.");
+            break;
+    }
+
+    steps.push(`Final result: ${formatAbstractAlgebraValue(result)}`);
+    return `Abstract algebra result:\n${steps.join("\n")}`;
+}
+
+function solveAbstractAlgebra(expression) {
+    const match = expression.match(/^([a-zA-Z]\w*)\(([\s\S]*)\)$/);
+    if (!match) throw new Error("Enter a valid abstract-algebra function call.");
+
+    const normalizedName = normalizeAbstractAlgebraName(match[1]);
+    const canonicalName = Object.keys(ABSTRACT_ALGEBRA_FUNCTIONS).find(
+        name => normalizeAbstractAlgebraName(name) === normalizedName
+    );
+    if (!canonicalName) {
+        throw new Error(`Unknown abstract-algebra function: ${match[1]}`);
+    }
+
+    let args = splitAbstractAlgebraArguments(match[2]).map(parseAbstractAlgebraArgument);
+    const functionModes = new Set([
+        "image", "preimage", "injection", "surjection", "bijection",
+        "invertible", "automorphism", "binaryOperation"
+    ]);
+    if (functionModes.has(canonicalName) && typeof args[0] === "string") {
+        args[0] = compileAbstractAlgebraFunction(args[0]);
+    }
+
+    try {
+        const result = ABSTRACT_ALGEBRA_FUNCTIONS[canonicalName](...args);
+        return abstractAlgebraSteps(canonicalName, args, result);
+    } catch (error) {
+        throw new Error(error?.message ? error.message : `Could not solve ${canonicalName}.`);
+    }
+}
+
+window.ABSTRACT_ALGEBRA_FUNCTIONS = ABSTRACT_ALGEBRA_FUNCTIONS;
+window.ABSTRACT_ALGEBRA_MODE_NAMES = ABSTRACT_ALGEBRA_MODE_NAMES;
+window.solveAbstractAlgebra = solveAbstractAlgebra;

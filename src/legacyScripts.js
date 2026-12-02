@@ -15,6 +15,7 @@ export const LEGACY_SCRIPTS = [
   'realAnalysis.js',
   'topology.js',
   'linearAlgebra.js',
+  'abstractAlgebra.js',
   'biology.js',
   'computer.js',
   'civil.js',

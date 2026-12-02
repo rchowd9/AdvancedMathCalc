@@ -210,6 +210,9 @@ function App() {
           <button className="challenge-chip" data-expression="epsilonDelta()" type="button">ε-δ definition</button>
           <button className="challenge-chip" data-expression="compactSet()" type="button">Compactness</button>
           <button className="challenge-chip" data-expression="metric()" type="button">Metric space</button>
+          <button className="challenge-chip" data-expression="cardinality([1, 2, 2, 3])" type="button">Set cardinality</button>
+          <button className="challenge-chip" data-expression="extendedEuclid(48, 18)" type="button">Abstract Euclid</button>
+          <button className="challenge-chip" data-expression="chineseRemainderTheorem([2,3,2],[3,5,7])" type="button">CRT</button>
         </div>
       </section>
 
