@@ -211,9 +211,27 @@ function stationaryMeasure(P) {
     };
 }
 
-function asymptoticFrequency
-{
+function asymptoticFrequency(chain) {
 
+    const counts = {};
+
+    for (const state of chain) {
+
+        counts[state] =
+            (counts[state] || 0) + 1;
+    }
+
+    const total =
+        chain.length;
+
+    Object.keys(counts)
+        .forEach(key => {
+
+            counts[key] /=
+                total;
+        });
+
+    return counts;
 }
 
 function doublyStochastic
