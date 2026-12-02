@@ -1127,3 +1127,26 @@ function burnsidesLemma(
             group.length
     };
 }
+
+function sylowTheorem(
+    groupOrder,
+    prime
+) {
+
+    let power = 1;
+
+    while (
+        groupOrder %
+        (power * prime) === 0
+    ) {
+
+        power *= prime;
+    }
+
+    return {
+        prime,
+        sylowOrder: power,
+        theorem:
+            "Sylow p-subgroups have order p^k."
+    };
+}
