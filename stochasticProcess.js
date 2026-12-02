@@ -187,9 +187,20 @@ function stationaryDistribution(
 }
 
 
-function renewalChain
-{
+function renewalChain(
+    returnProbabilities
+) {
 
+    return {
+        renewal:
+            returnProbabilities
+                .reduce(
+                    (a,b)=>a+b,
+                    0
+                ),
+        probabilities:
+            returnProbabilities
+    };
 }
 
 function stationaryMeasure
