@@ -22,3 +22,8 @@ function transitionProbability
 {
 
 }
+
+function strongMarkovProperty
+{
+
+}
