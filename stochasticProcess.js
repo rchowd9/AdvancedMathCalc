@@ -27,3 +27,8 @@ function strongMarkovProperty
 {
 
 }
+
+function irreducibleSet
+{
+
+}
