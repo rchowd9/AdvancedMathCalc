@@ -12,3 +12,8 @@ function wrightFisherModel
 {
 
 }
+
+function twostageMarkov
+{
+
+}
