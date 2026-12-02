@@ -234,9 +234,61 @@ function asymptoticFrequency(chain) {
     return counts;
 }
 
-function doublyStochastic
-{
+function doublyStochastic(P) {
 
+    const n = P.length;
+
+    for (
+        let i = 0;
+        i < n;
+        i++
+    ) {
+
+        const rowSum =
+            P[i]
+                .reduce(
+                    (a,b)=>a+b,
+                    0
+                );
+
+        if (
+            Math.abs(
+                rowSum - 1
+            ) > 1e-10
+        ) {
+
+            return false;
+        }
+    }
+
+    for (
+        let j = 0;
+        j < n;
+        j++
+    ) {
+
+        let colSum = 0;
+
+        for (
+            let i = 0;
+            i < n;
+            i++
+        ) {
+
+            colSum += P[i][j];
+        }
+
+        if (
+            Math.abs(
+                colSum - 1
+            ) > 1e-10
+        ) {
+
+            return false;
+        }
+    }
+
+    return true;
 }
 
 function renewalChain
