@@ -1150,3 +1150,17 @@ function sylowTheorem(
             "Sylow p-subgroups have order p^k."
     };
 }
+
+function cauchyTheorem(
+    groupOrder,
+    prime
+) {
+
+    return {
+        applies:
+            groupOrder %
+            prime === 0,
+        theorem:
+            `${prime} divides |G|`
+    };
+}
