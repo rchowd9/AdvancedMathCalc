@@ -17,3 +17,5 @@ function twostageMarkov
 {
 
 }
+
+function transitionProbability
