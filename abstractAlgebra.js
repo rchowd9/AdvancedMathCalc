@@ -1189,3 +1189,19 @@ function feitThompsonTheorem(
             "Every finite group of odd order is solvable."
     };
 }
+
+function freeGroup(
+    generators
+) {
+
+    const inverses =
+        generators.map(
+            g => `${g}^-1`
+        );
+
+    return {
+        generators,
+        inverses,
+        freeGroup: true
+    };
+}
