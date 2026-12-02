@@ -42,3 +42,8 @@ function renewalChain
 {
 
 }
+
+function stationaryMeasure
+{
+
+}
