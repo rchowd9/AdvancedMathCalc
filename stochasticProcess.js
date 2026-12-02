@@ -52,3 +52,8 @@ function asymptoticFrequency
 {
 
 }
+
+function doublyStochastic
+{
+
+}
