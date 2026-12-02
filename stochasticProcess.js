@@ -161,10 +161,31 @@ function irreducibleSet(P) {
     return reachable.every(Boolean);
 }
 
-function stationaryDistribution
-{
+function stationaryDistribution(
+    P,
+    iterations = 100
+) {
 
+    let pi =
+        Array(P.length)
+            .fill(1 / P.length);
+
+    for (
+        let i = 0;
+        i < iterations;
+        i++
+    ) {
+
+        pi =
+            math.multiply(
+                pi,
+                P
+            );
+    }
+
+    return pi;
 }
+
 
 function renewalChain
 {
