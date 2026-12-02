@@ -223,6 +223,13 @@ evalBtn.addEventListener('click', () => {
       return;
     }
 
+    if (subjectModeMatch && window.ABSTRACT_ALGEBRA_MODE_NAMES?.has(subjectModeMatch[1].toLowerCase())) {
+      solvedMessage = window.solveAbstractAlgebra(expr);
+      awardProgress(40, 'Abstract algebra operation solved!', 'abstractalgebra');
+      resultEl.textContent = solvedMessage;
+      return;
+    }
+
     const standaloneFormulaGroups = [
       { formulas: window.BIOLOGY_FORMULAS, solver: 'solveBiology', category: 'biology', message: 'Biology formula solved!' },
       { formulas: window.COMPUTER_FORMULAS, solver: 'solveComputer', category: 'computerengineering', message: 'Computer engineering formula solved!' },
