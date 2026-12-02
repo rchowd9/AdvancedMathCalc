@@ -57,3 +57,8 @@ function doublyStochastic
 {
 
 }
+
+function renewalChain
+{
+
+}
