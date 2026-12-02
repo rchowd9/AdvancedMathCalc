@@ -1097,3 +1097,15 @@ function orbitStablizer(
             group.length
     };
 }
+
+function cayleyTheorem(group) {
+
+    return {
+        theorem:
+            "Every group is isomorphic to a subgroup of a symmetric group.",
+        groupOrder:
+            group.length,
+        symmetricGroup:
+            `S${group.length}`
+    };
+}
