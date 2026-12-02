@@ -1,2 +1,6 @@
 function markovChain
-{}
+{
+
+}
+
+function ehrenfestChain
