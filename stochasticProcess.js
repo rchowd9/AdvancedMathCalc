@@ -311,7 +311,30 @@ function detailedBalance
 
 }
 
-function metropolisHastings
-{
+function metropolisHastings(
+    currentState,
+    proposalFunction,
+    targetDensity
+) {
 
+    const proposal =
+        proposalFunction(
+            currentState
+        );
+
+    const alpha =
+        Math.min(
+            1,
+            targetDensity(proposal) /
+            targetDensity(currentState)
+        );
+
+    if (
+        Math.random() < alpha
+    ) {
+
+        return proposal;
+    }
+
+    return currentState;
 }
