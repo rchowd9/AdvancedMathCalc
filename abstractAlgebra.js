@@ -1109,3 +1109,21 @@ function cayleyTheorem(group) {
             `S${group.length}`
     };
 }
+
+function burnsidesLemma(
+    group,
+    fixedPointCounts
+) {
+
+    const total =
+        fixedPointCounts.reduce(
+            (a,b)=>a+b,
+            0
+        );
+
+    return {
+        numberOfOrbits:
+            total /
+            group.length
+    };
+}
