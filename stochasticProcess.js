@@ -76,11 +76,33 @@ function twostageMarkov(
 }
 
 
-function transitionProbability
-{
+function transitionProbability(
+    P,
+    from,
+    to,
+    steps
+) {
 
+    let result =
+        math.identity(
+            P.length
+        );
+
+    for (
+        let i = 0;
+        i < steps;
+        i++
+    ) {
+
+        result =
+            math.multiply(
+                result,
+                P
+            );
+    }
+
+    return result[from][to];
 }
-
 function strongMarkovProperty
 {
 
