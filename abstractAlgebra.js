@@ -1039,52 +1039,20 @@ function correspendenceTheorem(
     };
 }
 
-function groupAction
-{
+function groupAction(
+    group,
+    set,
+    action
+) {
 
-}
-
-function orbitStablizer
-{
-
-}
-
-function cayleyTheorem
-{
-
-}
-
-function burnsidesLemma
-{
-
-}
-
-function sylowTheorem
-{
-
-}
-
-function cauchyTheorem
-{
-
-}
-
-function finiteAbelianGroup
-{
-
-}
-
-function freeGroup
-{
-
-}
-
-function feitThompsonTheorem
-{
-
-}
-
-function jordanHolderTheorem
-{
-
+    return {
+        group,
+        set,
+        actionDefined: true,
+        example:
+            action(
+                group[0],
+                set[0]
+            )
+    };
 }
