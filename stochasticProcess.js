@@ -67,3 +67,8 @@ function period
 {
 
 }
+
+function detailedBalance
+{
+
+}
