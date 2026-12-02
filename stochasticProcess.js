@@ -8,6 +8,7 @@ function ehrenfestChain
 
 }
 
-function wrightFisherModel{
+function wrightFisherModel
+{
 
 }
