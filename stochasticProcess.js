@@ -32,3 +32,8 @@ function irreducibleSet
 {
 
 }
+
+function stationaryDistribution
+{
+
+}
