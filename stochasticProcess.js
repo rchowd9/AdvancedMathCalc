@@ -103,9 +103,18 @@ function transitionProbability(
 
     return result[from][to];
 }
-function strongMarkovProperty
-{
 
+function strongMarkovProperty(
+    chain,
+    stoppingTime
+) {
+
+    return {
+        chain,
+        stoppingTime,
+        theorem:
+            "Future depends only on present state after stopping time."
+    };
 }
 
 function irreducibleSet
