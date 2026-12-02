@@ -31,9 +31,24 @@ function markovChain(
     };
 }
 
-function ehrenfestChain
-{
+function ehrenfestChain(
+    n,
+    state
+) {
 
+    const moveRight =
+        (n - state) / n;
+
+    const moveLeft =
+        state / n;
+
+    return {
+        state,
+        transitionProbabilities: {
+            [state + 1]: moveRight,
+            [state - 1]: moveLeft
+        }
+    };
 }
 
 function wrightFisherModel
