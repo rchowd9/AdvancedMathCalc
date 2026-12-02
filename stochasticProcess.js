@@ -68,6 +68,11 @@ function period
 
 }
 
+function aperiodicChain
+{
+
+}
+
 function detailedBalance
 {
 
