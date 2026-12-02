@@ -1175,3 +1175,17 @@ function finiteAbelianGroup(
             "Every finite abelian group is a direct product of cyclic groups."
     };
 }
+
+function feitThompsonTheorem(
+    groupOrder
+) {
+
+    return {
+        oddOrder:
+            groupOrder % 2 === 1,
+        solvable:
+            groupOrder % 2 === 1,
+        theorem:
+            "Every finite group of odd order is solvable."
+    };
+}
