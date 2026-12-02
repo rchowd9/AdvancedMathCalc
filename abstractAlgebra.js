@@ -1056,3 +1056,44 @@ function groupAction(
             )
     };
 }
+
+function orbitStablizer(
+    group,
+    set,
+    action,
+    element
+) {
+
+    const orbit =
+        [...new Set(
+            group.map(
+                g =>
+                    action(
+                        g,
+                        element
+                    )
+            )
+        )];
+
+    const stabilizer =
+        group.filter(
+            g =>
+                action(
+                    g,
+                    element
+                ) === element
+        );
+
+    return {
+        orbit,
+        orbitSize:
+            orbit.length,
+        stabilizer,
+        stabilizerSize:
+            stabilizer.length,
+        theoremVerified:
+            orbit.length *
+            stabilizer.length ===
+            group.length
+    };
+}
