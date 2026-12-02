@@ -117,9 +117,48 @@ function strongMarkovProperty(
     };
 }
 
-function irreducibleSet
-{
+function irreducibleSet(P) {
 
+    const n = P.length;
+
+    let reachable =
+        Array(n)
+            .fill(false);
+
+    reachable[0] = true;
+
+    for (
+        let k = 0;
+        k < n;
+        k++
+    ) {
+
+        for (
+            let i = 0;
+            i < n;
+            i++
+        ) {
+
+            if (!reachable[i]) {
+                continue;
+            }
+
+            for (
+                let j = 0;
+                j < n;
+                j++
+            ) {
+
+                if (P[i][j] > 0) {
+
+                    reachable[j] =
+                        true;
+                }
+            }
+        }
+    }
+
+    return reachable.every(Boolean);
 }
 
 function stationaryDistribution
