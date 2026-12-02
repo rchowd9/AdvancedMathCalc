@@ -4,3 +4,6 @@ function markovChain
 }
 
 function ehrenfestChain
+{
+
+}
