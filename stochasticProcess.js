@@ -301,9 +301,23 @@ function period
 
 }
 
-function aperiodicChain
-{
+function aperiodicChain(P) {
 
+    for (
+        let i = 0;
+        i < P.length;
+        i++
+    ) {
+
+        if (
+            period(P, i) !== 1
+        ) {
+
+            return false;
+        }
+    }
+
+    return true;
 }
 
 function detailedBalance(
