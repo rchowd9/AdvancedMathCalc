@@ -306,9 +306,45 @@ function aperiodicChain
 
 }
 
-function detailedBalance
-{
+function detailedBalance(
+    P,
+    pi
+) {
 
+    const n = P.length;
+
+    for (
+        let i = 0;
+        i < n;
+        i++
+    ) {
+
+        for (
+            let j = 0;
+            j < n;
+            j++
+        ) {
+
+            const lhs =
+                pi[i] *
+                P[i][j];
+
+            const rhs =
+                pi[j] *
+                P[j][i];
+
+            if (
+                Math.abs(
+                    lhs-rhs
+                ) > 1e-10
+            ) {
+
+                return false;
+            }
+        }
+    }
+
+    return true;
 }
 
 function metropolisHastings(
