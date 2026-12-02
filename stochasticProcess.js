@@ -37,3 +37,8 @@ function stationaryDistribution
 {
 
 }
+
+function renewalChain
+{
+
+}
