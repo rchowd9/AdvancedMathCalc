@@ -1,6 +1,34 @@
-function markovChain
-{
+function markovChain(
+    states,
+    transitionMatrix,
+    currentState
+) {
 
+    const row =
+        transitionMatrix[currentState];
+
+    const random =
+        Math.random();
+
+    let cumulative = 0;
+
+    for (let i = 0; i < row.length; i++) {
+
+        cumulative += row[i];
+
+        if (random <= cumulative) {
+
+            return {
+                currentState,
+                nextState: i
+            };
+        }
+    }
+
+    return {
+        currentState,
+        nextState: currentState
+    };
 }
 
 function ehrenfestChain
