@@ -451,7 +451,7 @@ function infiniteStateSpace()
 
 }
 
-function mg1queue
+function mg1queue()
 {
 
 }
