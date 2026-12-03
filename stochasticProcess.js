@@ -521,3 +521,14 @@ function recurrence(
         returnProbability
     };
 }
+
+function transience(
+    returnProbability
+) {
+
+    return {
+        transient:
+            returnProbability < 1,
+        returnProbability
+    };
+}
