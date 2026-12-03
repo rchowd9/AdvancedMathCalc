@@ -547,3 +547,8 @@ function gaussianStochasticProcess
 {
     
 }
+
+function stationaryProcess
+{
+    
+}
