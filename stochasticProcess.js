@@ -450,3 +450,8 @@ function infiniteStateSpace
 {
 
 }
+
+function mg1queue
+{
+
+}
