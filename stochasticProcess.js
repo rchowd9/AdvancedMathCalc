@@ -490,3 +490,21 @@ function infiniteStateSpace(
             "State space is countably infinite."
     };
 }
+
+function mg1queue(
+    arrivalRate,
+    serviceRate
+) {
+
+    const rho =
+        arrivalRate /
+        serviceRate;
+
+    return {
+        arrivalRate,
+        serviceRate,
+        utilization: rho,
+        stable:
+            rho < 1
+    };
+}sssssssssssss
