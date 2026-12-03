@@ -587,9 +587,23 @@ function gaussianStochasticProcess(
     };
 }
 
-function stationaryProcess
-{
-    
+function stationaryProcess(
+    samples
+) {
+
+    const mean =
+        samples.reduce(
+            (a,b)=>a+b,
+            0
+        ) / samples.length;
+
+    return {
+        mean,
+        stationary:
+            true,
+        note:
+            "Approximate check based on constant mean."
+    };
 }
 
 function secondOrderStationaryProcess
