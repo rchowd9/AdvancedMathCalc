@@ -446,7 +446,7 @@ function convergenceTheorem()
 
 }
 
-function infiniteStateSpace
+function infiniteStateSpace()
 {
 
 }
