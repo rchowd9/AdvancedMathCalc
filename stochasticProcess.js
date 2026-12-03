@@ -542,3 +542,8 @@ function finiteDimensionalDistribution
 {
     
 }
+
+function gaussianStochasticProcess
+{
+    
+}
