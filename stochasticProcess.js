@@ -476,3 +476,17 @@ function convergenceTheorem(P) {
             "Finite irreducible aperiodic Markov chains converge to a unique stationary distribution."
     };
 }
+
+function infiniteStateSpace(
+    generator
+) {
+
+    return {
+        infinite: true,
+        exampleStates:
+            generator
+                .slice(0,10),
+        theorem:
+            "State space is countably infinite."
+    };
+}
