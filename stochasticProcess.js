@@ -532,3 +532,8 @@ function transience(
         returnProbability
     };
 }
+
+function stochasticProcess
+{
+    
+}
