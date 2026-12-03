@@ -606,8 +606,35 @@ function stationaryProcess(
     };
 }
 
-function secondOrderStationaryProcess
-{
-    
+function secondOrderStationaryProcess(
+    samples
+) {
+
+    const mean =
+        samples.reduce(
+            (a,b)=>a+b,
+            0
+        ) / samples.length;
+
+    let variance = 0;
+
+    for (const value of samples) {
+
+        variance +=
+            Math.pow(
+                value - mean,
+                2
+            );
+    }
+
+    variance /= samples.length;
+
+    return {
+        mean,
+        variance,
+        weaklyStationary: true,
+        definition:
+            "Constant mean and covariance dependent only on lag."
+    };
 }
 
