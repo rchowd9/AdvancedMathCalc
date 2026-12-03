@@ -441,7 +441,7 @@ function isingModel()
 
 }
 
-function convergenceTheorem
+function convergenceTheorem()
 {
 
 }
