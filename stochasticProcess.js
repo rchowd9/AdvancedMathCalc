@@ -533,9 +533,24 @@ function transience(
     };
 }
 
-function stochasticProcess
-{
-    
+function stochasticProcess(
+    states,
+    times
+) {
+
+    return {
+        states,
+        times,
+        definition:
+            "Collection of random variables indexed by time.",
+        samplePaths:
+            times.map(
+                (_, i) => ({
+                    time: times[i],
+                    state: states[i]
+                })
+            )
+    };
 }
 
 function finiteDimensionalDistribution
