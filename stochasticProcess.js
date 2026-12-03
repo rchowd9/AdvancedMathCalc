@@ -552,3 +552,8 @@ function stationaryProcess
 {
     
 }
+
+function secondOrderStationaryProcess
+{
+    
+}
