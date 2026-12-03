@@ -438,5 +438,10 @@ function metropolisHastings(
 
 function isingModel
 {
-    
+
+}
+
+function convergenceTheorem
+{
+
 }
