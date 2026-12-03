@@ -507,4 +507,17 @@ function mg1queue(
         stable:
             rho < 1
     };
-}sssssssssssss
+}
+
+function recurrence(
+    returnProbability
+) {
+
+    return {
+        recurrent:
+            Math.abs(
+                returnProbability - 1
+            ) < 1e-10,
+        returnProbability
+    };
+}
