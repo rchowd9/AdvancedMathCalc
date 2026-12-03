@@ -461,3 +461,18 @@ function isingModel(
         energy
     };
 }
+
+function convergenceTheorem(P) {
+
+    return {
+        irreducible:
+            irreducibleSet(P),
+        aperiodic:
+            aperiodicChain(P),
+        converges:
+            irreducibleSet(P) &&
+            aperiodicChain(P),
+        theorem:
+            "Finite irreducible aperiodic Markov chains converge to a unique stationary distribution."
+    };
+}
