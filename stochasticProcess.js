@@ -435,3 +435,8 @@ function metropolisHastings(
 
     return currentState;
 }
+
+function isingModel
+{
+    
+}
