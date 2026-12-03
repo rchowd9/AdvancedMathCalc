@@ -436,33 +436,28 @@ function metropolisHastings(
     return currentState;
 }
 
-function isingModel()
-{
+function isingModel(
+    spins,
+    J = 1
+) {
 
+    let energy = 0;
+
+    for (
+        let i = 0;
+        i < spins.length - 1;
+        i++
+    ) {
+
+        energy -=
+            J *
+            spins[i] *
+            spins[i + 1];
+    }
+
+    return {
+        spins,
+        couplingConstant: J,
+        energy
+    };
 }
-
-function convergenceTheorem()
-{
-
-}
-
-function infiniteStateSpace()
-{
-
-}
-
-function mg1queue()
-{
-
-}
-
-function recurrence()
-{
-
-}
-
-function transience()
-{
-
-}
-
