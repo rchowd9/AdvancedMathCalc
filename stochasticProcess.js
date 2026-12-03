@@ -553,9 +553,23 @@ function stochasticProcess(
     };
 }
 
-function finiteDimensionalDistribution
-{
-    
+function finiteDimensionalDistribution(
+    process,
+    timePoints
+) {
+
+    const distribution =
+        timePoints.map(
+            time =>
+                process.samplePaths.find(
+                    p => p.time === time
+                )
+        );
+
+    return {
+        timePoints,
+        distribution
+    };
 }
 
 function gaussianStochasticProcess
