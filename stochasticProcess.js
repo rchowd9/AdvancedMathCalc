@@ -572,9 +572,19 @@ function finiteDimensionalDistribution(
     };
 }
 
-function gaussianStochasticProcess
-{
-    
+function gaussianStochasticProcess(
+    meanFunction,
+    covarianceFunction
+) {
+
+    return {
+        type: "Gaussian Process",
+        mean: meanFunction,
+        covariance:
+            covarianceFunction,
+        theorem:
+            "Every finite-dimensional distribution is multivariate normal."
+    };
 }
 
 function stationaryProcess
