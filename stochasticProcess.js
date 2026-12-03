@@ -445,3 +445,8 @@ function convergenceTheorem
 {
 
 }
+
+function infiniteStateSpace
+{
+
+}
