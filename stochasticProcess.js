@@ -537,3 +537,8 @@ function stochasticProcess
 {
     
 }
+
+function finiteDimensionalDistribution
+{
+    
+}
