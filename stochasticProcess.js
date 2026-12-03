@@ -460,3 +460,8 @@ function recurrence
 {
 
 }
+
+function transience
+{
+
+}
