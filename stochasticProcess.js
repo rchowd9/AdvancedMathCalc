@@ -842,9 +842,20 @@ function mginfinityqueue(
     };
 }
 
-function superpositionPoissonProcesses
-{
-    
+function superpositionPoissonProcesses(
+    rates
+) {
+
+    return {
+
+        rates,
+
+        combinedRate:
+            rates.reduce(
+                (a,b)=>a+b,
+                0
+            )
+    };
 }
 
 function poissonConditionalDistribution(
