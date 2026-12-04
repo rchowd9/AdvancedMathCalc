@@ -802,10 +802,24 @@ function compoundPoissonProcess(
     };
 }
 
-function thinningPoissonProcess
-{
-    
+function thinningPoissonProcess(
+    lambda,
+    p
+) {
+
+    return {
+
+        originalRate:
+            lambda,
+
+        retainedProbability:
+            p,
+
+        thinnedRate:
+            lambda * p
+    };
 }
+
 
 function mginfinityqueue
 {
