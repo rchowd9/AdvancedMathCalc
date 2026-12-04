@@ -642,3 +642,8 @@ function densityFunction
 {
     
 }
+
+function exponentialDistribution
+{
+    
+}
