@@ -662,3 +662,8 @@ function totalVariationDistance
 {
     
 }
+
+function nonHomogenousPoissonProcess
+{
+    
+}
