@@ -652,3 +652,8 @@ function poissonProcess
 {
     
 }
+
+function independentIncrements
+{
+    
+}
