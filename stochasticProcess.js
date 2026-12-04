@@ -709,10 +709,22 @@ function poissonProcess(
     ) / factorial;
 }
 
-function independentIncrements()
-{
-    
+function independentIncrements(
+    interval1,
+    interval2
+) {
+
+    return {
+
+        disjoint:
+            interval1.end <= interval2.start ||
+            interval2.end <= interval1.start,
+
+        theorem:
+            "Disjoint increments of a Poisson process are independent."
+    };
 }
+
 
 function totalVariationDistance
 {
