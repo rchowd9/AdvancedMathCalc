@@ -672,3 +672,8 @@ function compoundPoissonProcess
 {
     
 }
+
+function thinningPoissonProcess
+{
+    
+}
