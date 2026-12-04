@@ -682,3 +682,8 @@ function mginfinityqueue
 {
     
 }
+
+function superpositionPoissonProcesses
+{
+    
+}
