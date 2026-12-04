@@ -650,9 +650,35 @@ function densityFunction(x, lambda) {
     );
 }
 
-function exponentialDistribution()
-{
-    
+function exponentialDistribution(
+    x,
+    lambda
+) {
+
+    return {
+
+        pdf:
+            x < 0
+                ? 0
+                : lambda *
+                  Math.exp(
+                      -lambda * x
+                  ),
+
+        cdf:
+            x < 0
+                ? 0
+                : 1 -
+                  Math.exp(
+                      -lambda * x
+                  ),
+
+        mean:
+            1 / lambda,
+
+        variance:
+            1 / (lambda * lambda)
+    };
 }
 
 function poissonProcess()
