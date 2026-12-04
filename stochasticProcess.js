@@ -821,9 +821,25 @@ function thinningPoissonProcess(
 }
 
 
-function mginfinityqueue
-{
-    
+function mginfinityqueue(
+    lambda,
+    mu
+) {
+
+    return {
+
+        arrivalRate:
+            lambda,
+
+        serviceRate:
+            mu,
+
+        expectedCustomers:
+            lambda / mu,
+
+        queueType:
+            "M/G/∞"
+    };
 }
 
 function superpositionPoissonProcesses
