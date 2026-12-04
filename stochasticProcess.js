@@ -748,9 +748,35 @@ function totalVariationDistance(
     return sum / 2;
 }
 
-function nonHomogenousPoissonProcess
-{
-    
+function nonHomogenousPoissonProcess(
+    rateFunction,
+    t0,
+    t1,
+    steps = 1000
+) {
+
+    const h =
+        (t1 - t0) /
+        steps;
+
+    let integral = 0;
+
+    for (
+        let i = 0;
+        i < steps;
+        i++
+    ) {
+
+        integral +=
+            rateFunction(
+                t0 + i * h
+            ) * h;
+    }
+
+    return {
+        cumulativeIntensity:
+            integral
+    };
 }
 
 function compoundPoissonProcess
