@@ -677,3 +677,8 @@ function thinningPoissonProcess
 {
     
 }
+
+function mginfinityqueue
+{
+    
+}
