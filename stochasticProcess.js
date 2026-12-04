@@ -726,9 +726,26 @@ function independentIncrements(
 }
 
 
-function totalVariationDistance
-{
-    
+function totalVariationDistance(
+    P,
+    Q
+) {
+
+    let sum = 0;
+
+    for (
+        let i = 0;
+        i < P.length;
+        i++
+    ) {
+
+        sum +=
+            Math.abs(
+                P[i] - Q[i]
+            );
+    }
+
+    return sum / 2;
 }
 
 function nonHomogenousPoissonProcess
