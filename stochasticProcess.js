@@ -638,22 +638,29 @@ function secondOrderStationaryProcess(
     };
 }
 
-function densityFunction() 
+function densityFunction(x, lambda) {
+
+    if (x < 0) return 0;
+
+    return (
+        lambda *
+        Math.exp(
+            -lambda * x
+        )
+    );
+}
+
+function exponentialDistribution()
 {
     
 }
 
-function exponentialDistribution
+function poissonProcess()
 {
     
 }
 
-function poissonProcess
-{
-    
-}
-
-function independentIncrements
+function independentIncrements()
 {
     
 }
