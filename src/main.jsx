@@ -395,6 +395,14 @@ function App() {
           <button type="button" className="challenge-chip" data-kernel-preset="sigmoid" data-expression="tanh(x)" data-min="-5" data-max="5">Sigmoid</button>
         </div>
 
+        <div className="kernel-presets" aria-label="Activation function graph presets">
+          <span>Activation functions</span>
+          <button type="button" className="challenge-chip" data-kernel-preset="relu" data-expression="max(0, x)" data-min="-5" data-max="5">ReLU</button>
+          <button type="button" className="challenge-chip" data-kernel-preset="leakyrelu" data-expression="max(0.1 * x, x)" data-min="-5" data-max="5">Leaky ReLU</button>
+          <button type="button" className="challenge-chip" data-kernel-preset="step" data-expression="x >= 0 ? 1 : 0" data-min="-5" data-max="5">Step</button>
+          <button type="button" className="challenge-chip" data-kernel-preset="softmax" data-expression="exp(x) / sum(e .^ (-5:0.5:5))" data-min="-5" data-max="5">Softmax</button>
+        </div>
+
         <div id="plot" aria-label="Function graph" />
         <p id="plotInsights" className="plot-insights" aria-live="polite" />
         <p id="plotStatus" className="plot-status" role="status" />
