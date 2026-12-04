@@ -638,7 +638,7 @@ function secondOrderStationaryProcess(
     };
 }
 
-function densityFunction 
+function densityFunction() 
 {
     
 }
