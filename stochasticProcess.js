@@ -687,3 +687,8 @@ function superpositionPoissonProcesses
 {
     
 }
+
+function poissonConditionalDistribution
+{
+    
+}
