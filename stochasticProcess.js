@@ -681,9 +681,32 @@ function exponentialDistribution(
     };
 }
 
-function poissonProcess()
-{
-    
+function poissonProcess(
+    lambda,
+    t,
+    k
+) {
+
+    let factorial = 1;
+
+    for (
+        let i = 2;
+        i <= k;
+        i++
+    ) {
+
+        factorial *= i;
+    }
+
+    return (
+        Math.pow(
+            lambda * t,
+            k
+        ) *
+        Math.exp(
+            -lambda * t
+        )
+    ) / factorial;
 }
 
 function independentIncrements()
