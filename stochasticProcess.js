@@ -779,9 +779,27 @@ function nonHomogenousPoissonProcess(
     };
 }
 
-function compoundPoissonProcess
-{
-    
+function compoundPoissonProcess(
+    lambda,
+    jumpSizes
+) {
+
+    const total =
+        jumpSizes.reduce(
+            (a,b) => a+b,
+            0
+        );
+
+    return {
+
+        rate: lambda,
+
+        jumps:
+            jumpSizes.length,
+
+        value:
+            total
+    };
 }
 
 function thinningPoissonProcess
