@@ -667,3 +667,8 @@ function nonHomogenousPoissonProcess
 {
     
 }
+
+function compoundPoissonProcess
+{
+    
+}
