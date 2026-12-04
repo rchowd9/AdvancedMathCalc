@@ -647,3 +647,8 @@ function exponentialDistribution
 {
     
 }
+
+function poissonProcess
+{
+    
+}
