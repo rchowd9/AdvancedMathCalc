@@ -847,7 +847,41 @@ function superpositionPoissonProcesses
     
 }
 
-function poissonConditionalDistribution
-{
-    
+function poissonConditionalDistribution(
+    n,
+    k,
+    t,
+    s
+) {
+
+    function choose(
+        n,
+        r
+    ) {
+
+        let result = 1;
+
+        for (
+            let i = 1;
+            i <= r;
+            i++
+        ) {
+
+            result *=
+                (n - i + 1) / i;
+        }
+
+        return result;
+    }
+
+    const p = s / t;
+
+    return (
+        choose(n,k) *
+        Math.pow(p,k) *
+        Math.pow(
+            1-p,
+            n-k
+        )
+    );
 }
