@@ -657,3 +657,8 @@ function independentIncrements
 {
     
 }
+
+function totalVariationDistance
+{
+    
+}
