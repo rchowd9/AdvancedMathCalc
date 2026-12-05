@@ -1248,3 +1248,8 @@ function noisyDuffing
 {
     
 }
+
+function josephsonJunction
+{
+    
+}
