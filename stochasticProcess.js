@@ -1238,3 +1238,8 @@ function verhulstLogistic
 {
     
 }
+
+function proteinKinetics
+{
+    
+}
