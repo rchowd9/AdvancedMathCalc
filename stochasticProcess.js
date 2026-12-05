@@ -961,7 +961,17 @@ function ergodicProcess(
     };
 }
 
-function adjointSemigroup
-{
-    
+function adjointSemigroup(
+    matrix
+) {
+
+    const adjoint =
+        math.transpose(
+            matrix
+        );
+
+    return {
+        semigroup: matrix,
+        adjoint
+    };
 }
