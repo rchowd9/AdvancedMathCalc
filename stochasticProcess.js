@@ -1188,3 +1188,8 @@ function riemannStieltjes
 {
     
 }
+
+function itoIntegral
+{
+    
+}
