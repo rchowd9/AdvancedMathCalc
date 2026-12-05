@@ -1243,3 +1243,8 @@ function proteinKinetics
 {
     
 }
+
+function noisyDuffing
+{
+    
+}
