@@ -976,7 +976,52 @@ function adjointSemigroup(
     };
 }
 
-function multidimensionalDiffusionProcess
-{
-    
+function multidimensionalDiffusionProcess(
+    state,
+    driftFunction,
+    diffusionMatrixFunction,
+    dt = 0.01
+) {
+
+    const dimension =
+        state.length;
+
+    const drift =
+        driftFunction(state);
+
+    const diffusionMatrix =
+        diffusionMatrixFunction(
+            state
+        );
+
+    const dW =
+        Array(dimension)
+            .fill(0)
+            .map(
+                () =>
+                    Math.sqrt(dt) *
+                    (Math.random()*2 - 1)
+            );
+
+    const diffusionTerm =
+        math.multiply(
+            diffusionMatrix,
+            dW
+        );
+
+    const nextState =
+        state.map(
+            (x,i) =>
+                x +
+                drift[i] * dt +
+                diffusionTerm[i]
+        );
+
+    return {
+        currentState: state,
+        drift,
+        diffusionMatrix,
+        brownianIncrement: dW,
+        nextState
+    };
 }
