@@ -1273,9 +1273,32 @@ function proteinKinetics
     
 }
 
-function noisyDuffing
-{
-    
+function noisyDuffing(
+    x,
+    v,
+    params,
+    noise,
+    dt = 0.01
+) {
+
+    const {
+        alpha,
+        beta,
+        delta
+    } = params;
+
+    const dx = v;
+
+    const dv =
+        -delta*v
+        -alpha*x
+        -beta*Math.pow(x,3)
+        + noise;
+
+    return {
+        x: x + dx*dt,
+        v: v + dv*dt
+    };
 }
 
 function josephsonJunction(
