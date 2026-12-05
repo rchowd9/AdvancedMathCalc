@@ -1026,10 +1026,32 @@ function multidimensionalDiffusionProcess(
     };
 }
 
-function lawOfLargeNumbers
-{
+function lawOfLargeNumbers(
+    samples,
+    theoreticalMean = null
+) {
 
+    const sampleMean =
+        samples.reduce(
+            (a,b) => a+b,
+            0
+        ) / samples.length;
+
+    return {
+        sampleMean,
+        theoreticalMean,
+        difference:
+            theoreticalMean === null
+                ? null
+                : Math.abs(
+                    sampleMean -
+                    theoreticalMean
+                  ),
+        theorem:
+            "Sample average converges in probability to the expected value."
+    };
 }
+
 
 function renewalProcess
 {
