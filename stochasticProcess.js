@@ -1213,3 +1213,8 @@ function feymanKacformula
 {
     
 }
+
+function fokkerPlanck
+{
+    
+}
