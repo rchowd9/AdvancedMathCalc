@@ -1243,9 +1243,20 @@ function feymanKacformula
     
 }
 
-function fokkerPlanck
-{
-    
+function fokkerPlanck(
+    drift,
+    diffusion,
+    x
+) {
+
+    return {
+        drift:
+            drift(x),
+        diffusion:
+            diffusion(x),
+        equation:
+            "∂p/∂t = -∂(μp)/∂x + ½∂²(σ²p)/∂x²"
+    };
 }
 
 function ornsteinUhlenbeck(
