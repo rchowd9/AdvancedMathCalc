@@ -1203,3 +1203,8 @@ function langevinEquation
 {
     
 }
+
+function frobeniusForm
+{
+    
+}
