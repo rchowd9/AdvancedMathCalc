@@ -1258,9 +1258,36 @@ function coxIngersollRoss
     
 }
 
-function coupledLotkaVolterra
-{
-    
+function coupledLotkaVolterra(
+    x,
+    y,
+    params,
+    dt = 0.01
+) {
+
+    const {
+        alpha,
+        beta,
+        gamma,
+        delta
+    } = params;
+
+    const dx =
+        (
+            alpha*x -
+            beta*x*y
+        ) * dt;
+
+    const dy =
+        (
+            delta*x*y -
+            gamma*y
+        ) * dt;
+
+    return {
+        prey: x + dx,
+        predator: y + dy
+    };
 }
 
 function verhulstLogistic(
