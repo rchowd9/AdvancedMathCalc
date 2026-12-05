@@ -1050,3 +1050,8 @@ function g1g1queue
 {
 
 }
+
+function littlesFormula
+{
+
+}
