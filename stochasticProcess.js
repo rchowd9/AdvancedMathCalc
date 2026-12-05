@@ -896,3 +896,8 @@ function poissonConditionalDistribution(
         )
     );
 }
+
+function strictlyStationaryProcess
+{
+    
+}
