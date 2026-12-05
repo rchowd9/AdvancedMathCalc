@@ -1233,9 +1233,40 @@ function langevinEquation
     
 }
 
-function frobeniusForm
-{
-    
+function frobeniusForm(
+    coefficients
+) {
+
+    const n =
+        coefficients.length - 1;
+
+    const matrix =
+        Array(n)
+            .fill(null)
+            .map(() =>
+                Array(n).fill(0)
+            );
+
+    for (
+        let i = 1;
+        i < n;
+        i++
+    ) {
+
+        matrix[i][i-1] = 1;
+    }
+
+    for (
+        let j = 0;
+        j < n;
+        j++
+    ) {
+
+        matrix[0][j] =
+            -coefficients[j+1];
+    }
+
+    return matrix;
 }
 
 function feymanKacformula(
