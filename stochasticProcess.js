@@ -1218,9 +1218,25 @@ function riemannStieltjes
     
 }
 
-function itoIntegral
-{
-    
+function itoIntegral(
+    processValues,
+    brownianIncrements
+) {
+
+    let sum = 0;
+
+    for (
+        let i = 0;
+        i < processValues.length;
+        i++
+    ) {
+
+        sum +=
+            processValues[i] *
+            brownianIncrements[i];
+    }
+
+    return sum;
 }
 
 function stratonovichIntegral(
