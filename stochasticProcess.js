@@ -1253,9 +1253,23 @@ function ornsteinUhlenbeck
     
 }
 
-function coxIngersollRoss
-{
-    
+function coxIngersollRoss(
+    r,
+    kappa,
+    theta,
+    sigma,
+    dt = 0.01
+) {
+
+    const dW =
+        Math.sqrt(dt) *
+        (Math.random()*2-1);
+
+    return r +
+        kappa*(theta-r)*dt +
+        sigma*Math.sqrt(
+            Math.max(r,0)
+        )*dW;
 }
 
 function coupledLotkaVolterra(
