@@ -1213,9 +1213,26 @@ function landauStuart(
     };
 }
 
-function riemannStieltjes
-{
-    
+function riemannStieltjes(
+    fValues,
+    gValues
+) {
+
+    let sum = 0;
+
+    for (
+        let i = 0;
+        i < fValues.length - 1;
+        i++
+    ) {
+
+        sum +=
+            fValues[i] *
+            (gValues[i+1] -
+             gValues[i]);
+    }
+
+    return sum;
 }
 
 function itoIntegral(
