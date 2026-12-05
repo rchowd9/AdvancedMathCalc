@@ -1223,9 +1223,31 @@ function itoIntegral
     
 }
 
-function stratonovichIntegral
-{
-    
+function stratonovichIntegral(
+    processValues,
+    brownianIncrements
+) {
+
+    let sum = 0;
+
+    for (
+        let i = 0;
+        i < processValues.length-1;
+        i++
+    ) {
+
+        const midpoint =
+            (
+                processValues[i] +
+                processValues[i+1]
+            ) / 2;
+
+        sum +=
+            midpoint *
+            brownianIncrements[i];
+    }
+
+    return sum;
 }
 
 function langevinEquation(
