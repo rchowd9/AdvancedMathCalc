@@ -1174,9 +1174,20 @@ function pollaczekKhinchineFormula(
     };
 }
 
-function stochasticDifferentialEquation
-{
+function stochasticDifferentialEquation(
+    x,
+    drift,
+    diffusion,
+    dt = 0.01
+) {
 
+    const dW =
+        Math.sqrt(dt) *
+        (Math.random()*2 - 1);
+
+    return x +
+        drift(x)*dt +
+        diffusion(x)*dW;
 }
 
 function landuaStuart
