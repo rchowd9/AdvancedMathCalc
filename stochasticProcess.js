@@ -1198,3 +1198,8 @@ function stratonovichIntegral
 {
     
 }
+
+function langevinEquation
+{
+    
+}
