@@ -1094,9 +1094,21 @@ function strongLawOfLargeNumbers(
 }
 
 
-function queuingTheory
-{
+function queuingTheory(
+    arrivalRate,
+    serviceRate
+) {
 
+    const rho =
+        arrivalRate /
+        serviceRate;
+
+    return {
+        arrivalRate,
+        serviceRate,
+        utilization: rho,
+        stable: rho < 1
+    };
 }
 
 function g1g1queue
