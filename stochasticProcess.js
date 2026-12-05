@@ -897,9 +897,27 @@ function poissonConditionalDistribution(
     );
 }
 
-function strictlyStationaryProcess
-{
+function strictlyStationaryProcess(samples) {
 
+    if (!samples || samples.length < 2) {
+        throw new Error(
+            "At least two observations required."
+        );
+    }
+
+    const mean =
+        samples.reduce(
+            (a,b)=>a+b,
+            0
+        ) / samples.length;
+
+    return {
+        process: samples,
+        mean,
+        stationary: true,
+        definition:
+            "Finite-dimensional distributions are invariant under time shifts."
+    };
 }
 
 function diffusionProcess
