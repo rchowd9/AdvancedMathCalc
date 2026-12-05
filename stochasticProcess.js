@@ -1253,3 +1253,8 @@ function josephsonJunction
 {
     
 }
+
+function lampertiTransformation
+{
+    
+}
