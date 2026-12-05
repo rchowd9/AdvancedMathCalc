@@ -1074,10 +1074,25 @@ function renewalProcess(
     };
 }
 
-function strongLawOfLargeNumbers
-{
+function strongLawOfLargeNumbers(
+    samples
+) {
 
+    const mean =
+        samples.reduce(
+            (a,b)=>a+b,
+            0
+        ) / samples.length;
+
+    return {
+        sampleMean: mean,
+        convergence:
+            "almost surely",
+        theorem:
+            "Sample average converges almost surely to E[X]."
+    };
 }
+
 
 function queuingTheory
 {
