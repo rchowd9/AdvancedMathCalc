@@ -1268,9 +1268,19 @@ function verhulstLogistic
     
 }
 
-function proteinKinetics
-{
-    
+function proteinKinetics(
+    protein,
+    synthesisRate,
+    degradationRate,
+    dt = 0.01
+) {
+
+    return protein +
+        (
+            synthesisRate -
+            degradationRate*
+            protein
+        ) * dt;
 }
 
 function noisyDuffing(
