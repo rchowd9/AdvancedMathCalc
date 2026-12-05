@@ -911,3 +911,8 @@ function ergodicProcess
 {
     
 }
+
+function adjointSemigroup
+{
+    
+}
