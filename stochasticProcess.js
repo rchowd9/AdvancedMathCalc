@@ -1283,9 +1283,13 @@ function josephsonJunction
     
 }
 
-function lampertiTransformation
-{
-    
+function lampertiTransformation(
+    x,
+    diffusionFunction
+) {
+
+    return x /
+        diffusionFunction(x);
 }
 
 function girsanovTheorem(
