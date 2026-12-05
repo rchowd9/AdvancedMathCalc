@@ -1055,3 +1055,8 @@ function littlesFormula
 {
 
 }
+
+function pollaczekKhinchineFormula
+{
+
+}
