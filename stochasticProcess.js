@@ -1278,9 +1278,19 @@ function noisyDuffing
     
 }
 
-function josephsonJunction
-{
-    
+function josephsonJunction(
+    phi,
+    omega,
+    current,
+    dt = 0.01
+) {
+
+    return phi +
+        (
+            omega +
+            current *
+            Math.sin(phi)
+        ) * dt;
 }
 
 function lampertiTransformation(
