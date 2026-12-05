@@ -1140,7 +1140,36 @@ function littlesFormula(
     };
 }
 
-function pollaczekKhinchineFormula
-{
+function pollaczekKhinchineFormula(
+    lambda,
+    meanService,
+    secondMomentService
+) {
 
+    const rho =
+        lambda *
+        meanService;
+
+    if (rho >= 1) {
+
+        return {
+            stable: false
+        };
+    }
+
+    const waitingTimeQueue =
+        (
+            lambda *
+            secondMomentService
+        ) /
+        (
+            2 *
+            (1 - rho)
+        );
+
+    return {
+        utilization: rho,
+        waitingTimeQueue,
+        stable: true
+    };
 }
