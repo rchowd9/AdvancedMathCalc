@@ -1263,9 +1263,17 @@ function coupledLotkaVolterra
     
 }
 
-function verhulstLogistic
-{
-    
+function verhulstLogistic(
+    x,
+    r,
+    K,
+    dt = 0.01
+) {
+
+    return x +
+        r*x*
+        (1-x/K)*
+        dt;
 }
 
 function proteinKinetics(
