@@ -920,11 +920,28 @@ function strictlyStationaryProcess(samples) {
     };
 }
 
-function diffusionProcess
-{
-    
-}
+function diffusionProcess(
+    x0,
+    drift,
+    diffusion,
+    dt = 0.01
+) {
 
+    const dW =
+        Math.sqrt(dt) *
+        (Math.random()*2-1);
+
+    const x1 =
+        x0 +
+        drift(x0)*dt +
+        diffusion(x0)*dW;
+
+    return {
+        currentState: x0,
+        nextState: x1,
+        increment: dW
+    };
+}
 function ergodicProcess
 {
     
