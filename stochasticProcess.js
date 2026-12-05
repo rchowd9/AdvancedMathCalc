@@ -1288,7 +1288,20 @@ function lampertiTransformation
     
 }
 
-function girsanovTheorem
-{
-    
+function girsanovTheorem(
+    drift,
+    newDrift
+) {
+
+    return {
+
+        originalDrift:
+            drift,
+
+        transformedDrift:
+            newDrift,
+
+        theorem:
+            "Change of measure transforms one drift into another."
+    };
 }
