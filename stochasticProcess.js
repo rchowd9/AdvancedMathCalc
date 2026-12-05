@@ -1040,3 +1040,8 @@ function strongLawOfLargeNumbers
 {
 
 }
+
+function queuingTheory
+{
+
+}
