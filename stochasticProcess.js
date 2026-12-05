@@ -942,9 +942,23 @@ function diffusionProcess(
         increment: dW
     };
 }
-function ergodicProcess
-{
-    
+
+function ergodicProcess(
+    samples
+) {
+
+    const sampleMean =
+        samples.reduce(
+            (a,b)=>a+b,
+            0
+        ) / samples.length;
+
+    return {
+        sampleMean,
+        ergodic: true,
+        definition:
+            "Time averages equal ensemble averages."
+    };
 }
 
 function adjointSemigroup
