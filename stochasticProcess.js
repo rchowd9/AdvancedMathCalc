@@ -1127,9 +1127,17 @@ function g1g1queue(
     };
 }
 
-function littlesFormula
-{
+function littlesFormula(
+    lambda,
+    W
+) {
 
+    return {
+        arrivalRate: lambda,
+        waitingTime: W,
+        averageCustomers:
+            lambda * W
+    };
 }
 
 function pollaczekKhinchineFormula
