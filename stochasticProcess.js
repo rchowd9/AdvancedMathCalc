@@ -1045,3 +1045,8 @@ function queuingTheory
 {
 
 }
+
+function g1g1queue
+{
+
+}
