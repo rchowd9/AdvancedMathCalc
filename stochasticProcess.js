@@ -1228,9 +1228,22 @@ function stratonovichIntegral
     
 }
 
-function langevinEquation
-{
-    
+function langevinEquation(
+    x,
+    gamma,
+    force,
+    noise,
+    dt = 0.01
+) {
+
+    const dW =
+        Math.sqrt(dt) *
+        (Math.random()*2 -1);
+
+    return x
+        - gamma*x*dt
+        + force*dt
+        + noise*dW;
 }
 
 function frobeniusForm(
