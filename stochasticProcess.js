@@ -1193,3 +1193,8 @@ function itoIntegral
 {
     
 }
+
+function stratonovichIntegral
+{
+    
+}
