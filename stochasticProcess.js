@@ -1258,3 +1258,8 @@ function lampertiTransformation
 {
     
 }
+
+function girsanovTheorem
+{
+    
+}
