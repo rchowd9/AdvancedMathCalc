@@ -899,5 +899,10 @@ function poissonConditionalDistribution(
 
 function strictlyStationaryProcess
 {
+
+}
+
+function diffusionProcess
+{
     
 }
