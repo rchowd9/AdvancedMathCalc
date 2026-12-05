@@ -906,3 +906,8 @@ function diffusionProcess
 {
     
 }
+
+function ergodicProcess
+{
+    
+}
