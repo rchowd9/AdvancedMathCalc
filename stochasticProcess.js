@@ -1190,9 +1190,27 @@ function stochasticDifferentialEquation(
         diffusion(x)*dW;
 }
 
-function landuaStuart
-{
-    
+function landauStuart(
+    z,
+    mu,
+    omega,
+    dt = 0.01
+) {
+
+    const magnitude =
+        Math.abs(z);
+
+    const dz =
+        (
+            mu -
+            magnitude*magnitude
+        ) * z * dt;
+
+    return {
+        next:
+            z + dz,
+        magnitude
+    };
 }
 
 function riemannStieltjes
