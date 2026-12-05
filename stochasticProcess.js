@@ -1025,3 +1025,18 @@ function multidimensionalDiffusionProcess(
         nextState
     };
 }
+
+function lawOfLargeNumbers
+{
+
+}
+
+function renewalProcess
+{
+
+}
+
+function strongLawOfLargeNumbers
+{
+
+}
