@@ -1238,9 +1238,20 @@ function frobeniusForm
     
 }
 
-function feymanKacformula
-{
-    
+function feymanKacformula(
+    payoff,
+    paths
+) {
+
+    const values =
+        paths.map(payoff);
+
+    return (
+        values.reduce(
+            (a,b)=>a+b,
+            0
+        ) / values.length
+    );
 }
 
 function fokkerPlanck(
