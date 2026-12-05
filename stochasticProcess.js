@@ -1248,9 +1248,21 @@ function fokkerPlanck
     
 }
 
-function ornsteinUhlenbeck
-{
-    
+function ornsteinUhlenbeck(
+    x,
+    theta,
+    mu,
+    sigma,
+    dt = 0.01
+) {
+
+    const dW =
+        Math.sqrt(dt) *
+        (Math.random()*2-1);
+
+    return x +
+        theta*(mu-x)*dt +
+        sigma*dW;
 }
 
 function coxIngersollRoss(
