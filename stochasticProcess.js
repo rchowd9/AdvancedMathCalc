@@ -975,3 +975,8 @@ function adjointSemigroup(
         adjoint
     };
 }
+
+function multidimensionalDiffusionProcess
+{
+    
+}
