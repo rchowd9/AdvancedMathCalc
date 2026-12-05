@@ -1111,9 +1111,20 @@ function queuingTheory(
     };
 }
 
-function g1g1queue
-{
+function g1g1queue(
+    arrivalMean,
+    serviceMean
+) {
 
+    const rho =
+        arrivalMean /
+        serviceMean;
+
+    return {
+        utilization: rho,
+        stable: rho < 1,
+        queue: "G/G/1"
+    };
 }
 
 function littlesFormula
