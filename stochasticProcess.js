@@ -1218,3 +1218,8 @@ function fokkerPlanck
 {
     
 }
+
+function ornsteinUhlenbeck
+{
+    
+}
