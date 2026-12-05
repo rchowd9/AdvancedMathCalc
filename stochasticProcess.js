@@ -1053,9 +1053,25 @@ function lawOfLargeNumbers(
 }
 
 
-function renewalProcess
-{
+function renewalProcess(
+    interArrivalTimes
+) {
 
+    let total = 0;
+
+    const renewals = [];
+
+    for (const time of interArrivalTimes) {
+
+        total += time;
+
+        renewals.push(total);
+    }
+
+    return {
+        interArrivalTimes,
+        renewalTimes: renewals
+    };
 }
 
 function strongLawOfLargeNumbers
