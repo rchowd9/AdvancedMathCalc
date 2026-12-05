@@ -1233,3 +1233,8 @@ function coupledLotkaVolterra
 {
     
 }
+
+function verhulstLogistic
+{
+    
+}
