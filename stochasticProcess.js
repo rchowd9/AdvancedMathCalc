@@ -1562,9 +1562,19 @@ function continuousTimeMarkovChain(
     };
 }
 
-function discreteTimeMarkovChain
-{
+function discreteTimeMarkovChain(
+    states,
+    transitionMatrix,
+    currentState
+) {
 
+    return {
+        currentState,
+        transitionRow:
+            transitionMatrix[
+                currentState
+            ]
+    };
 }
 
 function chapmanKolmogorovEquation
