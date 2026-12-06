@@ -1943,11 +1943,18 @@ function dirichletForm(
     );
 }
 
-function bakryEmeryCriterion
-{
+function bakryEmeryCriterion(
+    curvature,
+    threshold = 0
+) {
 
+    return {
+        curvature,
+        criterionSatisfied:
+            curvature >
+            threshold
+    };
 }
-
 function spectralGap
 {
 
