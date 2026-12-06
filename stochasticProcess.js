@@ -1761,9 +1761,24 @@ function markovianQueue(
     };
 }
 
-function twoStationQueue
-{
+function twoStationQueue(
+    lambda,
+    mu1,
+    mu2
+) {
 
+    return {
+
+        station1:
+            lambda / mu1,
+
+        station2:
+            lambda / mu2,
+
+        stable:
+            lambda < mu1 &&
+            lambda < mu2
+    };
 }
 
 function queueingNetwork
