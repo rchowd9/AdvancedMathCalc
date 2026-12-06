@@ -1599,3 +1599,8 @@ function twoStationQueue
 {
 
 }
+
+function queueingNetwork
+{
+
+}
