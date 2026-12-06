@@ -1847,9 +1847,25 @@ function embeddedMarkovChain(
     return P;
 }
 
-function hermitePolynomial(n, x)
-{
+function hermitePolynomial(n, x) {
 
+    if (n === 0) return 1;
+    if (n === 1) return 2 * x;
+
+    let H0 = 1;
+    let H1 = 2 * x;
+
+    for (let k = 2; k <= n; k++) {
+
+        const H =
+            2 * x * H1 -
+            2 * (k - 1) * H0;
+
+        H0 = H1;
+        H1 = H;
+    }
+
+    return H1;
 }
 
 function hilbertSpace
