@@ -1846,3 +1846,5 @@ function embeddedMarkovChain(
 
     return P;
 }
+
+function hermitePolynomial(n, x) {
