@@ -1535,9 +1535,31 @@ function girsanovTheorem(
     };
 }
 
-function continuousTimeMarkovChain
-{
+function continuousTimeMarkovChain(
+    states,
+    generatorMatrix,
+    currentState,
+    dt = 0.01
+) {
 
+    const row =
+        generatorMatrix[currentState];
+
+    const probabilities =
+        row.map(
+            value =>
+                value > 0
+                    ? value * dt
+                    : 0
+        );
+
+    return {
+        currentState,
+        infinitesimalGenerator:
+            row,
+        transitionProbabilities:
+            probabilities
+    };
 }
 
 function discreteTimeMarkovChain
