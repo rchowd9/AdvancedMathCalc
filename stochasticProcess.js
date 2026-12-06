@@ -1868,7 +1868,7 @@ function hermitePolynomial(n, x) {
     return H1;
 }
 
-function hilbertSpace
+function hilbertSpace(v1, v2)
 {
 
 }
