@@ -1631,9 +1631,32 @@ function yuleProcess(
     };
 }
 
-function birthDeathProcess
-{
+function birthDeathProcess(
+    population,
+    birthRate,
+    deathRate,
+    dt = 0.01
+) {
 
+    const births =
+        birthRate *
+        population *
+        dt;
+
+    const deaths =
+        deathRate *
+        population *
+        dt;
+
+    return {
+        currentPopulation:
+            population,
+
+        nextPopulation:
+            population +
+            births -
+            deaths
+    };
 }
 
 function formalConstruction
