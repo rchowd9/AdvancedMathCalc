@@ -1881,3 +1881,8 @@ function bakryEmeryCriterion
 {
 
 }
+
+function spectralGap
+{
+
+}
