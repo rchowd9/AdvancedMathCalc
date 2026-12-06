@@ -1544,3 +1544,8 @@ function discreteTimeMarkovChain
 {
 
 }
+
+function chapmanKolmogorovEquation
+{
+
+}
