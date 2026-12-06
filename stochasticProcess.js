@@ -1861,3 +1861,8 @@ function poincareInequality
 {
 
 }
+
+function smoluchowskiEquation
+{
+
+}
