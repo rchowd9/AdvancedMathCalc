@@ -1871,3 +1871,8 @@ function gibbsDistribution
 {
 
 }
+
+function dirichletForm
+{
+
+}
