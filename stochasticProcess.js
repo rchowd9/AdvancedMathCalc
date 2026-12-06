@@ -1868,9 +1868,16 @@ function hermitePolynomial(n, x) {
     return H1;
 }
 
-function hilbertSpace(v1, v2)
-{
+function hilbertSpace(v1, v2) {
 
+    const innerProduct =
+        math.dot(v1, v2);
+
+    return {
+        innerProduct,
+        norm1: math.norm(v1),
+        norm2: math.norm(v2)
+    };
 }
 
 function poincareInequality
