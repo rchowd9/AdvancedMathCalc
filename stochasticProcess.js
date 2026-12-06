@@ -1898,9 +1898,20 @@ function poincareInequality(
     };
 }
 
-function smoluchowskiEquation
-{
+function smoluchowskiEquation(
+    density,
+    potentialGradient,
+    diffusion
+) {
 
+    return {
+        density,
+        drift:
+            -potentialGradient,
+        diffusion,
+        equation:
+            "∂ρ/∂t = ∇·(D∇ρ + ρ∇V)"
+    };
 }
 
 function gibbsDistribution
