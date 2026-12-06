@@ -1549,3 +1549,8 @@ function chapmanKolmogorovEquation
 {
 
 }
+
+function jumpRate
+{
+
+}
