@@ -1554,3 +1554,8 @@ function jumpRate
 {
 
 }
+
+function mmSqueue
+{
+
+}
