@@ -1594,3 +1594,8 @@ function markovianQueue
 {
 
 }
+
+function twoStationQueue
+{
+
+}
