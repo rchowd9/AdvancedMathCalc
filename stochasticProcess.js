@@ -1681,9 +1681,41 @@ function formalConstruction(
     };
 }
 
-function uniformization
-{
+function uniformization(Q) {
 
+    let lambda = 0;
+
+    for (
+        let i = 0;
+        i < Q.length;
+        i++
+    ) {
+
+        lambda = Math.max(
+            lambda,
+            -Q[i][i]
+        );
+    }
+
+    const I =
+        math.identity(
+            Q.length
+        );
+
+    const P =
+        math.add(
+            I,
+            math.divide(
+                Q,
+                lambda
+            )
+        );
+
+    return {
+        uniformizationRate:
+            lambda,
+        transitionMatrix: P
+    };
 }
 
 function kolmogorovForwardEquation
