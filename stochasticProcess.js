@@ -1564,3 +1564,8 @@ function yuleProcess
 {
 
 }
+
+function birthDeathProcess
+{
+
+}
