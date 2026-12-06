@@ -1880,9 +1880,22 @@ function hilbertSpace(v1, v2) {
     };
 }
 
-function poincareInequality
-{
+function poincareInequality(
+    variance,
+    gradientNormSquared,
+    constant
+) {
 
+    return {
+        lhs: variance,
+        rhs:
+            constant *
+            gradientNormSquared,
+        satisfied:
+            variance <=
+            constant *
+            gradientNormSquared
+    };
 }
 
 function smoluchowskiEquation
