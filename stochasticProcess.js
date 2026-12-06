@@ -1589,9 +1589,12 @@ function chapmanKolmogorovEquation(
 }
 
 
-function jumpRate
-{
+function jumpRate(
+    Q,
+    state
+) {
 
+    return -Q[state][state];
 }
 
 function mmSqueue
