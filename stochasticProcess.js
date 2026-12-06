@@ -1781,9 +1781,27 @@ function twoStationQueue(
     };
 }
 
-function queueingNetwork
-{
+function queueingNetwork(
+    arrivals,
+    services
+) {
 
+    return arrivals.map(
+        (arrival, i) => ({
+
+            node: i,
+
+            arrivalRate:
+                arrival,
+
+            serviceRate:
+                services[i],
+
+            utilization:
+                arrival /
+                services[i]
+        })
+    );
 }
 
 function embeddedMarkovChain
