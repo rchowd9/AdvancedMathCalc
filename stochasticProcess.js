@@ -1569,3 +1569,8 @@ function birthDeathProcess
 {
 
 }
+
+function formalConstruction
+{
+
+}
