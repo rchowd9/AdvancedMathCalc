@@ -1537,5 +1537,10 @@ function girsanovTheorem(
 
 function continuousTimeMarkovChain
 {
-    
+
+}
+
+function discreteTimeMarkovChain
+{
+
 }
