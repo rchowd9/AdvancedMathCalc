@@ -1718,9 +1718,15 @@ function uniformization(Q) {
     };
 }
 
-function kolmogorovForwardEquation
-{
+function kolmogorovForwardEquation(
+    probabilityVector,
+    generatorMatrix
+) {
 
+    return math.multiply(
+        probabilityVector,
+        generatorMatrix
+    );
 }
 
 function kolmogorovBackwardEquation
