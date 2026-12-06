@@ -1597,9 +1597,23 @@ function jumpRate(
     return -Q[state][state];
 }
 
-function mmSqueue
-{
+function mmSqueue(
+    lambda,
+    mu,
+    servers
+) {
 
+    const rho =
+        lambda /
+        (servers * mu);
+
+    return {
+        arrivalRate: lambda,
+        serviceRate: mu,
+        servers,
+        utilization: rho,
+        stable: rho < 1
+    };
 }
 
 function yuleProcess
