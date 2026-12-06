@@ -1740,9 +1740,25 @@ function kolmogorovBackwardEquation(
     );
 }
 
-function markovianQueue
-{
+function markovianQueue(
+    lambda,
+    mu
+) {
 
+    const rho =
+        lambda / mu;
+
+    return {
+
+        utilization: rho,
+
+        expectedCustomers:
+            rho /
+            (1-rho),
+
+        stable:
+            rho < 1
+    };
 }
 
 function twoStationQueue
