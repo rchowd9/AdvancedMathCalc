@@ -1926,9 +1926,21 @@ function gibbsDistribution(
     );
 }
 
-function dirichletForm
-{
+function dirichletForm(
+    f,
+    generatorMatrix
+) {
 
+    const Lf =
+        math.multiply(
+            generatorMatrix,
+            f
+        );
+
+    return -math.dot(
+        f,
+        Lf
+    );
 }
 
 function bakryEmeryCriterion
