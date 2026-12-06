@@ -1866,3 +1866,8 @@ function smoluchowskiEquation
 {
 
 }
+
+function gibbsDistribution
+{
+
+}
