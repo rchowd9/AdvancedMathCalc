@@ -1577,10 +1577,17 @@ function discreteTimeMarkovChain(
     };
 }
 
-function chapmanKolmogorovEquation
-{
+function chapmanKolmogorovEquation(
+    P1,
+    P2
+) {
 
+    return math.multiply(
+        P1,
+        P2
+    );
 }
+
 
 function jumpRate
 {
