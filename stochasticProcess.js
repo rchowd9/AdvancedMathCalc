@@ -1589,3 +1589,8 @@ function kolmogorovBackwardEquation
 {
 
 }
+
+function markovianQueue
+{
+
+}
