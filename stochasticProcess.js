@@ -1534,3 +1534,8 @@ function girsanovTheorem(
             "Change of measure transforms one drift into another."
     };
 }
+
+function continuousTimeMarkovChain
+{
+    
+}
