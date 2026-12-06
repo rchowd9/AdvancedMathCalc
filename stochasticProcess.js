@@ -1804,7 +1804,45 @@ function queueingNetwork(
     );
 }
 
-function embeddedMarkovChain
-{
+function embeddedMarkovChain(
+    Q
+) {
 
+    const P =
+        Array(Q.length)
+            .fill(null)
+            .map(() =>
+                Array(Q.length)
+                    .fill(0)
+            );
+
+    for (
+        let i = 0;
+        i < Q.length;
+        i++
+    ) {
+
+        const rate =
+            -Q[i][i];
+
+        if (rate === 0) {
+            continue;
+        }
+
+        for (
+            let j = 0;
+            j < Q.length;
+            j++
+        ) {
+
+            if (i !== j) {
+
+                P[i][j] =
+                    Q[i][j] /
+                    rate;
+            }
+        }
+    }
+
+    return P;
 }
