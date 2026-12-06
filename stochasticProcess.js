@@ -1729,9 +1729,15 @@ function kolmogorovForwardEquation(
     );
 }
 
-function kolmogorovBackwardEquation
-{
+function kolmogorovBackwardEquation(
+    generatorMatrix,
+    probabilityVector
+) {
 
+    return math.multiply(
+        generatorMatrix,
+        probabilityVector
+    );
 }
 
 function markovianQueue
