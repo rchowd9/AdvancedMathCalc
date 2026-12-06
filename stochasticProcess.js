@@ -1856,3 +1856,8 @@ function hilbertSpace
 {
 
 }
+
+function poincareInequality
+{
+
+}
