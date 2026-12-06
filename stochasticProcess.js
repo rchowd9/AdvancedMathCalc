@@ -1604,3 +1604,8 @@ function queueingNetwork
 {
 
 }
+
+function embeddedMarkovChain
+{
+
+}
