@@ -1579,3 +1579,8 @@ function uniformization
 {
 
 }
+
+function kolmogorovForwardEquation
+{
+
+}
