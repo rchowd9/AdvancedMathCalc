@@ -1849,5 +1849,10 @@ function embeddedMarkovChain(
 
 function hermitePolynomial(n, x)
 {
-    
+
+}
+
+function hilbertSpace
+{
+
 }
