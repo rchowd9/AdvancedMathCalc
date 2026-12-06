@@ -1876,3 +1876,8 @@ function dirichletForm
 {
 
 }
+
+function bakryEmeryCriterion
+{
+
+}
