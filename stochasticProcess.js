@@ -1616,9 +1616,19 @@ function mmSqueue(
     };
 }
 
-function yuleProcess
-{
+function yuleProcess(
+    population,
+    birthRate,
+    t
+) {
 
+    return {
+        expectedPopulation:
+            population *
+            Math.exp(
+                birthRate * t
+            )
+    };
 }
 
 function birthDeathProcess
