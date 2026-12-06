@@ -1659,9 +1659,26 @@ function birthDeathProcess(
     };
 }
 
-function formalConstruction
-{
+function formalConstruction(
+    generatorMatrix
+) {
 
+    return {
+
+        generatorMatrix,
+
+        rowSums:
+            generatorMatrix.map(
+                row =>
+                    row.reduce(
+                        (a,b)=>a+b,
+                        0
+                    )
+            ),
+
+        theorem:
+            "Rows of Q sum to zero."
+    };
 }
 
 function uniformization
