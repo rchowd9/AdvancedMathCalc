@@ -1955,7 +1955,26 @@ function bakryEmeryCriterion(
             threshold
     };
 }
-function spectralGap
-{
 
+function spectralGap(
+    eigenvalues
+) {
+
+    const sorted =
+        [...eigenvalues]
+            .sort(
+                (a,b) => b-a
+            );
+
+    return {
+        largest:
+            sorted[0],
+
+        secondLargest:
+            sorted[1],
+
+        spectralGap:
+            sorted[0] -
+            sorted[1]
+    };
 }
