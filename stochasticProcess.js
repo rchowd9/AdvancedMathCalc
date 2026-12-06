@@ -1914,9 +1914,16 @@ function smoluchowskiEquation(
     };
 }
 
-function gibbsDistribution
-{
+function gibbsDistribution(
+    energy,
+    temperature,
+    boltzmannConstant = 1
+) {
 
+    return Math.exp(
+        -energy /
+        (boltzmannConstant * temperature)
+    );
 }
 
 function dirichletForm
