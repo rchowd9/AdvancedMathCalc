@@ -2069,3 +2069,7 @@ function subcritical
 
 }
 
+function supercritical
+{
+
+}
