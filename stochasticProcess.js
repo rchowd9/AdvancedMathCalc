@@ -2125,9 +2125,14 @@ function gamblersRuin(
     );
 }
 
-function symmetricRandomWalk
-{
+function symmetricRandomWalk(
+    steps
+) {
 
+    return randomWalk(
+        steps,
+        0.5
+    );
 }
 
 function exponentialMartingale
