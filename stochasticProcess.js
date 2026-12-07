@@ -1978,3 +1978,8 @@ function spectralGap(
             sorted[1]
     };
 }
+
+function martingale
+{
+    
+}
