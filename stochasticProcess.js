@@ -1998,3 +1998,8 @@ function jensenInequality
 {
 
 }
+
+function randomWalk
+{
+
+}
