@@ -2053,3 +2053,13 @@ function leftContinuousRandomWalk
 {
 
 }
+
+function cramerEstimateOfRuin
+{
+
+}
+
+function polyaUrn
+{
+
+}
