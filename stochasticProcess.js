@@ -2018,10 +2018,35 @@ function conditionalExpectation(
     );
 }
 
-function jensenInequality
-{
+function jensenInequality(
+    samples,
+    convexFunction
+) {
 
+    const expectation =
+        conditionalExpectation(
+            samples
+        );
+
+    const lhs =
+        convexFunction(
+            expectation
+        );
+
+    const rhs =
+        conditionalExpectation(
+            samples.map(
+                convexFunction
+            )
+        );
+
+    return {
+        leftSide: lhs,
+        rightSide: rhs,
+        satisfied: lhs <= rhs
+    };
 }
+
 
 function randomWalk
 {
