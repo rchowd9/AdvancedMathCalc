@@ -2210,9 +2210,15 @@ function leftContinuousRandomWalk
 
 }
 
-function cramerEstimateOfRuin
-{
+function cramerEstimateOfRuin(
+    capital,
+    adjustmentCoefficient
+) {
 
+    return Math.exp(
+        -adjustmentCoefficient *
+        capital
+    );
 }
 
 function polyaUrn(
