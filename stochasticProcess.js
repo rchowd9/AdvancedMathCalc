@@ -1981,5 +1981,10 @@ function spectralGap(
 
 function martingale
 {
-    
+
+}
+
+function indicatorFunction
+{
+
 }
