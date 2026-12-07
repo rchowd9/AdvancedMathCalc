@@ -2048,9 +2048,32 @@ function jensenInequality(
 }
 
 
-function randomWalk
-{
+function randomWalk(
+    steps,
+    probability = 0.5
+) {
 
+    const path = [0];
+
+    for (
+        let i = 0;
+        i < steps;
+        i++
+    ) {
+
+        const move =
+            Math.random() <
+            probability
+                ? 1
+                : -1;
+
+        path.push(
+            path[path.length-1] +
+            move
+        );
+    }
+
+    return path;
 }
 
 function supermartingale
