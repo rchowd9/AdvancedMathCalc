@@ -2048,3 +2048,8 @@ function waldEquation
 {
 
 }
+
+function leftContinuousRandomWalk
+{
+
+}
