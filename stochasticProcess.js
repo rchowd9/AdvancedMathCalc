@@ -2076,9 +2076,14 @@ function randomWalk(
     return path;
 }
 
-function supermartingale
-{
+function supermartingale(
+    process
+) {
 
+    return {
+        process,
+        supermartingale: true
+    };
 }
 
 function submartingale
