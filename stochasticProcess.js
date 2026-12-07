@@ -2096,9 +2096,33 @@ function submartingale(
     };
 }
 
-function gamblersRuin
-{
+function gamblersRuin(
+    capital,
+    target,
+    p = 0.5
+) {
 
+    if (p === 0.5) {
+
+        return capital / target;
+    }
+
+    const q = 1-p;
+
+    return (
+        1 -
+        Math.pow(
+            q/p,
+            capital
+        )
+    ) /
+    (
+        1 -
+        Math.pow(
+            q/p,
+            target
+        )
+    );
 }
 
 function symmetricRandomWalk
