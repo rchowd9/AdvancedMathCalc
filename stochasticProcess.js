@@ -2028,3 +2028,13 @@ function exponentialMartingale
 {
 
 }
+
+function othogonalMartingale
+{
+
+}
+
+function predictableProcess
+{
+
+}
