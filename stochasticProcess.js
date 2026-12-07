@@ -2086,9 +2086,14 @@ function supermartingale(
     };
 }
 
-function submartingale
-{
+function submartingale(
+    process
+) {
 
+    return {
+        process,
+        submartingale: true
+    };
 }
 
 function gamblersRuin
