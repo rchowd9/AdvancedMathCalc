@@ -2018,3 +2018,8 @@ function gamblersRuin
 {
 
 }
+
+function symmetricRandomWalk
+{
+
+}
