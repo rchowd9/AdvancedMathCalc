@@ -2038,3 +2038,8 @@ function predictableProcess
 {
 
 }
+
+function stoppingTime
+{
+
+}
