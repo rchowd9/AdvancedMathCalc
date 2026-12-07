@@ -2179,9 +2179,14 @@ function orthogonalMartingale(
     };
 }
 
-function predictableProcess
-{
+function predictableProcess(
+    values
+) {
 
+    return values.slice(
+        0,
+        values.length - 1
+    );
 }
 
 function stoppingTime
