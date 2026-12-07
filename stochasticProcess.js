@@ -2189,10 +2189,10 @@ function predictableProcess(
     );
 }
 
-function stoppingTime
-{
-
-}
+stoppingTime(
+    [1,2,3,7,8],
+    x => x > 5
+);
 
 function waldEquation(
     expectedIncrement,
