@@ -2257,7 +2257,14 @@ function subcritical
 
 }
 
-function supercritical
-{
+function supercritical(
+    meanOffspring
+) {
 
+    return {
+        supercritical:
+            meanOffspring > 1,
+        positiveSurvivalProbability:
+            meanOffspring > 1
+    };
 }
