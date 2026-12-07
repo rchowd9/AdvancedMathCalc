@@ -2006,9 +2006,16 @@ function indicatorFunction(
     );
 }
 
-function conditionalExpectation
-{
+function conditionalExpectation(
+    samples
+) {
 
+    return (
+        samples.reduce(
+            (a,b)=>a+b,
+            0
+        ) / samples.length
+    );
 }
 
 function jensenInequality
