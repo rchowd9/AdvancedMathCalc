@@ -2013,3 +2013,8 @@ function submartingale
 {
 
 }
+
+function gamblersRuin
+{
+
+}
