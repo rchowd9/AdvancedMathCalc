@@ -1993,3 +1993,8 @@ function conditionalExpectation
 {
 
 }
+
+function jensenInequality
+{
+
+}
