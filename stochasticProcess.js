@@ -2194,9 +2194,15 @@ function stoppingTime
 
 }
 
-function waldEquation
-{
+function waldEquation(
+    expectedIncrement,
+    expectedStoppingTime
+) {
 
+    return (
+        expectedIncrement *
+        expectedStoppingTime
+    );
 }
 
 function leftContinuousRandomWalk
