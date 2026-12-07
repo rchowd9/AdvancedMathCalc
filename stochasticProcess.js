@@ -1988,3 +1988,8 @@ function indicatorFunction
 {
 
 }
+
+function conditionalExpectation
+{
+
+}
