@@ -2252,9 +2252,16 @@ function polyaUrn(
     };
 }
 
-function subcritical
-{
+function subcritical(
+    meanOffspring
+) {
 
+    return {
+        subcritical:
+            meanOffspring < 1,
+        extinction:
+            true
+    };
 }
 
 function supercritical(
