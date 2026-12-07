@@ -2008,3 +2008,8 @@ function supermartingale
 {
 
 }
+
+function submartingale
+{
+
+}
