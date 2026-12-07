@@ -2063,3 +2063,9 @@ function polyaUrn
 {
 
 }
+
+function subcritical
+{
+
+}
+
