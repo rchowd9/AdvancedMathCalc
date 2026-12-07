@@ -2023,3 +2023,8 @@ function symmetricRandomWalk
 {
 
 }
+
+function exponentialMartingale
+{
+
+}
