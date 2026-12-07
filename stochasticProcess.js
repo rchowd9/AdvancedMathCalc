@@ -2151,9 +2151,32 @@ function exponentialMartingale(
     );
 }
 
-function othogonalMartingale
-{
+function orthogonalMartingale(
+    M,
+    N
+) {
 
+    let product = 0;
+
+    for (
+        let i = 0;
+        i < Math.min(
+            M.length,
+            N.length
+        );
+        i++
+    ) {
+
+        product +=
+            M[i] * N[i];
+    }
+
+    return {
+        orthogonal:
+            Math.abs(
+                product
+            ) < 1e-10
+    };
 }
 
 function predictableProcess
