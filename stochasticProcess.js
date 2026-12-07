@@ -2205,9 +2205,17 @@ function waldEquation(
     );
 }
 
-function leftContinuousRandomWalk
-{
+function leftContinuousRandomWalk(
+    steps
+) {
 
+    const walk =
+        randomWalk(steps);
+
+    return walk.slice(
+        0,
+        walk.length - 1
+    );
 }
 
 function cramerEstimateOfRuin(
