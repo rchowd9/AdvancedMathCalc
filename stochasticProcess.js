@@ -2215,9 +2215,41 @@ function cramerEstimateOfRuin
 
 }
 
-function polyaUrn
-{
+function polyaUrn(
+    red,
+    blue,
+    draws
+) {
 
+    let r = red;
+    let b = blue;
+
+    for (
+        let i = 0;
+        i < draws;
+        i++
+    ) {
+
+        const total = r+b;
+
+        if (
+            Math.random() <
+            r/total
+        ) {
+
+            r++;
+        }
+
+        else {
+
+            b++;
+        }
+    }
+
+    return {
+        red:r,
+        blue:b
+    };
 }
 
 function subcritical
