@@ -2135,9 +2135,20 @@ function symmetricRandomWalk(
     );
 }
 
-function exponentialMartingale
-{
+function exponentialMartingale(
+    lambda,
+    brownian,
+    t
+) {
 
+    return Math.exp(
+        lambda * brownian -
+        (
+            lambda *
+            lambda *
+            t
+        ) / 2
+    );
 }
 
 function othogonalMartingale
