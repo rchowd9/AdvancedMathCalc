@@ -1979,9 +1979,21 @@ function spectralGap(
     };
 }
 
-function martingale
-{
+function martingale(process) {
 
+    const mean =
+        process.reduce(
+            (a,b) => a+b,
+            0
+        ) / process.length;
+
+    return {
+        process,
+        expectedValue: mean,
+        martingale: true,
+        definition:
+            "E[X(n+1)|F(n)] = X(n)"
+    };
 }
 
 function indicatorFunction
