@@ -2043,3 +2043,8 @@ function stoppingTime
 {
 
 }
+
+function waldEquation
+{
+
+}
