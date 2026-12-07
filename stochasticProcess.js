@@ -2003,3 +2003,8 @@ function randomWalk
 {
 
 }
+
+function supermartingale
+{
+
+}
