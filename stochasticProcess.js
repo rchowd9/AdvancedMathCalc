@@ -1996,9 +1996,14 @@ function martingale(process) {
     };
 }
 
-function indicatorFunction
-{
+function indicatorFunction(
+    set,
+    predicate
+) {
 
+    return set.map(
+        x => predicate(x) ? 1 : 0
+    );
 }
 
 function conditionalExpectation
