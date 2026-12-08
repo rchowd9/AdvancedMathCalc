@@ -1,33 +1,57 @@
+import { all, create } from 'mathjs';
+
+const math = create(all, { matrix: 'Array' });
+
+// Random source used by every sampling function. Tests can swap in a seeded
+// generator with setStochasticRandomSource so walk/SDE output is reproducible.
+let rng = Math.random;
+
+function setStochasticRandomSource(source) {
+    rng = typeof source === 'function' ? source : Math.random;
+}
+
+// Standard normal draw (Box–Muller).
+function standardNormal() {
+    let u1 = rng();
+    while (u1 <= Number.EPSILON) u1 = rng();
+    const u2 = rng();
+    return Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
+}
+
+// Brownian increment ΔW ~ N(0, dt).
+function brownianIncrement(dt) {
+    return Math.sqrt(dt) * standardNormal();
+}
+
 function markovChain(
     states,
     transitionMatrix,
-    currentState
+    currentState,
+    random = rng()
 ) {
 
     const row =
         transitionMatrix[currentState];
 
-    const random =
-        Math.random();
-
     let cumulative = 0;
+    const cumulativeProbabilities = [];
+    let nextState = null;
 
     for (let i = 0; i < row.length; i++) {
 
         cumulative += row[i];
+        cumulativeProbabilities.push(cumulative);
 
-        if (random <= cumulative) {
-
-            return {
-                currentState,
-                nextState: i
-            };
+        if (nextState === null && random <= cumulative) {
+            nextState = i;
         }
     }
 
     return {
         currentState,
-        nextState: currentState
+        nextState: nextState ?? currentState,
+        random,
+        cumulativeProbabilities
     };
 }
 
@@ -117,48 +141,55 @@ function strongMarkovProperty(
     };
 }
 
-function irreducibleSet(P) {
+// States reachable from `start` along positive-probability transitions (including start).
+function reachableStates(P, start) {
 
     const n = P.length;
 
-    let reachable =
+    const reachable =
         Array(n)
             .fill(false);
 
-    reachable[0] = true;
+    reachable[start] = true;
 
-    for (
-        let k = 0;
-        k < n;
-        k++
-    ) {
+    const queue = [start];
+
+    while (queue.length) {
+
+        const i = queue.shift();
 
         for (
-            let i = 0;
-            i < n;
-            i++
+            let j = 0;
+            j < n;
+            j++
         ) {
 
-            if (!reachable[i]) {
-                continue;
-            }
+            if (P[i][j] > 0 && !reachable[j]) {
 
-            for (
-                let j = 0;
-                j < n;
-                j++
-            ) {
-
-                if (P[i][j] > 0) {
-
-                    reachable[j] =
-                        true;
-                }
+                reachable[j] = true;
+                queue.push(j);
             }
         }
     }
 
-    return reachable.every(Boolean);
+    return reachable;
+}
+
+// Irreducible: every state can reach every other state.
+function irreducibleSet(P) {
+
+    for (
+        let i = 0;
+        i < P.length;
+        i++
+    ) {
+
+        if (!reachableStates(P, i).every(Boolean)) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 function stationaryDistribution(
@@ -291,22 +322,6 @@ function doublyStochastic(P) {
     return true;
 }
 
-function renewalChain(
-    returnProbabilities
-) {
-
-    return {
-        renewal:
-            returnProbabilities
-                .reduce(
-                    (a,b)=>a+b,
-                    0
-                ),
-        probabilities:
-            returnProbabilities
-    };
-}
-
 function period(
     P,
     state,
@@ -411,7 +426,8 @@ function detailedBalance(
 function metropolisHastings(
     currentState,
     proposalFunction,
-    targetDensity
+    targetDensity,
+    random = rng()
 ) {
 
     const proposal =
@@ -427,7 +443,7 @@ function metropolisHastings(
         );
 
     if (
-        Math.random() < alpha
+        random < alpha
     ) {
 
         return proposal;
