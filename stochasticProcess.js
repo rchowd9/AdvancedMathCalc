@@ -2346,9 +2346,16 @@ function hedging(
     };
 }
 
-function riskNeutralProbability
-{
-    
+function riskNeutralProbability(
+    u,
+    d,
+    r
+) {
+
+    return (
+        (1 + r - d) /
+        (u - d)
+    );
 }
 
 function putCallParity
