@@ -2358,9 +2358,34 @@ function riskNeutralProbability(
     );
 }
 
-function putCallParity
-{
-    
+function putCallParity(
+    callPrice,
+    putPrice,
+    stockPrice,
+    strikePrice,
+    rate,
+    time
+) {
+
+    const left =
+        callPrice -
+        putPrice;
+
+    const right =
+        stockPrice -
+        strikePrice *
+        Math.exp(
+            -rate * time
+        );
+
+    return {
+        left,
+        right,
+        parityHolds:
+            Math.abs(
+                left-right
+            ) < 1e-6
+    };
 }
 
 function blackScholes
