@@ -940,12 +940,10 @@ function diffusionProcess(
     x0,
     drift,
     diffusion,
-    dt = 0.01
+    dt = 0.01,
+    dW = brownianIncrement(dt)
 ) {
 
-    const dW =
-        Math.sqrt(dt) *
-        (Math.random()*2-1);
 
     const x1 =
         x0 +
@@ -996,11 +994,9 @@ function multidimensionalDiffusionProcess(
     state,
     driftFunction,
     diffusionMatrixFunction,
-    dt = 0.01
+    dt = 0.01,
+    dW = Array(state.length).fill(0).map(() => brownianIncrement(dt))
 ) {
-
-    const dimension =
-        state.length;
 
     const drift =
         driftFunction(state);
@@ -1009,15 +1005,6 @@ function multidimensionalDiffusionProcess(
         diffusionMatrixFunction(
             state
         );
-
-    const dW =
-        Array(dimension)
-            .fill(0)
-            .map(
-                () =>
-                    Math.sqrt(dt) *
-                    (Math.random()*2 - 1)
-            );
 
     const diffusionTerm =
         math.multiply(
@@ -1194,12 +1181,10 @@ function stochasticDifferentialEquation(
     x,
     drift,
     diffusion,
-    dt = 0.01
+    dt = 0.01,
+    dW = brownianIncrement(dt)
 ) {
 
-    const dW =
-        Math.sqrt(dt) *
-        (Math.random()*2 - 1);
 
     return x +
         drift(x)*dt +
@@ -1304,12 +1289,10 @@ function langevinEquation(
     gamma,
     force,
     noise,
-    dt = 0.01
+    dt = 0.01,
+    dW = brownianIncrement(dt)
 ) {
 
-    const dW =
-        Math.sqrt(dt) *
-        (Math.random()*2 -1);
 
     return x
         - gamma*x*dt
@@ -1390,12 +1373,10 @@ function ornsteinUhlenbeck(
     theta,
     mu,
     sigma,
-    dt = 0.01
+    dt = 0.01,
+    dW = brownianIncrement(dt)
 ) {
 
-    const dW =
-        Math.sqrt(dt) *
-        (Math.random()*2-1);
 
     return x +
         theta*(mu-x)*dt +
@@ -1407,12 +1388,10 @@ function coxIngersollRoss(
     kappa,
     theta,
     sigma,
-    dt = 0.01
+    dt = 0.01,
+    dW = brownianIncrement(dt)
 ) {
 
-    const dW =
-        Math.sqrt(dt) *
-        (Math.random()*2-1);
 
     return r +
         kappa*(theta-r)*dt +
@@ -2078,7 +2057,7 @@ function randomWalk(
     ) {
 
         const move =
-            Math.random() <
+            rng() <
             probability
                 ? 1
                 : -1;
@@ -2263,7 +2242,7 @@ function polyaUrn(
         const total = r+b;
 
         if (
-            Math.random() <
+            rng() <
             r/total
         ) {
 
