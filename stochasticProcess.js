@@ -2299,3 +2299,8 @@ function twoPeriodBinaryTree
 {
     
 }
+
+function hedging
+{
+    
+}
