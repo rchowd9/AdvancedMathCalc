@@ -106,6 +106,14 @@ evalBtn.addEventListener('click', () => {
       return;
     }
 
+    const stochasticMatch = expr.match(/^([a-zA-Z]\w*)\(/);
+    if (stochasticMatch && window.STOCHASTIC_MODE_NAMES?.has(stochasticMatch[1].toLowerCase())) {
+      solvedMessage = window.solveStochasticProcess(expr);
+      awardProgress(45, 'Stochastic process solved!', 'stochasticprocesses');
+      resultEl.textContent = solvedMessage;
+      return;
+    }
+
     if (expr.startsWith("proof(") || expr.startsWith("prove(")) {
       solvedMessage = solveProof(expr);
       awardProgress(45, 'Proof complete!', 'proofs');

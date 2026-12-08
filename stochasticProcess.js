@@ -5110,14 +5110,30 @@ function solveStochasticExpression(expression) {
         throw new Error(`Could not read ${match[1]}(…): ${error.message}`);
     }
     if (node.type !== 'FunctionNode') throw new Error('Enter a single stochastic-process formula call.');
-    const values = node.args.map((argument) => {
-        try {
-            return toPlain(argument.compile().evaluate());
-        } catch {
-            return argument.toString();
-        }
-    });
-    return solveStochasticProcess(match[1], values);
+    return solveStochasticProcess(match[1], node.args.map(evaluateArgument));
+}
+
+const FREE_VARIABLE = /^(x|t|s|x\d+)$/;
+
+function mentionsFreeVariable(node) {
+    return node.filter((child, path, parent) =>
+        child.isSymbolNode &&
+        !(parent && parent.isFunctionNode && path === 'fn') &&
+        FREE_VARIABLE.test(child.name)
+    ).length > 0;
+}
+
+function evaluateArgument(node) {
+    if (node.isArrayNode) return node.items.map(evaluateArgument);
+    // x, t and s would otherwise be read as mathjs units (t = tonne, s = second).
+    if (mentionsFreeVariable(node)) return node.toString();
+    let value;
+    try {
+        value = toPlain(node.compile().evaluate());
+    } catch {
+        return node.toString();
+    }
+    return math.isUnit(value) ? node.toString() : value;
 }
 
 export {

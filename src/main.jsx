@@ -12,6 +12,7 @@ import {
 import { STATISTICS_MODE_NAMES, solveStatistics } from '../statistics.js';
 import { DIFFERENTIAL_EQUATION_MODE_NAMES, solveDifferentialEquation } from '../differentialEquations.js';
 import { GENETICS_FORMULAS, solveGenetics } from '../genetics.js';
+import { STOCHASTIC_MODE_NAMES, solveStochasticExpression } from '../stochasticProcess.js';
 import * as computerScienceFunctions from '../computerSci.js';
 import * as binaryFunctions from '../binary.js';
 import '../style.css';
@@ -38,6 +39,8 @@ window.ARTIFICIAL_INTELLIGENCE_MODE_NAMES = ARTIFICIAL_INTELLIGENCE_MODE_NAMES;
 window.solveArtificialIntelligence = solveArtificialIntelligence;
 window.GENETICS_FORMULAS = GENETICS_FORMULAS;
 window.solveGenetics = solveGenetics;
+window.STOCHASTIC_MODE_NAMES = STOCHASTIC_MODE_NAMES;
+window.solveStochasticProcess = solveStochasticExpression;
 window.COMPUTER_SCIENCE_FUNCTIONS = computerScienceFunctions;
 window.BINARY_FUNCTIONS = binaryFunctions;
 window.COMPUTER_SCIENCE_EXPLANATIONS = computerScienceFunctions.COMPUTER_SCIENCE_EXPLANATIONS;
@@ -193,6 +196,8 @@ function App() {
           <button className="challenge-chip" data-expression="distributionStats(exp(-x^2 / 2), x, -5, 5)" type="button">Distribution moments</button>
           <button className="challenge-chip" data-expression="normalCdf(1.96, 0, 1)" type="button">Normal CDF</button>
           <button className="challenge-chip" data-expression="hardyWeinberg(0.7)" type="button">Hardy-Weinberg</button>
+          <button className="challenge-chip" data-expression="stationaryDistribution([[0.9, 0.1], [0.5, 0.5]])" type="button">Markov chain</button>
+          <button className="challenge-chip" data-expression="blackScholes(100, 100, 0.05, 0.2, 1)" type="button">Black-Scholes</button>
           <button className="challenge-chip" data-expression="frequency(0.02)" type="button">Frequency from period</button>
           <button className="challenge-chip" data-expression="combinations(6, 3)" type="button">Combinatorics</button>
           <button className="challenge-chip" data-expression="master_theorem(2, 2, n^2)" type="button">Master theorem</button>
@@ -536,6 +541,29 @@ function App() {
               <li>linearRegression([1, 2, 3], [2, 4, 5])</li>
               <li>chiSquareIndependence([[20, 30], [30, 20]])</li>
               <li>oneWayAnova([[1, 2, 3], [4, 5, 6]])</li>
+            </ul>
+          </div>
+          <div className="examples-group">
+            <h3>Stochastic Processes</h3>
+            <ul>
+              <li>markovChain(["Sun", "Rain"], [[0.9, 0.1], [0.5, 0.5]], "Sun")</li>
+              <li>transitionProbability([[0.9, 0.1], [0.5, 0.5]], 0, 1, 3)</li>
+              <li>stationaryDistribution([[0.9, 0.1], [0.5, 0.5]])</li>
+              <li>convergenceTheorem([[0.5, 0.5], [0.2, 0.8]])</li>
+              <li>markovPeriod([[0, 1], [1, 0]], 0)</li>
+              <li>poissonProcess(2, 3, 4)</li>
+              <li>nonHomogenousPoissonProcess(2*t, 0, 3)</li>
+              <li>markovianQueue(2, 3)</li>
+              <li>mmSqueue(4, 3, 2)</li>
+              <li>pollaczekKhinchineFormula(0.5, 1, 2)</li>
+              <li>uniformization([[-2, 2], [3, -3]])</li>
+              <li>diffusionProcess(1, 0.5*x, 0.2*x, 0.01)</li>
+              <li>ornsteinUhlenbeck(1, 2, 0, 0.5, 0.01)</li>
+              <li>itoIntegral([0, 1, 2], [0.1, -0.2, 0.3])</li>
+              <li>gamblersRuin(3, 10, 0.45)</li>
+              <li>stoppingTime([1, 2, 3, 7, 8], x &gt; 5)</li>
+              <li>riskNeutralProbability(1.1, 0.9, 0.02)</li>
+              <li>blackScholes(100, 100, 0.05, 0.2, 1)</li>
             </ul>
           </div>
           <div className="examples-group">
