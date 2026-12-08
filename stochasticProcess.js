@@ -2306,9 +2306,27 @@ function arbitrageOpportunity(
     };
 }
 
-function twoPeriodBinaryTree
-{
-    
+function twoPeriodBinaryTree(
+    S0,
+    u,
+    d
+) {
+
+    return {
+
+        t0: [S0],
+
+        t1: [
+            S0 * u,
+            S0 * d
+        ],
+
+        t2: [
+            S0 * u * u,
+            S0 * u * d,
+            S0 * d * d
+        ]
+    };
 }
 
 function hedging
