@@ -2290,9 +2290,20 @@ function supercritical(
     };
 }
 
-function arbitrageOpportunity
-{
+function arbitrageOpportunity(
+    buyPrice,
+    sellPrice
+) {
 
+    return {
+        arbitrage:
+            sellPrice > buyPrice,
+        profit:
+            Math.max(
+                0,
+                sellPrice - buyPrice
+            )
+    };
 }
 
 function twoPeriodBinaryTree
