@@ -2324,3 +2324,8 @@ function independentIncrement
 {
     
 }
+
+function stationaryIncrement
+{
+    
+}
