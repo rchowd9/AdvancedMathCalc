@@ -2289,3 +2289,8 @@ function supercritical(
             meanOffspring > 1
     };
 }
+
+function arbitrageOpportunity
+{
+    
+}
