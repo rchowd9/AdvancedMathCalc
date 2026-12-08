@@ -2446,9 +2446,26 @@ function blackScholes(
     };
 }
 
-function independentIncrement
-{
-    
+function independentIncrement(
+    Xs,
+    Xt,
+    Xu
+) {
+
+    const increment1 =
+        Xt - Xs;
+
+    const increment2 =
+        Xu - Xt;
+
+    return {
+
+        increment1,
+        increment2,
+
+        theorem:
+            "Independent increments are statistically independent."
+    };
 }
 
 function stationaryIncrement
