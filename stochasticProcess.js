@@ -2388,9 +2388,62 @@ function putCallParity(
     };
 }
 
-function blackScholes
-{
-    
+function blackScholes(
+    S,
+    K,
+    r,
+    sigma,
+    T
+) {
+
+    function N(x) {
+
+        return 0.5 *
+            (
+                1 +
+                math.erf(
+                    x /
+                    Math.sqrt(2)
+                )
+            );
+    }
+
+    const d1 =
+        (
+            Math.log(S/K) +
+            (
+                r +
+                sigma*sigma/2
+            )*T
+        ) /
+        (
+            sigma *
+            Math.sqrt(T)
+        );
+
+    const d2 =
+        d1 -
+        sigma *
+        Math.sqrt(T);
+
+    const call =
+        S * N(d1) -
+        K *
+        Math.exp(-r*T) *
+        N(d2);
+
+    const put =
+        call -
+        S +
+        K *
+        Math.exp(-r*T);
+
+    return {
+        d1,
+        d2,
+        call,
+        put
+    };
 }
 
 function independentIncrement
