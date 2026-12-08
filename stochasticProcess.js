@@ -2329,9 +2329,21 @@ function twoPeriodBinaryTree(
     };
 }
 
-function hedging
-{
-    
+function hedging(
+    delta,
+    stockPosition,
+    optionPosition
+) {
+
+    return {
+
+        delta,
+
+        portfolioValue:
+            delta *
+            stockPosition +
+            optionPosition
+    };
 }
 
 function riskNeutralProbability
