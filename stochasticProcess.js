@@ -2468,7 +2468,20 @@ function independentIncrement(
     };
 }
 
-function stationaryIncrement
-{
-    
+function stationaryIncrement(
+    Xs,
+    Xt,
+    h
+) {
+
+    return {
+
+        increment:
+            Xt - Xs,
+
+        lag: h,
+
+        theorem:
+            "Distribution depends only on lag h."
+    };
 }
