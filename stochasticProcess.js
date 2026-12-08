@@ -2319,3 +2319,8 @@ function blackScholes
 {
     
 }
+
+function independentIncrement
+{
+    
+}
