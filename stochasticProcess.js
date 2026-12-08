@@ -2292,5 +2292,10 @@ function supercritical(
 
 function arbitrageOpportunity
 {
+
+}
+
+function twoPeriodBinaryTree
+{
     
 }
