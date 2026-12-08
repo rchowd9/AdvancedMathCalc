@@ -1119,9 +1119,10 @@ function g1g1queue(
     serviceMean
 ) {
 
+    // arrivalMean = mean interarrival time E[A], serviceMean = mean service time E[S].
     const rho =
-        arrivalMean /
-        serviceMean;
+        serviceMean /
+        arrivalMean;
 
     return {
         utilization: rho,
@@ -1199,17 +1200,24 @@ function landauStuart(
 ) {
 
     const magnitude =
-        Math.abs(z);
+        Number(math.abs(z));
+
+    const growth =
+        math.complex(
+            mu - magnitude*magnitude,
+            omega
+        );
 
     const dz =
-        (
-            mu -
-            magnitude*magnitude
-        ) * z * dt;
+        math.multiply(
+            math.multiply(growth, z),
+            dt
+        );
 
     return {
         next:
-            z + dz,
+            math.add(z, dz),
+        dz,
         magnitude
     };
 }
@@ -1243,9 +1251,15 @@ function itoIntegral(
 
     let sum = 0;
 
+    const n =
+        Math.min(
+            processValues.length,
+            brownianIncrements.length
+        );
+
     for (
         let i = 0;
-        i < processValues.length;
+        i < n;
         i++
     ) {
 
@@ -1330,7 +1344,8 @@ function frobeniusForm(
     ) {
 
         matrix[0][j] =
-            -coefficients[j+1];
+            -coefficients[j+1] /
+            coefficients[0];
     }
 
     return matrix;
@@ -1505,16 +1520,55 @@ function josephsonJunction(
 
 function lampertiTransformation(
     x,
-    diffusionFunction
+    diffusionFunction,
+    lower = 0,
+    steps = 1000
 ) {
 
-    return x /
-        diffusionFunction(x);
+    const n =
+        steps % 2 === 0 ? steps : steps + 1;
+
+    const h =
+        (x - lower) / n;
+
+    const integrand = (u) => {
+
+        const sigma =
+            diffusionFunction(u);
+
+        if (!Number.isFinite(sigma) || sigma === 0) {
+            throw new Error(
+                `σ(u) must be non-zero on the integration interval (σ(${u}) = ${sigma}).`
+            );
+        }
+
+        return 1 / sigma;
+    };
+
+    if (h === 0) return 0;
+
+    let sum =
+        integrand(lower) +
+        integrand(x);
+
+    for (
+        let i = 1;
+        i < n;
+        i++
+    ) {
+
+        sum +=
+            (i % 2 ? 4 : 2) *
+            integrand(lower + i*h);
+    }
+
+    return sum * h / 3;
 }
 
 function girsanovTheorem(
     drift,
-    newDrift
+    newDrift,
+    sigma = 1
 ) {
 
     return {
@@ -1524,6 +1578,11 @@ function girsanovTheorem(
 
         transformedDrift:
             newDrift,
+
+        // Market price of risk θ: W̃ₜ = Wₜ + θt is Brownian motion under Q.
+        theta:
+            (drift - newDrift) /
+            sigma,
 
         theorem:
             "Change of measure transforms one drift into another."
@@ -1542,10 +1601,10 @@ function continuousTimeMarkovChain(
 
     const probabilities =
         row.map(
-            value =>
-                value > 0
-                    ? value * dt
-                    : 0
+            (value, j) =>
+                j === currentState
+                    ? 1 + value * dt
+                    : value * dt
         );
 
     return {
@@ -1748,8 +1807,9 @@ function markovianQueue(
         utilization: rho,
 
         expectedCustomers:
-            rho /
-            (1-rho),
+            rho < 1
+                ? rho / (1-rho)
+                : Infinity,
 
         stable:
             rho < 1
@@ -1974,7 +2034,30 @@ function spectralGap(
     };
 }
 
-function martingale(process) {
+function pathIncrements(process) {
+
+    return process
+        .slice(1)
+        .map(
+            (value, i) =>
+                value - process[i]
+        );
+}
+
+function averageIncrement(process) {
+
+    const increments =
+        pathIncrements(process);
+
+    return increments.length
+        ? increments.reduce((a,b) => a+b, 0) / increments.length
+        : 0;
+}
+
+function martingale(
+    process,
+    tolerance = 1e-9
+) {
 
     const mean =
         process.reduce(
@@ -1982,10 +2065,15 @@ function martingale(process) {
             0
         ) / process.length;
 
+    const drift =
+        averageIncrement(process);
+
     return {
         process,
         expectedValue: mean,
-        martingale: true,
+        averageIncrement: drift,
+        martingale:
+            Math.abs(drift) <= tolerance,
         definition:
             "E[X(n+1)|F(n)] = X(n)"
     };
@@ -2075,9 +2163,13 @@ function supermartingale(
     process
 ) {
 
+    const drift =
+        averageIncrement(process);
+
     return {
         process,
-        supermartingale: true
+        averageIncrement: drift,
+        supermartingale: drift <= 0
     };
 }
 
@@ -2085,9 +2177,13 @@ function submartingale(
     process
 ) {
 
+    const drift =
+        averageIncrement(process);
+
     return {
         process,
-        submartingale: true
+        averageIncrement: drift,
+        submartingale: drift >= 0
     };
 }
 
@@ -2184,10 +2280,22 @@ function predictableProcess(
     );
 }
 
-stoppingTime(
-    [1,2,3,7,8],
-    x => x > 5
-);
+// First time n at which the path enters the target set {x : predicate(x)}.
+function stoppingTime(
+    path,
+    predicate
+) {
+
+    const index =
+        path.findIndex(predicate);
+
+    return {
+        stoppingTime:
+            index === -1 ? null : index,
+        stoppedValue:
+            index === -1 ? null : path[index]
+    };
+}
 
 function waldEquation(
     expectedIncrement,
@@ -2232,6 +2340,7 @@ function polyaUrn(
 
     let r = red;
     let b = blue;
+    const history = [];
 
     for (
         let i = 0;
@@ -2247,17 +2356,20 @@ function polyaUrn(
         ) {
 
             r++;
+            history.push('red');
         }
 
         else {
 
             b++;
+            history.push('blue');
         }
     }
 
     return {
         red:r,
-        blue:b
+        blue:b,
+        history
     };
 }
 
@@ -2269,7 +2381,7 @@ function subcritical(
         subcritical:
             meanOffspring < 1,
         extinction:
-            true
+            meanOffspring <= 1
     };
 }
 
