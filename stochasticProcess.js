@@ -2314,3 +2314,8 @@ function putCallParity
 {
     
 }
+
+function blackScholes
+{
+    
+}
