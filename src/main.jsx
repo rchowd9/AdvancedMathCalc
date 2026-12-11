@@ -419,6 +419,7 @@ function App() {
           <button type="button" className="challenge-chip" data-ml-graph="roc">ROC–AUC</button>
           <button type="button" className="challenge-chip" data-ml-graph="linear-regression">Linear regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="logistic-regression">Logistic regression</button>
+          <button type="button" className="challenge-chip" data-ml-graph="partial-dependence">Partial dependence</button>
         </div>
 
         <div id="plot" aria-label="Function graph" />

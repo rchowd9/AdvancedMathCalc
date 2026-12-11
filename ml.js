@@ -589,6 +589,9 @@ function rocAuc(yTrue, scores)
 
 function partialDependence(modelType, features, coefficients, featureIndex, featureValues)
 {
+    if (typeof modelType !== 'string') {
+        throw new Error('Choose a linear or logistic model for partial dependence.');
+    }
     const model = modelType.toLowerCase();
     if (!['linear', 'logistic'].includes(model)) {
         throw new Error('Partial dependence supports linear or logistic models.');
@@ -807,7 +810,7 @@ function createMachineLearningGraph(type)
                     y: [baseline, baseline],
                     type: 'scatter',
                     mode: 'lines',
-                    name: 'Average prediction',
+                    name: 'Mean partial dependence',
                     line: { color: '#64748b', dash: 'dash' }
                 }
             ],
@@ -817,7 +820,7 @@ function createMachineLearningGraph(type)
                 xaxis: { ...chartOptions.xaxis, title: 'Feature 1', range: [1, 7] },
                 yaxis: { ...chartOptions.yaxis, title: 'Average predicted probability', range: [0, 1] }
             },
-            summary: 'Each point averages the fitted probability over the observed Feature 2 values; the dashed line is the overall average prediction.'
+            summary: 'Each point averages the fitted probability over the observed Feature 2 values; the dashed line is the mean partial dependence across observed Feature 1 values.'
         };
     }
 
@@ -1923,6 +1926,7 @@ export {
     precisionRecallCurve,
     rocCurve,
     rocAuc,
+    partialDependence,
     createMachineLearningGraph,
     residualSumOfSquares,
     absoluteLoss,
