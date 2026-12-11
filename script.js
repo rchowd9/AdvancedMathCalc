@@ -68,6 +68,28 @@ document.querySelectorAll('[data-kernel-preset]').forEach((button) => {
     plotFunction();
   });
 });
+document.querySelectorAll('[data-ml-graph]').forEach((button) => {
+  button.addEventListener('click', () => {
+    try {
+      const graph = window.createMachineLearningGraph(button.dataset.mlGraph);
+      Plotly.react(plotEl, graph.traces, graph.layout, {
+        responsive: true,
+        displaylogo: false,
+        scrollZoom: true,
+        modeBarButtonsToRemove: ['lasso2d', 'select2d']
+      });
+      if (plotInsightsEl) plotInsightsEl.textContent = graph.summary;
+      setPlotStatus(`${button.textContent.trim()} graph ready.`);
+      state.xp += 15;
+      saveGameState();
+      updateGameHud();
+      setStatus('Graph unlocked', 'success');
+    } catch (error) {
+      clearPlot();
+      setPlotStatus(`Unable to plot ${button.textContent.trim()}: ${error.message}`);
+    }
+  });
+});
 clearBtn.addEventListener('click', () => {
   exprInput.value = '';
   resultEl.textContent = 'Fresh board. Pick a challenge and go!';

@@ -4,7 +4,11 @@ import { all, create } from 'mathjs';
 import Plotly from 'plotly.js-dist-min';
 import { solveLinearAlgebra, solveSequence } from './lib/linearAlgebraSequences.js';
 import { LEGACY_SCRIPTS } from './legacyScripts.js';
-import { MACHINE_LEARNING_MODE_NAMES, solveMachineLearning } from '../ml.js';
+import {
+  MACHINE_LEARNING_MODE_NAMES,
+  createMachineLearningGraph,
+  solveMachineLearning
+} from '../ml.js';
 import {
   ARTIFICIAL_INTELLIGENCE_MODE_NAMES,
   solveArtificialIntelligence
@@ -35,6 +39,7 @@ window.STATISTICS_MODE_NAMES = STATISTICS_MODE_NAMES;
 window.solveStatistics = solveStatistics;
 window.MACHINE_LEARNING_MODE_NAMES = MACHINE_LEARNING_MODE_NAMES;
 window.solveMachineLearning = solveMachineLearning;
+window.createMachineLearningGraph = createMachineLearningGraph;
 window.ARTIFICIAL_INTELLIGENCE_MODE_NAMES = ARTIFICIAL_INTELLIGENCE_MODE_NAMES;
 window.solveArtificialIntelligence = solveArtificialIntelligence;
 window.GENETICS_FORMULAS = GENETICS_FORMULAS;
@@ -406,6 +411,14 @@ function App() {
           <button type="button" className="challenge-chip" data-kernel-preset="leakyrelu" data-expression="max(0.1 * x, x)" data-min="-5" data-max="5">Leaky ReLU</button>
           <button type="button" className="challenge-chip" data-kernel-preset="step" data-expression="x >= 0 ? 1 : 0" data-min="-5" data-max="5">Step</button>
           <button type="button" className="challenge-chip" data-kernel-preset="softmax" data-expression="exp(x) / sum(e .^ (-5:0.5:5))" data-min="-5" data-max="5">Softmax</button>
+        </div>
+
+        <div className="kernel-presets" aria-label="Machine-learning graph presets">
+          <span>Machine learning graphs</span>
+          <button type="button" className="challenge-chip" data-ml-graph="precision-recall">Precision–Recall</button>
+          <button type="button" className="challenge-chip" data-ml-graph="roc">ROC–AUC</button>
+          <button type="button" className="challenge-chip" data-ml-graph="linear-regression">Linear regression</button>
+          <button type="button" className="challenge-chip" data-ml-graph="logistic-regression">Logistic regression</button>
         </div>
 
         <div id="plot" aria-label="Function graph" />
