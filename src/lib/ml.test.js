@@ -6,6 +6,7 @@ import {
   gainRatio,
   linearRegression,
   logisticRegression,
+  partialDependence,
   polynomialKernel,
   precisionRecallCurve,
   radialBasisKernel,
@@ -64,7 +65,7 @@ describe('machine-learning calculator formulas', () => {
   });
 
   it('builds Plotly-ready data for the four machine-learning graph presets', () => {
-    for (const type of ['precision-recall', 'roc', 'linear-regression', 'logistic-regression']) {
+    for (const type of ['precision-recall', 'roc', 'linear-regression', 'logistic-regression', 'partial-dependence']) {
       const graph = createMachineLearningGraph(type);
       expect(graph.traces.length).toBeGreaterThan(0);
       expect(graph.layout.xaxis.title).toBeTruthy();
@@ -72,7 +73,19 @@ describe('machine-learning calculator formulas', () => {
       expect(graph.summary).toBeTruthy();
     }
     expect(createMachineLearningGraph('roc').summary).toContain('ROC-AUC =');
+    expect(createMachineLearningGraph('partial-dependence').summary).toContain('averages the fitted probability');
     expect(() => createMachineLearningGraph('unknown')).toThrow('Unknown machine-learning graph');
+  });
+
+  it('averages model predictions over the other feature for partial dependence', () => {
+    const features = [[0, 0], [1, 2], [2, 4]];
+    const coefficients = [-1, 0.5, 0.25];
+    const curve = partialDependence('logistic', features, coefficients, 0, [0, 2]);
+    const sigmoid = value => 1 / (1 + Math.exp(-value));
+    expect(curve.featureValues).toEqual([0, 2]);
+    expect(curve.averagePredictions[0]).toBeCloseTo((sigmoid(-1) + sigmoid(-0.5) + sigmoid(0)) / 3);
+    expect(curve.averagePredictions[1]).toBeCloseTo((sigmoid(0) + sigmoid(0.5) + sigmoid(1)) / 3);
+    expect(() => partialDependence('tree', features, coefficients, 0, [1])).toThrow('supports linear or logistic');
   });
 
   it('calculates gain ratio separately for each feature', () => {
