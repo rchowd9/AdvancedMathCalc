@@ -2,10 +2,15 @@ import { describe, expect, it } from 'vitest';
 import { all, create } from 'mathjs';
 import {
   MACHINE_LEARNING_MODE_NAMES,
+  createMachineLearningGraph,
   gainRatio,
   linearRegression,
+  logisticRegression,
   polynomialKernel,
+  precisionRecallCurve,
   radialBasisKernel,
+  rocAuc,
+  rocCurve,
   sigmoidKernel,
   solveMachineLearning
 } from '../../ml.js';
@@ -26,6 +31,48 @@ describe('machine-learning calculator formulas', () => {
     const explanation = solveMachineLearning('linearRegression', [[[1], [2], [3]], [2, 4, 6]]);
     expect(explanation).toContain('Model: ŷ = 0 + (2)x1.');
     expect(explanation).toContain('Result: [0, 2]');
+  });
+
+  it('fits logistic regression and returns increasing probabilities for increasing features', () => {
+    const coefficients = logisticRegression(
+      [[0], [1], [2], [3], [4], [5], [6]],
+      [0, 0, 0, 0, 1, 1, 1]
+    );
+    expect(coefficients[1]).toBeGreaterThan(0);
+    expect(solveMachineLearning('logisticRegression', [
+      [[0], [1], [2], [3], [4], [5], [6]],
+      [0, 0, 0, 0, 1, 1, 1]
+    ])).toContain('Logistic model coefficients');
+    expect(() => logisticRegression([[1], [2]], [1, 1])).toThrow('both 0 and 1');
+  });
+
+  it('computes threshold-based precision-recall and ROC curves with tied scores grouped', () => {
+    const labels = [0, 1, 0, 1];
+    const scores = [0.1, 0.4, 0.35, 0.8];
+    expect(rocCurve(labels, scores)).toEqual({
+      fpr: [0, 0, 0, 0.5, 1],
+      tpr: [0, 0.5, 1, 1, 1],
+      thresholds: [Infinity, 0.8, 0.4, 0.35, 0.1]
+    });
+    expect(rocAuc(labels, scores)).toBe(0.75);
+    expect(precisionRecallCurve(labels, scores)).toEqual({
+      recall: [0, 0.5, 1, 1, 1],
+      precision: [1, 1, 1, 2 / 3, 0.5],
+      thresholds: [Infinity, 0.8, 0.4, 0.35, 0.1]
+    });
+    expect(() => rocAuc([0, 1], [0.2, Number.NaN])).toThrow('finite scores');
+  });
+
+  it('builds Plotly-ready data for the four machine-learning graph presets', () => {
+    for (const type of ['precision-recall', 'roc', 'linear-regression', 'logistic-regression']) {
+      const graph = createMachineLearningGraph(type);
+      expect(graph.traces.length).toBeGreaterThan(0);
+      expect(graph.layout.xaxis.title).toBeTruthy();
+      expect(graph.layout.yaxis.title).toBeTruthy();
+      expect(graph.summary).toBeTruthy();
+    }
+    expect(createMachineLearningGraph('roc').summary).toContain('ROC-AUC =');
+    expect(() => createMachineLearningGraph('unknown')).toThrow('Unknown machine-learning graph');
   });
 
   it('calculates gain ratio separately for each feature', () => {
