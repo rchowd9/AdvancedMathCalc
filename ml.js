@@ -456,6 +456,290 @@ function linearRegression(X, y)
     return augmented.map(row => row[featureCount]);
 }
 
+function logisticRegression(X, y)
+{
+    if (X.length !== y.length || X.length === 0 ||
+        !X.every(row => Array.isArray(row) && row.length === X[0].length && row.length > 0 && row.every(Number.isFinite))) {
+        throw new Error('Features must be a non-empty rectangular matrix with one row per label.');
+    }
+    if (!y.every(label => label === 0 || label === 1) || !y.includes(0) || !y.includes(1)) {
+        throw new Error('Logistic regression requires binary labels containing both 0 and 1.');
+    }
+
+    const featureCount = X[0].length;
+    const means = Array.from({ length: featureCount }, (_, column) =>
+        X.reduce((sum, row) => sum + row[column], 0) / X.length
+    );
+    const scales = Array.from({ length: featureCount }, (_, column) => {
+        const variance = X.reduce((sum, row) => sum + (row[column] - means[column]) ** 2, 0) / X.length;
+        return Math.sqrt(variance) || 1;
+    });
+    const normalized = X.map(row => row.map((value, column) => (value - means[column]) / scales[column]));
+    const coefficients = Array(featureCount + 1).fill(0);
+    const learningRate = 0.5;
+    const regularization = 1e-5;
+
+    for (let iteration = 0; iteration < 2000; iteration++) {
+        const gradient = Array(featureCount + 1).fill(0);
+        for (let rowIndex = 0; rowIndex < normalized.length; rowIndex++) {
+            const logit = coefficients[0] + normalized[rowIndex].reduce(
+                (sum, value, column) => sum + value * coefficients[column + 1],
+                0
+            );
+            const probability = logit >= 0
+                ? 1 / (1 + Math.exp(-logit))
+                : Math.exp(logit) / (1 + Math.exp(logit));
+            const error = probability - y[rowIndex];
+            gradient[0] += error;
+            for (let column = 0; column < featureCount; column++) {
+                gradient[column + 1] += error * normalized[rowIndex][column];
+            }
+        }
+        coefficients[0] -= learningRate * gradient[0] / X.length;
+        for (let column = 0; column < featureCount; column++) {
+            coefficients[column + 1] -= learningRate *
+                (gradient[column + 1] / X.length + regularization * coefficients[column + 1]);
+        }
+    }
+
+    const rawCoefficients = coefficients.slice(1).map((coefficient, column) => coefficient / scales[column]);
+    const intercept = coefficients[0] - rawCoefficients.reduce(
+        (sum, coefficient, column) => sum + coefficient * means[column],
+        0
+    );
+    return [intercept, ...rawCoefficients];
+}
+
+function assertBinaryScores(yTrue, scores)
+{
+    if (!Array.isArray(yTrue) || yTrue.length === 0 ||
+        !Array.isArray(scores) || scores.length !== yTrue.length ||
+        !yTrue.every(label => label === 0 || label === 1) ||
+        !scores.every(Number.isFinite) || !yTrue.includes(0) || !yTrue.includes(1)) {
+        throw new Error('Provide matching finite scores and binary labels containing both 0 and 1.');
+    }
+}
+
+function rocCurve(yTrue, scores)
+{
+    assertBinaryScores(yTrue, scores);
+    const positives = yTrue.filter(label => label === 1).length;
+    const negatives = yTrue.length - positives;
+    const ranked = scores.map((score, index) => ({ score, label: yTrue[index] }))
+        .sort((left, right) => right.score - left.score);
+    const fpr = [0];
+    const tpr = [0];
+    const thresholds = [Infinity];
+    let truePositives = 0;
+    let falsePositives = 0;
+
+    for (let index = 0; index < ranked.length;) {
+        const threshold = ranked[index].score;
+        let nextIndex = index;
+        while (nextIndex < ranked.length && ranked[nextIndex].score === threshold) {
+            if (ranked[nextIndex].label === 1) truePositives++;
+            else falsePositives++;
+            nextIndex++;
+        }
+        fpr.push(falsePositives / negatives);
+        tpr.push(truePositives / positives);
+        thresholds.push(threshold);
+        index = nextIndex;
+    }
+    return { fpr, tpr, thresholds };
+}
+
+function precisionRecallCurve(yTrue, scores)
+{
+    assertBinaryScores(yTrue, scores);
+    const positives = yTrue.filter(label => label === 1).length;
+    const ranked = scores.map((score, index) => ({ score, label: yTrue[index] }))
+        .sort((left, right) => right.score - left.score);
+    const recall = [0];
+    const precisionValues = [1];
+    const thresholds = [Infinity];
+    let truePositives = 0;
+    let falsePositives = 0;
+
+    for (let index = 0; index < ranked.length;) {
+        const threshold = ranked[index].score;
+        let nextIndex = index;
+        while (nextIndex < ranked.length && ranked[nextIndex].score === threshold) {
+            if (ranked[nextIndex].label === 1) truePositives++;
+            else falsePositives++;
+            nextIndex++;
+        }
+        recall.push(truePositives / positives);
+        precisionValues.push(truePositives / (truePositives + falsePositives));
+        thresholds.push(threshold);
+        index = nextIndex;
+    }
+    return { recall, precision: precisionValues, thresholds };
+}
+
+function rocAuc(yTrue, scores)
+{
+    const { fpr, tpr } = rocCurve(yTrue, scores);
+    let area = 0;
+    for (let index = 1; index < fpr.length; index++) {
+        area += (fpr[index] - fpr[index - 1]) * (tpr[index] + tpr[index - 1]) / 2;
+    }
+    return area;
+}
+
+function createMachineLearningGraph(type)
+{
+    const chartOptions = {
+        margin: { top: 40, right: 24, bottom: 56, left: 64 },
+        paper_bgcolor: 'transparent',
+        plot_bgcolor: '#020617',
+        font: { color: '#cbd5e1' },
+        hovermode: 'closest',
+        xaxis: { gridcolor: '#334155', zerolinecolor: '#64748b', showline: true },
+        yaxis: { gridcolor: '#334155', zerolinecolor: '#64748b', showline: true }
+    };
+    const classificationLabels = [0, 1, 0, 1, 1, 0, 1, 0];
+    const classificationScores = [0.1, 0.9, 0.4, 0.7, 0.6, 0.35, 0.8, 0.2];
+
+    if (type === 'precision-recall') {
+        const curve = precisionRecallCurve(classificationLabels, classificationScores);
+        return {
+            traces: [{
+                x: curve.recall,
+                y: curve.precision,
+                type: 'scatter',
+                mode: 'lines+markers',
+                name: 'Precision–recall',
+                line: { color: '#38bdf8', width: 3 },
+                marker: { size: 7 }
+            }],
+            layout: {
+                ...chartOptions,
+                title: 'Precision–Recall Curve',
+                xaxis: { ...chartOptions.xaxis, title: 'Recall', range: [0, 1] },
+                yaxis: { ...chartOptions.yaxis, title: 'Precision', range: [0, 1.05] }
+            },
+            summary: 'Precision–recall curve: precision versus recall across score thresholds.'
+        };
+    }
+
+    if (type === 'roc') {
+        const curve = rocCurve(classificationLabels, classificationScores);
+        const area = rocAuc(classificationLabels, classificationScores);
+        return {
+            traces: [
+                {
+                    x: curve.fpr,
+                    y: curve.tpr,
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: `ROC (AUC = ${area.toFixed(3)})`,
+                    line: { color: '#a78bfa', width: 3 },
+                    marker: { size: 7 }
+                },
+                {
+                    x: [0, 1],
+                    y: [0, 1],
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Random baseline',
+                    line: { color: '#64748b', dash: 'dash' }
+                }
+            ],
+            layout: {
+                ...chartOptions,
+                title: `ROC Curve — AUC ${area.toFixed(3)}`,
+                xaxis: { ...chartOptions.xaxis, title: 'False Positive Rate', range: [0, 1] },
+                yaxis: { ...chartOptions.yaxis, title: 'True Positive Rate', range: [0, 1] }
+            },
+            summary: `ROC-AUC = ${area.toFixed(3)}. The dashed diagonal is the random-classifier baseline.`
+        };
+    }
+
+    if (type === 'linear-regression') {
+        const features = [[1], [2], [3], [4], [5], [6]];
+        const targets = [1.4, 2.1, 2.9, 3.8, 5.2, 5.7];
+        const [intercept, slope] = linearRegression(features, targets);
+        const x = [1, 6];
+        return {
+            traces: [
+                {
+                    x: features.map(row => row[0]),
+                    y: targets,
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Observed data',
+                    marker: { color: '#38bdf8', size: 10 }
+                },
+                {
+                    x,
+                    y: x.map(value => intercept + slope * value),
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: `Fit: y = ${intercept.toFixed(2)} + ${slope.toFixed(2)}x`,
+                    line: { color: '#fbbf24', width: 3 }
+                }
+            ],
+            layout: {
+                ...chartOptions,
+                title: 'Linear Regression',
+                xaxis: { ...chartOptions.xaxis, title: 'Feature (x)' },
+                yaxis: { ...chartOptions.yaxis, title: 'Target (y)' }
+            },
+            summary: `Least-squares line: y = ${intercept.toFixed(3)} + ${slope.toFixed(3)}x.`
+        };
+    }
+
+    if (type === 'logistic-regression') {
+        const features = [[0], [1], [2], [3], [4], [5], [6]];
+        const labels = [0, 0, 0, 0, 1, 1, 1];
+        const [intercept, slope] = logisticRegression(features, labels);
+        const curveX = Array.from({ length: 81 }, (_, index) => index / 10 - 1);
+        const sigmoid = value => 1 / (1 + Math.exp(-Math.max(-700, Math.min(700, value))));
+        const positive = features.map((row, index) => labels[index] === 1 ? row[0] : null)
+            .filter(value => value !== null);
+        const negative = features.map((row, index) => labels[index] === 0 ? row[0] : null)
+            .filter(value => value !== null);
+        return {
+            traces: [
+                {
+                    x: negative,
+                    y: negative.map(() => 0),
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Class 0',
+                    marker: { color: '#38bdf8', size: 10, symbol: 'circle' }
+                },
+                {
+                    x: positive,
+                    y: positive.map(() => 1),
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Class 1',
+                    marker: { color: '#fb7185', size: 10, symbol: 'diamond' }
+                },
+                {
+                    x: curveX,
+                    y: curveX.map(value => sigmoid(intercept + slope * value)),
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Fitted probability',
+                    line: { color: '#a78bfa', width: 3 }
+                }
+            ],
+            layout: {
+                ...chartOptions,
+                title: 'Logistic Regression',
+                xaxis: { ...chartOptions.xaxis, title: 'Feature (x)' },
+                yaxis: { ...chartOptions.yaxis, title: 'Probability of class 1', range: [-0.05, 1.05] }
+            },
+            summary: `Fitted probability: P(y = 1) = 1 / (1 + e^−(${intercept.toFixed(3)} + ${slope.toFixed(3)}x)).`
+        };
+    }
+
+    throw new Error(`Unknown machine-learning graph: ${type}.`);
+}
+
 function residualSumOfSquares(X, y, coefficients)
 {
     if (X.length !== y.length) {
