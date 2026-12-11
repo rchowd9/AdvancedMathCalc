@@ -587,6 +587,49 @@ function rocAuc(yTrue, scores)
     return area;
 }
 
+function partialDependence(modelType, features, coefficients, featureIndex, featureValues)
+{
+    const model = modelType.toLowerCase();
+    if (!['linear', 'logistic'].includes(model)) {
+        throw new Error('Partial dependence supports linear or logistic models.');
+    }
+    if (!Array.isArray(features) || features.length === 0 ||
+        !features.every(row => Array.isArray(row) && row.length > 0 && row.every(Number.isFinite)) ||
+        features.some(row => row.length !== features[0].length)) {
+        throw new Error('Features must be a non-empty rectangular matrix of finite numbers.');
+    }
+    if (!Array.isArray(coefficients) || coefficients.length !== features[0].length + 1 ||
+        !coefficients.every(Number.isFinite)) {
+        throw new Error('Provide one finite model coefficient per feature plus an intercept.');
+    }
+    if (!Number.isInteger(featureIndex) || featureIndex < 0 || featureIndex >= features[0].length) {
+        throw new Error('Feature index must identify a column in the feature matrix.');
+    }
+    if (!Array.isArray(featureValues) || featureValues.length === 0 || !featureValues.every(Number.isFinite)) {
+        throw new Error('Feature values must be a non-empty array of finite numbers.');
+    }
+
+    const averagePredictions = featureValues.map(featureValue => {
+        const predictions = features.map(row => {
+            const logit = coefficients[0] + row.reduce(
+                (sum, value, column) =>
+                    sum + (column === featureIndex ? featureValue : value) * coefficients[column + 1],
+                0
+            );
+            if (model === 'linear') return logit;
+            return logit >= 0
+                ? 1 / (1 + Math.exp(-logit))
+                : Math.exp(logit) / (1 + Math.exp(logit));
+        });
+        const average = predictions.reduce((sum, prediction) => sum + prediction, 0) / predictions.length;
+        if (!Number.isFinite(average)) {
+            throw new Error('Partial-dependence predictions must remain finite.');
+        }
+        return average;
+    });
+    return { featureValues: [...featureValues], averagePredictions };
+}
+
 function createMachineLearningGraph(type)
 {
     const chartOptions = {
@@ -734,6 +777,47 @@ function createMachineLearningGraph(type)
                 yaxis: { ...chartOptions.yaxis, title: 'Probability of class 1', range: [-0.05, 1.05] }
             },
             summary: `Fitted probability: P(y = 1) = 1 / (1 + e^−(${intercept.toFixed(3)} + ${slope.toFixed(3)}x)).`
+        };
+    }
+
+    if (type === 'partial-dependence') {
+        const features = [
+            [1, 1], [2, 2], [2, 5], [3, 1], [3, 4], [4, 2],
+            [4, 5], [5, 1], [5, 3], [6, 2], [6, 4], [7, 5]
+        ];
+        const labels = [0, 0, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1];
+        const coefficients = logisticRegression(features, labels);
+        const featureValues = Array.from({ length: 61 }, (_, index) => 1 + index / 10);
+        const curve = partialDependence('logistic', features, coefficients, 0, featureValues);
+        const baseline = partialDependence('logistic', features, coefficients, 0, [
+            ...features.map(row => row[0])
+        ]).averagePredictions.reduce((sum, prediction) => sum + prediction, 0) / features.length;
+        return {
+            traces: [
+                {
+                    x: curve.featureValues,
+                    y: curve.averagePredictions,
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Partial dependence',
+                    line: { color: '#34d399', width: 3 }
+                },
+                {
+                    x: [featureValues[0], featureValues[featureValues.length - 1]],
+                    y: [baseline, baseline],
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Average prediction',
+                    line: { color: '#64748b', dash: 'dash' }
+                }
+            ],
+            layout: {
+                ...chartOptions,
+                title: 'Partial Dependence — Feature 1',
+                xaxis: { ...chartOptions.xaxis, title: 'Feature 1', range: [1, 7] },
+                yaxis: { ...chartOptions.yaxis, title: 'Average predicted probability', range: [0, 1] }
+            },
+            summary: 'Each point averages the fitted probability over the observed Feature 2 values; the dashed line is the overall average prediction.'
         };
     }
 
