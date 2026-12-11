@@ -1376,6 +1376,10 @@ const machineLearningFunctions = {
     stochasticGradientDescent,
     discriminantWeighted,
     linearRegression,
+    logisticRegression,
+    precisionRecallCurve,
+    rocCurve,
+    rocAuc,
     residualSumOfSquares,
     absoluteLoss,
     logLoss,
@@ -1618,6 +1622,26 @@ export function solveMachineLearning(mode, values, mathInstance) {
         interpretation = `Model: ŷ = ${formatMLValue(result[0])}${result.slice(1).map((coefficient, index) =>
             ` + (${formatMLValue(coefficient)})x${index + 1}`
         ).join('')}.`;
+    } else if (modeName === 'logisticregression') {
+        requireArgs(2);
+        const [features, labels] = values;
+        assertFeatureMatrix(features, labels);
+        result = logisticRegression(features, labels);
+        formula = 'P(y = 1 | x) = 1 / (1 + e⁻ᶻ), where z = β₀ + β₁x₁ + …';
+        interpretation = `Logistic model coefficients (intercept first): ${formatMLValue(result)}.`;
+    } else if (['precisionrecallcurve', 'roccurve', 'rocauc'].includes(modeName)) {
+        requireArgs(2);
+        const [labels, scores] = values;
+        requireEqualLabelArrays(labels, scores);
+        result = machineLearningFunctions[canonicalName](labels, scores);
+        formula = modeName === 'precisionrecallcurve'
+            ? 'Precision = TP / (TP + FP); recall = TP / (TP + FN), evaluated at each score threshold'
+            : modeName === 'roccurve'
+                ? 'TPR = TP / (TP + FN); FPR = FP / (FP + TN), evaluated at each score threshold'
+                : 'ROC-AUC = trapezoidal area under the true-positive-rate versus false-positive-rate curve';
+        interpretation = modeName === 'rocauc'
+            ? `Area under the ROC curve: ${formatMLValue(result)}.`
+            : `Curve points by threshold: ${formatMLValue(result)}.`;
     } else if (['residualsumsquares', 'absoluteloss', 'logloss', 'crossentropyloss', 'hingeloss', 'huberloss'].includes(modeName)) {
         requireArgs(modeName === 'huberloss' ? 4 : 3);
         const [features, targets, coefficients, delta] = values;
@@ -1811,6 +1835,11 @@ export {
     stochasticGradientDescent,
     discriminantWeighted,
     linearRegression,
+    logisticRegression,
+    precisionRecallCurve,
+    rocCurve,
+    rocAuc,
+    createMachineLearningGraph,
     residualSumOfSquares,
     absoluteLoss,
     logLoss,
