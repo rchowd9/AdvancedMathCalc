@@ -420,6 +420,7 @@ function App() {
           <button type="button" className="challenge-chip" data-ml-graph="linear-regression">Linear regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="logistic-regression">Logistic regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="partial-dependence">Partial dependence</button>
+          <button type="button" className="challenge-chip" data-ml-graph="dendrogram">Clustering dendrogram</button>
         </div>
 
         <div id="plot" aria-label="Function graph" />
@@ -595,6 +596,7 @@ function App() {
               <li>radialBasisKernel([1, 2], [3, 4], 1)</li>
               <li>sigmoidKernel([1, 2], [3, 4], 1, 0)</li>
               <li>decisionFunction([1, -1], [2, 3], 0)</li>
+              <li>hierarchicalClustering([[1, 1], [1.5, 2], [5, 5]], 2)</li>
             </ul>
           </div>
           <div className="examples-group">

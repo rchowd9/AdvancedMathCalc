@@ -190,7 +190,7 @@ function ward(
 }
 
 function hierarchicalClustering(features, clusterCount = 1) {
-    assertFeatureMatrix(features, Array(features.length).fill(0));
+    assertFeatureMatrix(features, Array.isArray(features) ? Array(features.length).fill(0) : []);
     if (features.length > 100) {
         throw new Error('Hierarchical clustering supports at most 100 data points.');
     }
@@ -754,6 +754,79 @@ function createMachineLearningGraph(type)
                 yaxis: { ...chartOptions.yaxis, title: 'True Positive Rate', range: [0, 1] }
             },
             summary: `ROC-AUC = ${area.toFixed(3)}. The dashed diagonal is the random-classifier baseline.`
+        };
+    }
+
+    if (type === 'dendrogram') {
+        const features = [[1, 1], [1.5, 2], [3, 4], [5, 7], [3.5, 5], [4.5, 5]];
+        const { merges } = hierarchicalClustering(features);
+        const { clusters } = hierarchicalClustering(features, 2);
+        const leafOrder = [];
+        const collectLeaves = nodeId => {
+            if (nodeId < features.length) {
+                leafOrder.push(nodeId);
+                return;
+            }
+            const merge = merges[nodeId - features.length];
+            collectLeaves(merge.left);
+            collectLeaves(merge.right);
+        };
+        collectLeaves(features.length + merges.length - 1);
+        const leafX = new Map(leafOrder.map((leaf, index) => [leaf, index]));
+        const nodeX = new Map(leafX);
+        const nodeY = new Map(features.map((_, index) => [index, 0]));
+        const branchX = [];
+        const branchY = [];
+        merges.forEach((merge, index) => {
+            const nodeId = features.length + index;
+            const leftX = nodeX.get(merge.left);
+            const rightX = nodeX.get(merge.right);
+            branchX.push(leftX, leftX, rightX, rightX, null);
+            branchY.push(nodeY.get(merge.left), merge.distance, merge.distance, nodeY.get(merge.right), null);
+            nodeX.set(nodeId, (leftX + rightX) / 2);
+            nodeY.set(nodeId, merge.distance);
+        });
+        const colors = ['#38bdf8', '#fbbf24', '#a78bfa', '#34d399'];
+        const clusterTraces = clusters.map((members, index) => {
+            const orderedMembers = members.slice().sort((left, right) => leafX.get(left) - leafX.get(right));
+            return {
+                x: orderedMembers.map(leaf => leafX.get(leaf)),
+                y: orderedMembers.map(() => 0),
+                type: 'scatter',
+                mode: 'markers',
+                name: `Cluster ${index + 1}`,
+                text: orderedMembers.map(leaf => `Point ${leaf + 1}: ${formatMLValue(features[leaf])}`),
+                hovertemplate: '%{text}<extra>%{fullData.name}</extra>',
+                marker: { color: colors[index % colors.length], size: 10 }
+            };
+        });
+        const clusterSummary = clusters
+            .map((members, index) => `Cluster ${index + 1}: ${members.map(leaf => leaf + 1).join(', ')}`)
+            .join('; ');
+        return {
+            traces: [{
+                x: branchX,
+                y: branchY,
+                type: 'scatter',
+                mode: 'lines',
+                name: 'Ward linkage',
+                line: { color: '#cbd5e1', width: 2 },
+                hoverinfo: 'skip'
+            }, ...clusterTraces],
+            layout: {
+                ...chartOptions,
+                title: 'Hierarchical Clustering Dendrogram (Ward Linkage)',
+                xaxis: {
+                    ...chartOptions.xaxis,
+                    title: 'Data point',
+                    tickmode: 'array',
+                    tickvals: leafOrder.map((_, index) => index),
+                    ticktext: leafOrder.map(leaf => `Point ${leaf + 1}`),
+                    range: [-0.5, features.length - 0.5]
+                },
+                yaxis: { ...chartOptions.yaxis, title: 'Ward linkage distance', rangemode: 'tozero' }
+            },
+            summary: `Ward-linkage dendrogram. Cutting the tree into 2 clusters gives ${clusterSummary}.`
         };
     }
 
@@ -1554,7 +1627,8 @@ const machineLearningFunctions = {
     gainRatio,
     splitInformation,
     specificity,
-    tTest
+    tTest,
+    hierarchicalClustering
 };
 
 const formatMLValue = (value) => {
@@ -1715,7 +1789,17 @@ export function solveMachineLearning(mode, values, mathInstance) {
         }
     };
 
-    if (modeName === 'euclideandistance' || modeName === 'manhattandistance' || modeName === 'minkowskidistance') {
+    if (modeName === 'hierarchicalclustering') {
+        if (values.length < 1 || values.length > 2) {
+            throw new Error('Use hierarchicalClustering(features, clusterCount).');
+        }
+        const [features, clusterCount = 1] = values;
+        assertFeatureMatrix(features, Array.isArray(features) ? Array(features.length).fill(0) : []);
+        result = hierarchicalClustering(features, clusterCount);
+        formula = 'Repeatedly merge the pair with the smallest Ward linkage distance';
+        interpretation = `Clusters (0-based point indices): ${formatMLValue(result.clusters)}.`;
+        calculationDetails = `Dendrogram merges (child node IDs, Ward distance, size): ${formatMLValue(result.merges)}.`;
+    } else if (modeName === 'euclideandistance' || modeName === 'manhattandistance' || modeName === 'minkowskidistance') {
         requireArgs(modeName === 'minkowskidistance' ? 3 : 2);
         const [left, right, p] = values;
         assertFiniteArray(left, 'First point');
@@ -2006,5 +2090,6 @@ export {
     gainRatio,
     splitInformation,
     specificity,
-    tTest
+    tTest,
+    hierarchicalClustering
 };
