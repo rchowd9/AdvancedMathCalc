@@ -189,6 +189,61 @@ function ward(
     ) * distanceSquared;
 }
 
+function hierarchicalClustering(features, clusterCount = 1) {
+    assertFeatureMatrix(features, Array(features.length).fill(0));
+    if (features.length > 100) {
+        throw new Error('Hierarchical clustering supports at most 100 data points.');
+    }
+    if (!Number.isInteger(clusterCount) || clusterCount < 1 || clusterCount > features.length) {
+        throw new Error(`Cluster count must be an integer from 1 to ${features.length}.`);
+    }
+
+    let activeClusters = features.map((_, index) => ({
+        id: index,
+        members: [index]
+    }));
+    const merges = [];
+
+    while (activeClusters.length > clusterCount) {
+        let bestPair = null;
+        let bestCost = Infinity;
+        for (let left = 0; left < activeClusters.length; left++) {
+            for (let right = left + 1; right < activeClusters.length; right++) {
+                const leftCluster = activeClusters[left];
+                const rightCluster = activeClusters[right];
+                const cost = ward(
+                    leftCluster.members.map(index => features[index]),
+                    rightCluster.members.map(index => features[index])
+                );
+                if (cost < bestCost) {
+                    bestCost = cost;
+                    bestPair = [left, right];
+                }
+            }
+        }
+
+        const [leftIndex, rightIndex] = bestPair;
+        const leftCluster = activeClusters[leftIndex];
+        const rightCluster = activeClusters[rightIndex];
+        const mergedMembers = [...leftCluster.members, ...rightCluster.members];
+        const mergedId = features.length + merges.length;
+        merges.push({
+            left: leftCluster.id,
+            right: rightCluster.id,
+            distance: Math.sqrt(2 * bestCost),
+            wardCost: bestCost,
+            size: mergedMembers.length
+        });
+        activeClusters = activeClusters.filter((_, index) => index !== leftIndex && index !== rightIndex);
+        activeClusters.push({ id: mergedId, members: mergedMembers });
+    }
+
+    return {
+        clusters: activeClusters.map(cluster => cluster.members),
+        merges
+    };
+}
+
 
 
 function slackVar(coefficients, rhs) {
