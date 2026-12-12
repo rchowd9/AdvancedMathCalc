@@ -4,6 +4,7 @@ import {
   MACHINE_LEARNING_MODE_NAMES,
   createMachineLearningGraph,
   gainRatio,
+  hierarchicalClustering,
   linearRegression,
   logisticRegression,
   partialDependence,
@@ -97,6 +98,27 @@ describe('machine-learning calculator formulas', () => {
     expect(polynomialKernel([1, 2], [3, 4], 2)).toBe(144);
     expect(radialBasisKernel([0], [1], 1)).toBeCloseTo(Math.exp(-1));
     expect(sigmoidKernel([1], [1], 1, 0)).toBeCloseTo(Math.tanh(1));
+  });
+
+  it('builds Ward-linkage clusters and a complete dendrogram', () => {
+    const features = [[0], [0.2], [8], [10]];
+    const result = hierarchicalClustering(features, 2);
+    expect(result.clusters).toEqual([[0, 1], [2, 3]]);
+    expect(result.merges).toHaveLength(2);
+    expect(result.merges[0]).toMatchObject({ left: 0, right: 1, distance: 0.2, size: 2 });
+    expect(result.merges[1].distance).toBeGreaterThan(result.merges[0].distance);
+    expect(solveMachineLearning('hierarchicalClustering', [features, 2])).toContain('Dendrogram merges');
+    expect(() => hierarchicalClustering(features, 0)).toThrow('Cluster count must be an integer');
+    expect(() => hierarchicalClustering([[1], [Number.NaN]])).toThrow('finite numbers');
+  });
+
+  it('creates a Plotly dendrogram with leaves assigned to two clusters', () => {
+    const graph = createMachineLearningGraph('dendrogram');
+    expect(graph.traces).toHaveLength(3);
+    expect(graph.traces[0].x.filter(value => value === null)).toHaveLength(5);
+    expect(graph.traces.slice(1).map(trace => trace.name)).toEqual(['Cluster 1', 'Cluster 2']);
+    expect(graph.layout.title).toContain('Dendrogram');
+    expect(graph.summary).toContain('Ward-linkage dendrogram');
   });
 
   it('returns a worked error-metric explanation', () => {
