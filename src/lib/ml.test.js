@@ -65,8 +65,8 @@ describe('machine-learning calculator formulas', () => {
     expect(() => rocAuc([0, 1], [0.2, Number.NaN])).toThrow('finite scores');
   });
 
-  it('builds Plotly-ready data for the four machine-learning graph presets', () => {
-    for (const type of ['precision-recall', 'roc', 'linear-regression', 'logistic-regression', 'partial-dependence']) {
+  it('builds Plotly-ready data for the machine-learning graph presets', () => {
+    for (const type of ['precision-recall', 'roc', 'linear-regression', 'logistic-regression', 'partial-dependence', 'fit-diagnostics']) {
       const graph = createMachineLearningGraph(type);
       expect(graph.traces.length).toBeGreaterThan(0);
       expect(graph.layout.xaxis.title).toBeTruthy();
@@ -76,6 +76,17 @@ describe('machine-learning calculator formulas', () => {
     expect(createMachineLearningGraph('roc').summary).toContain('ROC-AUC =');
     expect(createMachineLearningGraph('partial-dependence').summary).toContain('averages the fitted probability');
     expect(() => createMachineLearningGraph('unknown')).toThrow('Unknown machine-learning graph');
+  });
+
+  it('shows training error falling and validation error rising at high model complexity', () => {
+    const graph = createMachineLearningGraph('fit-diagnostics');
+    const [training, validation] = graph.traces;
+    expect(training.name).toBe('Training error');
+    expect(training.y[training.y.length - 1]).toBeLessThan(training.y[0]);
+    expect(validation.name).toBe('Validation error');
+    expect(validation.y[5]).toBeLessThan(validation.y[0]);
+    expect(validation.y[validation.y.length - 1]).toBeGreaterThan(validation.y[5]);
+    expect(graph.layout.annotations.map(annotation => annotation.text)).toEqual(['Underfitting', 'Overfitting']);
   });
 
   it('averages model predictions over the other feature for partial dependence', () => {

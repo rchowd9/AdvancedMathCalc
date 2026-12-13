@@ -952,6 +952,61 @@ function createMachineLearningGraph(type)
         };
     }
 
+    if (type === 'fit-diagnostics') {
+        const complexity = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+        const trainingError = [0.42, 0.34, 0.26, 0.19, 0.13, 0.09, 0.06, 0.04, 0.025, 0.015];
+        const validationError = [0.45, 0.37, 0.29, 0.22, 0.17, 0.16, 0.19, 0.27, 0.38, 0.52];
+        return {
+            traces: [
+                {
+                    x: complexity,
+                    y: trainingError,
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: 'Training error',
+                    line: { color: '#38bdf8', width: 3 },
+                    marker: { size: 7 }
+                },
+                {
+                    x: complexity,
+                    y: validationError,
+                    type: 'scatter',
+                    mode: 'lines+markers',
+                    name: 'Validation error',
+                    line: { color: '#fb7185', width: 3 },
+                    marker: { size: 7 }
+                }
+            ],
+            layout: {
+                ...chartOptions,
+                title: 'Underfitting and Overfitting',
+                xaxis: { ...chartOptions.xaxis, title: 'Model complexity', tickmode: 'linear', dtick: 1 },
+                yaxis: { ...chartOptions.yaxis, title: 'Prediction error', tickformat: '.0%', rangemode: 'tozero' },
+                annotations: [
+                    {
+                        x: 1.8,
+                        y: 1.08,
+                        xref: 'x',
+                        yref: 'paper',
+                        text: 'Underfitting',
+                        showarrow: false,
+                        font: { color: '#fbbf24' }
+                    },
+                    {
+                        x: 9.1,
+                        y: 1.08,
+                        xref: 'x',
+                        yref: 'paper',
+                        text: 'Overfitting',
+                        showarrow: false,
+                        font: { color: '#fb7185' }
+                    }
+                ]
+            },
+            summary: 'As model complexity grows, training error falls. Validation error first improves, then rises as the model overfits; low complexity underfits, while high complexity overfits.'
+        };
+    }
+
     throw new Error(`Unknown machine-learning graph: ${type}.`);
 }
 

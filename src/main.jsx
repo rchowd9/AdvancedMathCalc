@@ -420,6 +420,7 @@ function App() {
           <button type="button" className="challenge-chip" data-ml-graph="linear-regression">Linear regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="logistic-regression">Logistic regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="partial-dependence">Partial dependence</button>
+          <button type="button" className="challenge-chip" data-ml-graph="fit-diagnostics">Underfitting &amp; overfitting</button>
           <button type="button" className="challenge-chip" data-ml-graph="dendrogram">Clustering dendrogram</button>
         </div>
 
