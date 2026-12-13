@@ -66,7 +66,7 @@ describe('machine-learning calculator formulas', () => {
   });
 
   it('builds Plotly-ready data for the machine-learning graph presets', () => {
-    for (const type of ['precision-recall', 'roc', 'linear-regression', 'logistic-regression', 'partial-dependence', 'fit-diagnostics']) {
+    for (const type of ['precision-recall', 'roc', 'linear-regression', 'least-squares', 'box-plot', 'pca', 'logistic-regression', 'partial-dependence', 'fit-diagnostics']) {
       const graph = createMachineLearningGraph(type);
       expect(graph.traces.length).toBeGreaterThan(0);
       expect(graph.layout.xaxis.title).toBeTruthy();
@@ -87,6 +87,34 @@ describe('machine-learning calculator formulas', () => {
     expect(validation.y[5]).toBeLessThan(validation.y[0]);
     expect(validation.y[validation.y.length - 1]).toBeGreaterThan(validation.y[5]);
     expect(graph.layout.annotations.map(annotation => annotation.text)).toEqual(['Underfitting', 'Overfitting']);
+  });
+
+  it('creates a box plot with separate observed-value distributions', () => {
+    const graph = createMachineLearningGraph('box-plot');
+    expect(graph.traces.map(trace => trace.name)).toEqual(['Group A', 'Group B', 'Group C']);
+    expect(graph.traces.every(trace => trace.type === 'box' && trace.boxpoints === 'all')).toBe(true);
+    expect(graph.layout.yaxis.title).toBe('Observed value');
+  });
+
+  it('projects observations onto PCA components with explained-variance labels', () => {
+    const graph = createMachineLearningGraph('pca');
+    const [projected] = graph.traces;
+    expect(projected.x).toHaveLength(10);
+    expect(projected.y).toHaveLength(10);
+    expect(graph.layout.xaxis.title).toContain('Principal Component 1');
+    expect(graph.layout.yaxis.title).toContain('Principal Component 2');
+    expect(graph.summary).toContain('projects it onto orthogonal principal components');
+  });
+
+  it('plots least-squares residuals and reports their sum of squares', () => {
+    const graph = createMachineLearningGraph('least-squares');
+    expect(graph.traces.map(trace => trace.name)).toEqual([
+      'Observed data',
+      'Least-squares fit',
+      'Residuals'
+    ]);
+    expect(graph.traces[2].x.filter(value => value === null)).toHaveLength(6);
+    expect(graph.summary).toContain('Residual sum of squares (RSS) =');
   });
 
   it('averages model predictions over the other feature for partial dependence', () => {

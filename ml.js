@@ -864,6 +864,150 @@ function createMachineLearningGraph(type)
         };
     }
 
+    if (type === 'least-squares') {
+        const features = [[1], [2], [3], [4], [5], [6]];
+        const targets = [1.4, 2.1, 2.9, 3.8, 5.2, 5.7];
+        const [intercept, slope] = linearRegression(features, targets);
+        const predicted = features.map(([value]) => intercept + slope * value);
+        const residualX = [];
+        const residualY = [];
+        features.forEach(([value], index) => {
+            residualX.push(value, value, null);
+            residualY.push(targets[index], predicted[index], null);
+        });
+        const rss = residualSumOfSquares(
+            features.map(([value]) => [1, value]),
+            targets,
+            [intercept, slope]
+        );
+        return {
+            traces: [
+                {
+                    x: features.map(([value]) => value),
+                    y: targets,
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Observed data',
+                    marker: { color: '#38bdf8', size: 10 }
+                },
+                {
+                    x: [1, 6],
+                    y: [1, 6].map(value => intercept + slope * value),
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Least-squares fit',
+                    line: { color: '#fbbf24', width: 3 }
+                },
+                {
+                    x: residualX,
+                    y: residualY,
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Residuals',
+                    line: { color: '#fb7185', width: 1.5, dash: 'dot' },
+                    hoverinfo: 'skip'
+                }
+            ],
+            layout: {
+                ...chartOptions,
+                title: 'Least-Squares Fit and Residuals',
+                xaxis: { ...chartOptions.xaxis, title: 'Feature (x)' },
+                yaxis: { ...chartOptions.yaxis, title: 'Target (y)' }
+            },
+            summary: `Least-squares line: y = ${intercept.toFixed(3)} + ${slope.toFixed(3)}x. Residual sum of squares (RSS) = ${rss.toFixed(3)}; dotted segments show each residual.`
+        };
+    }
+
+    if (type === 'box-plot') {
+        const groups = [
+            { name: 'Group A', values: [12, 14, 15, 15, 16, 18, 19, 21] },
+            { name: 'Group B', values: [9, 11, 12, 13, 14, 15, 17, 24] },
+            { name: 'Group C', values: [14, 16, 17, 18, 18, 19, 20, 21] }
+        ];
+        return {
+            traces: groups.map((group, index) => ({
+                y: group.values,
+                type: 'box',
+                name: group.name,
+                boxpoints: 'all',
+                jitter: 0.35,
+                pointpos: 0,
+                marker: { color: ['#38bdf8', '#fbbf24', '#a78bfa'][index], size: 6 },
+                line: { color: ['#38bdf8', '#fbbf24', '#a78bfa'][index] }
+            })),
+            layout: {
+                ...chartOptions,
+                title: 'Compare Distributions with Box Plots',
+                xaxis: { ...chartOptions.xaxis, title: 'Group' },
+                yaxis: { ...chartOptions.yaxis, title: 'Observed value' },
+                boxmode: 'group'
+            },
+            summary: 'Each box shows the median and interquartile range; whiskers and points reveal spread and potential outliers across the three groups.'
+        };
+    }
+
+    if (type === 'pca') {
+        const features = [
+            [1, 1.1], [1.5, 1.8], [2, 1.7], [2.5, 2.4], [3, 2.7],
+            [3.5, 3.2], [4, 3.7], [4.5, 4], [1.8, 2.6], [3.8, 3]
+        ];
+        const means = [0, 1].map(column =>
+            features.reduce((sum, row) => sum + row[column], 0) / features.length
+        );
+        const covariance = features.reduce((result, row) => {
+            const first = row[0] - means[0];
+            const second = row[1] - means[1];
+            result[0] += first * first;
+            result[1] += first * second;
+            result[2] += second * second;
+            return result;
+        }, [0, 0, 0]).map(value => value / (features.length - 1));
+        const [varianceX, covarianceXY, varianceY] = covariance;
+        const angle = 0.5 * Math.atan2(2 * covarianceXY, varianceX - varianceY);
+        const firstComponent = [Math.cos(angle), Math.sin(angle)];
+        const secondComponent = [-Math.sin(angle), Math.cos(angle)];
+        const eigenvalueGap = Math.sqrt(
+            (varianceX - varianceY) ** 2 + 4 * covarianceXY ** 2
+        );
+        const firstVariance = (varianceX + varianceY + eigenvalueGap) / 2;
+        const secondVariance = (varianceX + varianceY - eigenvalueGap) / 2;
+        const totalVariance = firstVariance + secondVariance;
+        const firstExplained = firstVariance / totalVariance;
+        const secondExplained = secondVariance / totalVariance;
+        const projected = features.map(row => {
+            const centered = [row[0] - means[0], row[1] - means[1]];
+            return [
+                centered[0] * firstComponent[0] + centered[1] * firstComponent[1],
+                centered[0] * secondComponent[0] + centered[1] * secondComponent[1]
+            ];
+        });
+        return {
+            traces: [{
+                x: projected.map(point => point[0]),
+                y: projected.map(point => point[1]),
+                type: 'scatter',
+                mode: 'markers+text',
+                name: 'Projected observations',
+                text: features.map((_, index) => `Point ${index + 1}`),
+                textposition: 'top center',
+                marker: { color: '#34d399', size: 9 }
+            }],
+            layout: {
+                ...chartOptions,
+                title: 'Principal Component Analysis (PCA)',
+                xaxis: {
+                    ...chartOptions.xaxis,
+                    title: `Principal Component 1 (${(firstExplained * 100).toFixed(1)}% variance)`
+                },
+                yaxis: {
+                    ...chartOptions.yaxis,
+                    title: `Principal Component 2 (${(secondExplained * 100).toFixed(1)}% variance)`
+                }
+            },
+            summary: `PCA centers the two-feature data and projects it onto orthogonal principal components. PC1 explains ${(firstExplained * 100).toFixed(1)}% of the variance; PC2 explains ${(secondExplained * 100).toFixed(1)}%.`
+        };
+    }
+
     if (type === 'logistic-regression') {
         const features = [[0], [1], [2], [3], [4], [5], [6]];
         const labels = [0, 0, 0, 0, 1, 1, 1];

@@ -418,6 +418,9 @@ function App() {
           <button type="button" className="challenge-chip" data-ml-graph="precision-recall">Precision–Recall</button>
           <button type="button" className="challenge-chip" data-ml-graph="roc">ROC–AUC</button>
           <button type="button" className="challenge-chip" data-ml-graph="linear-regression">Linear regression</button>
+          <button type="button" className="challenge-chip" data-ml-graph="least-squares">Least squares</button>
+          <button type="button" className="challenge-chip" data-ml-graph="box-plot">Box plot</button>
+          <button type="button" className="challenge-chip" data-ml-graph="pca">PCA</button>
           <button type="button" className="challenge-chip" data-ml-graph="logistic-regression">Logistic regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="partial-dependence">Partial dependence</button>
           <button type="button" className="challenge-chip" data-ml-graph="fit-diagnostics">Underfitting &amp; overfitting</button>
