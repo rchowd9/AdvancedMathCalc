@@ -73,6 +73,16 @@ describe('machine-learning calculator formulas', () => {
       expect(graph.layout.yaxis.title).toBeTruthy();
       expect(graph.summary).toBeTruthy();
     }
+  });
+
+  it('plots a logistic decision boundary with two observed classes', () => {
+    const graph = createMachineLearningGraph('decision-boundary');
+    expect(graph.traces.map(trace => trace.name)).toEqual(['Class 0', 'Class 1', 'Decision boundary']);
+    expect(graph.traces[0].x).toHaveLength(6);
+    expect(graph.traces[1].x).toHaveLength(6);
+    expect(graph.traces[2].x).toEqual([0.5, 6]);
+    expect(graph.layout.title).toBe('Logistic Decision Boundary');
+    expect(graph.summary).toContain('decision boundary');
     expect(createMachineLearningGraph('roc').summary).toContain('ROC-AUC =');
     expect(createMachineLearningGraph('partial-dependence').summary).toContain('averages the fitted probability');
     expect(() => createMachineLearningGraph('unknown')).toThrow('Unknown machine-learning graph');
