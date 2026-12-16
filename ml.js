@@ -1055,6 +1055,61 @@ function createMachineLearningGraph(type)
         };
     }
 
+    if (type === 'decision-boundary' || type === 'decision-boundaries') {
+        const features = [
+            [1, 1], [1.5, 1.2], [2, 1.8], [2.2, 2.5],
+            [2.8, 1.4], [3.2, 2.2], [3.5, 3.2], [4, 2.8],
+            [4.2, 4], [4.8, 3.5], [5.2, 4.8], [5.5, 5.2]
+        ];
+        const labels = [0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1];
+        const coefficients = logisticRegression(features, labels);
+        const [intercept, weightX, weightY] = coefficients;
+        const xValues = [0.5, 6];
+        const boundaryY = xValues.map(x =>
+            weightY !== 0
+                ? -(intercept + weightX * x) / weightY
+                : 0
+        );
+        const negative = features.filter((_, index) => labels[index] === 0);
+        const positive = features.filter((_, index) => labels[index] === 1);
+
+        return {
+            traces: [
+                {
+                    x: negative.map(point => point[0]),
+                    y: negative.map(point => point[1]),
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Class 0',
+                    marker: { color: '#38bdf8', size: 10, symbol: 'circle' }
+                },
+                {
+                    x: positive.map(point => point[0]),
+                    y: positive.map(point => point[1]),
+                    type: 'scatter',
+                    mode: 'markers',
+                    name: 'Class 1',
+                    marker: { color: '#fb7185', size: 10, symbol: 'diamond' }
+                },
+                {
+                    x: xValues,
+                    y: boundaryY,
+                    type: 'scatter',
+                    mode: 'lines',
+                    name: 'Decision boundary',
+                    line: { color: '#fbbf24', width: 3 }
+                }
+            ],
+            layout: {
+                ...chartOptions,
+                title: 'Logistic Decision Boundary',
+                xaxis: { ...chartOptions.xaxis, title: 'Feature 1', range: [0.5, 6] },
+                yaxis: { ...chartOptions.yaxis, title: 'Feature 2', range: [0.5, 6] }
+            },
+            summary: `The yellow line is the logistic decision boundary y = -((${intercept.toFixed(3)} + ${weightX.toFixed(3)}x) / ${weightY.toFixed(3)}); points on opposite sides are classified into different classes.`
+        };
+    }
+
     if (type === 'partial-dependence') {
         const features = [
             [1, 1], [2, 2], [2, 5], [3, 1], [3, 4], [4, 2],

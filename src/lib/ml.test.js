@@ -66,7 +66,7 @@ describe('machine-learning calculator formulas', () => {
   });
 
   it('builds Plotly-ready data for the machine-learning graph presets', () => {
-    for (const type of ['precision-recall', 'roc', 'linear-regression', 'least-squares', 'box-plot', 'pca', 'logistic-regression', 'partial-dependence', 'fit-diagnostics']) {
+    for (const type of ['precision-recall', 'roc', 'linear-regression', 'least-squares', 'box-plot', 'pca', 'logistic-regression', 'decision-boundary', 'partial-dependence', 'fit-diagnostics']) {
       const graph = createMachineLearningGraph(type);
       expect(graph.traces.length).toBeGreaterThan(0);
       expect(graph.layout.xaxis.title).toBeTruthy();
