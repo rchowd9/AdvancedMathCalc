@@ -147,9 +147,27 @@ function asymmetricBinarySimilarity(A, B) {
     return 1 - asymmetricBinaryDissimilarity(A, B);
 }
 
-function supremumDistance
-{
-    
+function supremumDistance(A, B) {
+    if (
+        !Array.isArray(A) ||
+        !Array.isArray(B) ||
+        A.length === 0 ||
+        A.length !== B.length ||
+        !A.every(Number.isFinite) ||
+        !B.every(Number.isFinite)
+    ) {
+        throw new Error("Vectors must have equal nonzero dimensions and finite values.");
+    }
+
+    let maximum = 0;
+
+    for (let i = 0; i < A.length; i++) {
+        const difference = Math.abs(A[i] - B[i]);
+
+        maximum = Math.max(maximum, difference);
+    }
+
+    return maximum;
 }
 
 function klDivergence
