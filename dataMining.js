@@ -175,10 +175,51 @@ function klDivergence
     
 }
 
-function zeromeanNormalization
-{
-    
+function zeromeanNormalization(data) {
+    if (!Array.isArray(data) || data.length === 0) {
+        throw new Error("Data must be a non-empty array.");
+    }
+
+    if (Array.isArray(data[0])) {
+        const rows = data.length;
+        const cols = data[0].length;
+
+        if (
+            cols === 0 ||
+            !data.every(row =>
+                Array.isArray(row) &&
+                row.length === cols &&
+                row.every(Number.isFinite)
+            )
+        ) {
+            throw new Error("Invalid numeric matrix.");
+        }
+
+        const means = Array(cols).fill(0);
+
+        for (let j = 0; j < cols; j++) {
+            for (let i = 0; i < rows; i++) {
+                means[j] += data[i][j];
+            }
+
+            means[j] /= rows;
+        }
+
+        return data.map(row =>
+            row.map((value, j) => value - means[j])
+        );
+    }
+
+    if (!data.every(Number.isFinite)) {
+        throw new Error("Data must contain finite numbers.");
+    }
+
+    const mean =
+        data.reduce((a, b) => a + b, 0) / data.length;
+
+    return data.map(value => value - mean);
 }
+
 
 function stochasticNeighborEmbedding(
     data,
