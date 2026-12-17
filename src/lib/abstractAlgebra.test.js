@@ -24,8 +24,9 @@ describe('abstract algebra calculator integration', () => {
 
     const result = window.solveAbstractAlgebra('cardinality([1, 2, 2, 3])');
 
-    expect(result).toContain('Remove duplicate elements');
-    expect(result).toContain('Final result');
+    expect(result).toContain('Distinct set: {1, 2, 3}');
+    expect(result).toContain('Cardinality: |A| = 3');
+    expect(result).toContain('Final result: |A| = 3');
   });
 
   it('checks whether a relation is an equivalence relation', () => {

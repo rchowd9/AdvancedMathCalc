@@ -1,3 +1,5 @@
+import { kernelPCA, tSNE } from './dataMining.js';
+
 function euclideanDistance(point1, point2) 
 {
     if (point1.length !== point2.length) {
@@ -1104,6 +1106,70 @@ function createMachineLearningGraph(type)
                 }
             },
             summary: `PCA centers the two-feature data and projects it onto orthogonal principal components. PC1 explains ${(firstExplained * 100).toFixed(1)}% of the variance; PC2 explains ${(secondExplained * 100).toFixed(1)}%.`
+        };
+    }
+
+    if (type === 'kernel-pca' || type === 'kernelpca') {
+        const features = [
+            [1, 0], [0.87, 0.5], [0.5, 0.87], [0, 1], [-0.5, 0.87], [-0.87, 0.5],
+            [-1, 0], [-0.87, -0.5], [-0.5, -0.87], [0, -1], [0.5, -0.87], [0.87, -0.5],
+            [3, 0], [2.6, 1.5], [1.5, 2.6], [0, 3], [-1.5, 2.6], [-2.6, 1.5],
+            [-3, 0], [-2.6, -1.5], [-1.5, -2.6], [0, -3], [1.5, -2.6], [2.6, -1.5]
+        ];
+        const projection = kernelPCA(features, 2, 0.5).transformed;
+        return {
+            traces: [{
+                x: projection.map(point => point[0]),
+                y: projection.map(point => point[1]),
+                type: 'scatter',
+                mode: 'markers+text',
+                name: 'Kernel PCA projection',
+                text: features.map((_, index) => `Point ${index + 1}`),
+                textposition: 'top center',
+                marker: {
+                    color: features.map((_, index) => index < 12 ? '#38bdf8' : '#fb7185'),
+                    size: 9
+                }
+            }],
+            layout: {
+                ...chartOptions,
+                title: 'Kernel Principal Component Analysis',
+                xaxis: { ...chartOptions.xaxis, title: 'Kernel Principal Component 1' },
+                yaxis: { ...chartOptions.yaxis, title: 'Kernel Principal Component 2' }
+            },
+            summary: 'RBF kernel PCA maps concentric-ring observations into a nonlinear feature space, then projects them onto its leading components.'
+        };
+    }
+
+    if (type === 't-sne' || type === 'tsne') {
+        const features = [
+            [0.2, 0.4], [0.4, 0.1], [0.1, 0.2], [0.3, 0.5], [0.5, 0.3],
+            [0.2, 0.1], [0.6, 0.2], [0.1, 0.6], [0.4, 0.6], [0.6, 0.5],
+            [4.1, 4.2], [4.4, 4.1], [4.2, 4.5], [4.6, 4.3], [4.3, 4.6],
+            [4.7, 4.1], [4.1, 4.7], [4.5, 4.5], [4.8, 4.6], [4.6, 4.8]
+        ];
+        const projection = tSNE(features, 2, 350, 50);
+        return {
+            traces: [{
+                x: projection.map(point => point[0]),
+                y: projection.map(point => point[1]),
+                type: 'scatter',
+                mode: 'markers+text',
+                name: 't-SNE embedding',
+                text: features.map((_, index) => `Point ${index + 1}`),
+                textposition: 'top center',
+                marker: {
+                    color: features.map((_, index) => index < 10 ? '#34d399' : '#fbbf24'),
+                    size: 9
+                }
+            }],
+            layout: {
+                ...chartOptions,
+                title: 't-Distributed Stochastic Neighbor Embedding (t-SNE)',
+                xaxis: { ...chartOptions.xaxis, title: 't-SNE Dimension 1' },
+                yaxis: { ...chartOptions.yaxis, title: 't-SNE Dimension 2' }
+            },
+            summary: 't-SNE uses Student-t affinities in the embedding to preserve local neighborhoods; distances between separated groups should not be read as global measurements.'
         };
     }
 

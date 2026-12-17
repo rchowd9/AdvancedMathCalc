@@ -425,6 +425,136 @@ function stochasticNeighborEmbedding(
     return Y;
 }
 
+function tSNE(
+    data,
+    dimensions = 2,
+    iterations = 300,
+    learningRate = 50
+) {
+    if (
+        !Array.isArray(data) ||
+        data.length < 2 ||
+        !Array.isArray(data[0])
+    ) {
+        throw new Error("At least two data points are required.");
+    }
+
+    const n = data.length;
+    const inputDimensions = data[0].length;
+    if (
+        inputDimensions === 0 ||
+        !data.every(row =>
+            Array.isArray(row) &&
+            row.length === inputDimensions &&
+            row.every(Number.isFinite)
+        )
+    ) {
+        throw new Error("Invalid numeric dataset.");
+    }
+    if (
+        !Number.isInteger(dimensions) ||
+        dimensions < 1 ||
+        !Number.isInteger(iterations) ||
+        iterations < 1 ||
+        !Number.isFinite(learningRate) ||
+        learningRate <= 0
+    ) {
+        throw new Error("Invalid embedding parameters.");
+    }
+
+    const squaredDistances = Array.from(
+        { length: n },
+        () => Array(n).fill(0)
+    );
+    let distanceTotal = 0;
+    let pairCount = 0;
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            const distance = data[i].reduce(
+                (sum, value, feature) => sum + (value - data[j][feature]) ** 2,
+                0
+            );
+            squaredDistances[i][j] = distance;
+            squaredDistances[j][i] = distance;
+            distanceTotal += distance;
+            pairCount++;
+        }
+    }
+
+    const bandwidth = Math.max(distanceTotal / pairCount, 1e-12);
+    const probabilities = Array.from(
+        { length: n },
+        () => Array(n).fill(0)
+    );
+    let probabilityTotal = 0;
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            const probability = Math.exp(-squaredDistances[i][j] / (2 * bandwidth));
+            probabilities[i][j] = probability;
+            probabilities[j][i] = probability;
+            probabilityTotal += 2 * probability;
+        }
+    }
+    if (probabilityTotal === 0) {
+        throw new Error("Could not calculate high-dimensional affinities.");
+    }
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+            probabilities[i][j] /= probabilityTotal;
+        }
+    }
+
+    const embedding = Array.from({ length: n }, (_, index) =>
+        Array.from({ length: dimensions }, (_, component) =>
+            0.01 * Math.sin((index + 1) * (component + 1) * 1.7)
+        )
+    );
+
+    for (let iteration = 0; iteration < iterations; iteration++) {
+        const numerators = Array.from(
+            { length: n },
+            () => Array(n).fill(0)
+        );
+        let numeratorTotal = 0;
+        for (let i = 0; i < n; i++) {
+            for (let j = i + 1; j < n; j++) {
+                const distance = embedding[i].reduce(
+                    (sum, value, component) => sum + (value - embedding[j][component]) ** 2,
+                    0
+                );
+                const numerator = 1 / (1 + distance);
+                numerators[i][j] = numerator;
+                numerators[j][i] = numerator;
+                numeratorTotal += 2 * numerator;
+            }
+        }
+
+        const gradients = Array.from(
+            { length: n },
+            () => Array(dimensions).fill(0)
+        );
+        for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+                if (i === j) continue;
+                const q = numerators[i][j] / numeratorTotal;
+                const scale = 4 * (probabilities[i][j] - q) * numerators[i][j];
+                for (let component = 0; component < dimensions; component++) {
+                    gradients[i][component] +=
+                        scale * (embedding[i][component] - embedding[j][component]);
+                }
+            }
+        }
+
+        for (let i = 0; i < n; i++) {
+            for (let component = 0; component < dimensions; component++) {
+                embedding[i][component] -= learningRate * gradients[i][component];
+            }
+        }
+    }
+
+    return embedding;
+}
+
 function kernelPCA(
     data,
     components = 2,
@@ -818,3 +948,5 @@ function minimumSupportThreshold(
         frequent: support >= threshold
     };
 }
+
+export { kernelPCA, tSNE };

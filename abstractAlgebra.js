@@ -1379,8 +1379,8 @@ function abstractAlgebraSteps(name, args, result) {
 
     switch (name) {
         case "cardinality":
-            steps.push(`Remove duplicate elements: ${formatAbstractAlgebraValue(result.set)}`);
-            steps.push(`Count the remaining distinct elements: ${result.cardinality}`);
+            steps.push(`Distinct set: {${result.set.map(formatAbstractAlgebraValue).join(", ")}}`);
+            steps.push(`Cardinality: |A| = ${result.cardinality}`);
             break;
         case "complement":
             steps.push("Remove every element that also appears in the subset.");
@@ -1431,7 +1431,9 @@ function abstractAlgebraSteps(name, args, result) {
             break;
     }
 
-    steps.push(`Final result: ${formatAbstractAlgebraValue(result)}`);
+    steps.push(name === "cardinality"
+        ? `Final result: |A| = ${result.cardinality}`
+        : `Final result: ${formatAbstractAlgebraValue(result)}`);
     return `Abstract algebra result:\n${steps.join("\n")}`;
 }
 

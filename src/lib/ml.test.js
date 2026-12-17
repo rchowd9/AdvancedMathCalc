@@ -66,7 +66,7 @@ describe('machine-learning calculator formulas', () => {
   });
 
   it('builds Plotly-ready data for the machine-learning graph presets', () => {
-    for (const type of ['precision-recall', 'roc', 'linear-regression', 'least-squares', 'box-plot', 'quantile-plot', 'qq-plot', 'pca', 'logistic-regression', 'decision-boundary', 'partial-dependence', 'fit-diagnostics']) {
+    for (const type of ['precision-recall', 'roc', 'linear-regression', 'least-squares', 'box-plot', 'quantile-plot', 'qq-plot', 'pca', 'kernel-pca', 't-sne', 'logistic-regression', 'decision-boundary', 'partial-dependence', 'fit-diagnostics']) {
       const graph = createMachineLearningGraph(type);
       expect(graph.traces.length).toBeGreaterThan(0);
       expect(graph.layout.xaxis.title).toBeTruthy();
@@ -139,6 +139,22 @@ describe('machine-learning calculator formulas', () => {
     expect(graph.layout.xaxis.title).toContain('Principal Component 1');
     expect(graph.layout.yaxis.title).toContain('Principal Component 2');
     expect(graph.summary).toContain('projects it onto orthogonal principal components');
+  });
+
+  it('plots kernel PCA and t-SNE embeddings with separated sample groups', () => {
+    const kernelGraph = createMachineLearningGraph('kernel-pca');
+    const tsneGraph = createMachineLearningGraph('t-sne');
+
+    for (const graph of [kernelGraph, tsneGraph]) {
+      expect(graph.traces[0].x).toHaveLength(graph.traces[0].text.length);
+      expect(graph.traces[0].y).toHaveLength(graph.traces[0].text.length);
+      expect(graph.traces[0].x.every(Number.isFinite)).toBe(true);
+      expect(graph.traces[0].y.every(Number.isFinite)).toBe(true);
+    }
+    expect(kernelGraph.layout.title).toContain('Kernel');
+    expect(kernelGraph.summary).toContain('nonlinear feature space');
+    expect(tsneGraph.layout.title).toContain('t-SNE');
+    expect(tsneGraph.summary).toContain('local neighborhoods');
   });
 
   it('plots least-squares residuals and reports their sum of squares', () => {

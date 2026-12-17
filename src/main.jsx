@@ -423,6 +423,8 @@ function App() {
           <button type="button" className="challenge-chip" data-ml-graph="quantile-plot">Quantile plot</button>
           <button type="button" className="challenge-chip" data-ml-graph="qq-plot">Q–Q plot</button>
           <button type="button" className="challenge-chip" data-ml-graph="pca">PCA</button>
+          <button type="button" className="challenge-chip" data-ml-graph="kernel-pca">Kernel PCA</button>
+          <button type="button" className="challenge-chip" data-ml-graph="t-sne">t-SNE</button>
           <button type="button" className="challenge-chip" data-ml-graph="logistic-regression">Logistic regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="decision-boundary">Decision boundary</button>
           <button type="button" className="challenge-chip" data-ml-graph="partial-dependence">Partial dependence</button>
