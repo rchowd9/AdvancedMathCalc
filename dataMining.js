@@ -77,9 +77,32 @@ function dissimilarityMatrix(data) {
     return matrix;
 }
 
-function symmetricBinaryDissimilarity
-{
-    
+function symmetricBinaryDissimilarity(A, B) {
+    if (
+        !Array.isArray(A) ||
+        !Array.isArray(B) ||
+        A.length === 0 ||
+        A.length !== B.length
+    ) {
+        throw new Error("Binary vectors must have equal nonzero lengths.");
+    }
+
+    let mismatches = 0;
+
+    for (let i = 0; i < A.length; i++) {
+        if (
+            ![0, 1].includes(A[i]) ||
+            ![0, 1].includes(B[i])
+        ) {
+            throw new Error("Vectors must contain only 0 and 1.");
+        }
+
+        if (A[i] !== B[i]) {
+            mismatches++;
+        }
+    }
+
+    return mismatches / A.length;
 }
 
 function asymmetricBinaryDissimilarity
