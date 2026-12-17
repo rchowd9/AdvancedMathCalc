@@ -180,9 +180,166 @@ function zeromeanNormalization
     
 }
 
-function stochasticNeighborEmbedding
-{
-    
+function stochasticNeighborEmbedding(
+    data,
+    dimensions = 2,
+    iterations = 500,
+    learningRate = 0.1
+) {
+    if (
+        !Array.isArray(data) ||
+        data.length < 2 ||
+        !Array.isArray(data[0])
+    ) {
+        throw new Error("At least two data points are required.");
+    }
+
+    const n = data.length;
+    const inputDim = data[0].length;
+
+    if (
+        inputDim === 0 ||
+        !data.every(row =>
+            Array.isArray(row) &&
+            row.length === inputDim &&
+            row.every(Number.isFinite)
+        )
+    ) {
+        throw new Error("Invalid numeric dataset.");
+    }
+
+    if (
+        !Number.isInteger(dimensions) ||
+        dimensions < 1 ||
+        !Number.isInteger(iterations) ||
+        iterations < 1 ||
+        !Number.isFinite(learningRate) ||
+        learningRate <= 0
+    ) {
+        throw new Error("Invalid embedding parameters.");
+    }
+
+    // Squared Euclidean distance
+    function distanceSquared(a, b) {
+        let sum = 0;
+
+        for (let k = 0; k < a.length; k++) {
+            sum += (a[k] - b[k]) ** 2;
+        }
+
+        return sum;
+    }
+
+    // High-dimensional affinities
+    const P = Array.from(
+        { length: n },
+        () => Array(n).fill(0)
+    );
+
+    let totalP = 0;
+
+    // Estimate a global bandwidth from pairwise distances
+    let distanceSum = 0;
+    let pairCount = 0;
+
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            distanceSum += distanceSquared(data[i], data[j]);
+            pairCount++;
+        }
+    }
+
+    const sigmaSquared = Math.max(
+        distanceSum / pairCount,
+        1e-12
+    );
+
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            const value = Math.exp(
+                -distanceSquared(data[i], data[j]) /
+                (2 * sigmaSquared)
+            );
+
+            P[i][j] = value;
+            P[j][i] = value;
+
+            totalP += 2 * value;
+        }
+    }
+
+    if (totalP === 0) {
+        throw new Error("Could not calculate high-dimensional affinities.");
+    }
+
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+            P[i][j] /= totalP;
+        }
+    }
+
+    // Random low-dimensional initialization
+    const Y = Array.from(
+        { length: n },
+        () => Array.from(
+            { length: dimensions },
+            () => (Math.random() - 0.5) * 0.01
+        )
+    );
+
+    // Gradient descent
+    for (let iteration = 0; iteration < iterations; iteration++) {
+        const Q = Array.from(
+            { length: n },
+            () => Array(n).fill(0)
+        );
+
+        let totalQ = 0;
+
+        for (let i = 0; i < n; i++) {
+            for (let j = i + 1; j < n; j++) {
+                const value = Math.exp(
+                    -distanceSquared(Y[i], Y[j])
+                );
+
+                Q[i][j] = value;
+                Q[j][i] = value;
+
+                totalQ += 2 * value;
+            }
+        }
+
+        if (totalQ === 0) {
+            throw new Error("Low-dimensional affinities underflowed.");
+        }
+
+        const gradient = Array.from(
+            { length: n },
+            () => Array(dimensions).fill(0)
+        );
+
+        for (let i = 0; i < n; i++) {
+            for (let j = 0; j < n; j++) {
+                if (i === j) continue;
+
+                const q = Q[i][j] / totalQ;
+                const difference = P[i][j] - q;
+
+                for (let d = 0; d < dimensions; d++) {
+                    gradient[i][d] +=
+                        4 * difference * (Y[i][d] - Y[j][d]);
+                }
+            }
+        }
+
+        for (let i = 0; i < n; i++) {
+            for (let d = 0; d < dimensions; d++) {
+                Y[i][d] -= learningRate * gradient[i][d];
+            }
+        }
+    }
+
+    return Y;
 }
 
 function kernelPCA(
