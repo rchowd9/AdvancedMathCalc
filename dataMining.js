@@ -619,3 +619,7 @@ function maxConfidenceIntervals
 
 function associatonRuleMining
 {}
+
+function minimumSupportThreshold
+{}
+
