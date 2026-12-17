@@ -27,3 +27,8 @@ function supremumDistance
 {
     
 }
+
+function klDivergence
+{
+    
+}
