@@ -37,3 +37,8 @@ function zeromeanNormalization
 {
     
 }
+
+function stochasticNeighborEmbedding
+{
+    
+}
