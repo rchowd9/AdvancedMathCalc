@@ -7,3 +7,8 @@ function dissimilarityMatrix
 {
     
 }
+
+function symmetricBinaryDissimilarity
+{
+    
+}
