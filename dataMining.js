@@ -22,3 +22,8 @@ function asymmetricBinarySimilarity
 {
     
 }
+
+function supremumDistance
+{
+    
+}
