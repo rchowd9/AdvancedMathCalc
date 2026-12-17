@@ -636,8 +636,135 @@ function allConfidenceIntervals
 function maxConfidenceIntervals
 {}
 
-function associatonRuleMining
-{}
+function associatonRuleMining(
+    transactions,
+    minSupport = 0.2,
+    minConfidence = 0.5
+) {
+    validateTransactions(transactions);
+
+    if (
+        !Number.isFinite(minSupport) ||
+        !Number.isFinite(minConfidence) ||
+        minSupport < 0 ||
+        minSupport > 1 ||
+        minConfidence < 0 ||
+        minConfidence > 1
+    ) {
+        throw new Error("Thresholds must be between 0 and 1.");
+    }
+
+    const items = [...new Set(transactions.flat())];
+
+    // Brute-force mining is intended for small datasets.
+    if (items.length > 16) {
+        throw new Error(
+            "This implementation supports at most 16 unique items."
+        );
+    }
+
+    const rules = [];
+
+    function getSubsets(array) {
+        const subsets = [];
+        const total = 2 ** array.length;
+
+        for (let mask = 1; mask < total; mask++) {
+            const subset = [];
+
+            for (let i = 0; i < array.length; i++) {
+                if (mask & (1 << i)) {
+                    subset.push(array[i]);
+                }
+            }
+
+            subsets.push(subset);
+        }
+
+        return subsets;
+    }
+
+    const itemsets = getSubsets(items);
+
+    const supportCache = new Map();
+
+    function support(itemset) {
+        const key = JSON.stringify(
+            [...itemset].sort()
+        );
+
+        if (supportCache.has(key)) {
+            return supportCache.get(key);
+        }
+
+        const count = transactions.filter(transaction =>
+            itemset.every(item => transaction.includes(item))
+        ).length;
+
+        const result = count / transactions.length;
+
+        supportCache.set(key, result);
+
+        return result;
+    }
+
+    for (const itemset of itemsets) {
+        if (itemset.length < 2) {
+            continue;
+        }
+
+        const itemsetSupport = support(itemset);
+
+        if (itemsetSupport < minSupport) {
+            continue;
+        }
+
+        const antecedents = getSubsets(itemset);
+
+        for (const antecedent of antecedents) {
+            if (antecedent.length === itemset.length) {
+                continue;
+            }
+
+            const consequent = itemset.filter(
+                item => !antecedent.includes(item)
+            );
+
+            const antecedentSupport = support(antecedent);
+            const consequentSupport = support(consequent);
+
+            if (antecedentSupport === 0) {
+                continue;
+            }
+
+            const confidence =
+                itemsetSupport / antecedentSupport;
+
+            if (confidence < minConfidence) {
+                continue;
+            }
+
+            const lift = consequentSupport === 0
+                ? 0
+                : confidence / consequentSupport;
+
+            rules.push({
+                antecedent,
+                consequent,
+                support: itemsetSupport,
+                confidence,
+                lift
+            });
+        }
+    }
+
+    rules.sort((a, b) =>
+        b.confidence - a.confidence ||
+        b.lift - a.lift
+    );
+
+    return rules;
+}
 
 function minimumSupportThreshold(
     transactions,
