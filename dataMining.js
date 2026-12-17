@@ -633,8 +633,17 @@ function kulcyznskiMeasure(supportA, supportB, supportAB) {
 function allConfidenceIntervals
 {}
 
-function maxConfidenceIntervals
-{}
+function maxConfidenceIntervals(supportA, supportB, supportAB) {
+    validateSupports(supportA, supportB, supportAB);
+
+    const minimumSupport = Math.min(supportA, supportB);
+
+    if (minimumSupport === 0) {
+        return 0;
+    }
+
+    return supportAB / minimumSupport;
+}
 
 function associatonRuleMining(
     transactions,
