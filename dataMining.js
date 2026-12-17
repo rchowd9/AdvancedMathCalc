@@ -143,9 +143,8 @@ function asymmetricBinaryDissimilarity(A, B) {
 }
 
 
-function asymmetricBinarySimilarity
-{
-    
+function asymmetricBinarySimilarity(A, B) {
+    return 1 - asymmetricBinaryDissimilarity(A, B);
 }
 
 function supremumDistance
