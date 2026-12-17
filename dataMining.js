@@ -170,10 +170,52 @@ function supremumDistance(A, B) {
     return maximum;
 }
 
-function klDivergence
-{
-    
+function klDivergence(P, Q) {
+    if (
+        !Array.isArray(P) ||
+        !Array.isArray(Q) ||
+        P.length === 0 ||
+        P.length !== Q.length
+    ) {
+        throw new Error("Probability distributions must have equal nonzero lengths.");
+    }
+
+    if (
+        !P.every(p => Number.isFinite(p) && p >= 0) ||
+        !Q.every(q => Number.isFinite(q) && q >= 0)
+    ) {
+        throw new Error("Probabilities must be finite and nonnegative.");
+    }
+
+    const tolerance = 1e-10;
+
+    const sumP = P.reduce((a, b) => a + b, 0);
+    const sumQ = Q.reduce((a, b) => a + b, 0);
+
+    if (
+        Math.abs(sumP - 1) > tolerance ||
+        Math.abs(sumQ - 1) > tolerance
+    ) {
+        throw new Error("Both distributions must sum to 1.");
+    }
+
+    let divergence = 0;
+
+    for (let i = 0; i < P.length; i++) {
+        if (P[i] === 0) {
+            continue;
+        }
+
+        if (Q[i] === 0) {
+            return Infinity;
+        }
+
+        divergence += P[i] * Math.log(P[i] / Q[i]);
+    }
+
+    return Math.max(0, divergence);
 }
+
 
 function zeromeanNormalization(data) {
     if (!Array.isArray(data) || data.length === 0) {
