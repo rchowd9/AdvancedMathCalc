@@ -105,10 +105,43 @@ function symmetricBinaryDissimilarity(A, B) {
     return mismatches / A.length;
 }
 
-function asymmetricBinaryDissimilarity
-{
-    
+function asymmetricBinaryDissimilarity(A, B) {
+    if (
+        !Array.isArray(A) ||
+        !Array.isArray(B) ||
+        A.length === 0 ||
+        A.length !== B.length
+    ) {
+        throw new Error("Binary vectors must have equal nonzero lengths.");
+    }
+
+    let intersection = 0;
+    let union = 0;
+
+    for (let i = 0; i < A.length; i++) {
+        if (
+            ![0, 1].includes(A[i]) ||
+            ![0, 1].includes(B[i])
+        ) {
+            throw new Error("Vectors must contain only 0 and 1.");
+        }
+
+        if (A[i] === 1 && B[i] === 1) {
+            intersection++;
+        }
+
+        if (A[i] === 1 || B[i] === 1) {
+            union++;
+        }
+    }
+
+    if (union === 0) {
+        return 0;
+    }
+
+    return 1 - intersection / union;
 }
+
 
 function asymmetricBinarySimilarity
 {
