@@ -614,3 +614,6 @@ function kulcyznskiMeasure
 function allConfidenceIntervals
 {}
 
+function maxConfidenceIntervals
+{}
+
