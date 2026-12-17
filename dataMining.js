@@ -30,9 +30,51 @@ function weightedAvg(data, weights) {
     return weightedSum / totalWeight;
 }
 
-function dissimilarityMatrix
-{
-    
+function dissimilarityMatrix(data) {
+    if (
+        !Array.isArray(data) ||
+        data.length === 0 ||
+        !Array.isArray(data[0])
+    ) {
+        throw new Error("Data must be a non-empty matrix.");
+    }
+
+    const dimensions = data[0].length;
+
+    if (
+        dimensions === 0 ||
+        !data.every(row =>
+            Array.isArray(row) &&
+            row.length === dimensions &&
+            row.every(Number.isFinite)
+        )
+    ) {
+        throw new Error("Data must contain equal-length numeric vectors.");
+    }
+
+    const n = data.length;
+
+    const matrix = Array.from(
+        { length: n },
+        () => Array(n).fill(0)
+    );
+
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            let sum = 0;
+
+            for (let k = 0; k < dimensions; k++) {
+                sum += (data[i][k] - data[j][k]) ** 2;
+            }
+
+            const distance = Math.sqrt(sum);
+
+            matrix[i][j] = distance;
+            matrix[j][i] = distance;
+        }
+    }
+
+    return matrix;
 }
 
 function symmetricBinaryDissimilarity
