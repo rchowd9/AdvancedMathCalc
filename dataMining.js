@@ -12,3 +12,8 @@ function symmetricBinaryDissimilarity
 {
     
 }
+
+function asymmetricBinaryDissimilarity
+{
+    
+}
