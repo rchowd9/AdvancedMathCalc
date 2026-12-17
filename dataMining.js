@@ -185,7 +185,182 @@ function stochasticNeighborEmbedding
     
 }
 
-function kernelPCA
-{
-    
+function kernelPCA(
+    data,
+    components = 2,
+    gamma = 1
+) {
+    if (
+        !Array.isArray(data) ||
+        data.length < 2 ||
+        !Array.isArray(data[0])
+    ) {
+        throw new Error("At least two data points are required.");
+    }
+
+    const n = data.length;
+    const dimensions = data[0].length;
+
+    if (
+        dimensions === 0 ||
+        !data.every(row =>
+            Array.isArray(row) &&
+            row.length === dimensions &&
+            row.every(Number.isFinite)
+        )
+    ) {
+        throw new Error("Invalid numeric dataset.");
+    }
+
+    if (
+        !Number.isInteger(components) ||
+        components < 1 ||
+        components > n - 1 ||
+        !Number.isFinite(gamma) ||
+        gamma <= 0
+    ) {
+        throw new Error("Invalid components or gamma.");
+    }
+
+    function dot(a, b) {
+        return a.reduce(
+            (sum, value, i) => sum + value * b[i],
+            0
+        );
+    }
+
+    function norm(vector) {
+        return Math.sqrt(dot(vector, vector));
+    }
+
+    function multiplyMatrixVector(A, v) {
+        return A.map(row => dot(row, v));
+    }
+
+    function squaredDistance(a, b) {
+        let sum = 0;
+
+        for (let i = 0; i < a.length; i++) {
+            sum += (a[i] - b[i]) ** 2;
+        }
+
+        return sum;
+    }
+
+    // Step 1: RBF kernel matrix
+    const K = Array.from(
+        { length: n },
+        () => Array(n).fill(0)
+    );
+
+    for (let i = 0; i < n; i++) {
+        for (let j = 0; j < n; j++) {
+            K[i][j] = Math.exp(
+                -gamma * squaredDistance(data[i], data[j])
+            );
+        }
+    }
+
+    // Step 2: Center the kernel
+    const rowMeans = K.map(row =>
+        row.reduce((a, b) => a + b, 0) / n
+    );
+
+    const totalMean =
+        rowMeans.reduce((a, b) => a + b, 0) / n;
+
+    const centeredK = K.map((row, i) =>
+        row.map((value, j) =>
+            value - rowMeans[i] - rowMeans[j] + totalMean
+        )
+    );
+
+    // Step 3: Extract eigenvectors with orthogonal iteration
+    const eigenvectors = [];
+    const eigenvalues = [];
+
+    const tolerance = 1e-10;
+    const maxIterations = 1000;
+
+    for (let component = 0; component < components; component++) {
+        let v = Array.from(
+            { length: n },
+            () => Math.random() - 0.5
+        );
+
+        // Orthogonalize against previously found eigenvectors
+        function orthogonalize(vector) {
+            let result = [...vector];
+
+            // The centered kernel has the constant vector
+            // in its null space.
+            const mean =
+                result.reduce((a, b) => a + b, 0) / n;
+
+            result = result.map(x => x - mean);
+
+            for (const previous of eigenvectors) {
+                const projection = dot(result, previous);
+
+                result = result.map(
+                    (x, i) => x - projection * previous[i]
+                );
+            }
+
+            return result;
+        }
+
+        v = orthogonalize(v);
+
+        let length = norm(v);
+
+        if (length < tolerance) break;
+
+        v = v.map(x => x / length);
+
+        for (let iteration = 0; iteration < maxIterations; iteration++) {
+            let next = multiplyMatrixVector(centeredK, v);
+
+            next = orthogonalize(next);
+
+            length = norm(next);
+
+            if (length < tolerance) break;
+
+            next = next.map(x => x / length);
+
+            const change = Math.min(
+                norm(next.map((x, i) => x - v[i])),
+                norm(next.map((x, i) => x + v[i]))
+            );
+
+            v = next;
+
+            if (change < tolerance) break;
+        }
+
+        const Kv = multiplyMatrixVector(centeredK, v);
+        const eigenvalue = dot(v, Kv);
+
+        if (eigenvalue <= tolerance) break;
+
+        eigenvectors.push(v);
+        eigenvalues.push(eigenvalue);
+    }
+
+    // Step 4: Project observations
+    const transformed = Array.from(
+        { length: n },
+        (_, i) => eigenvectors.map(
+            (vector, j) =>
+                vector[i] * Math.sqrt(eigenvalues[j])
+        )
+    );
+
+    return {
+        transformed,
+        eigenvalues,
+        eigenvectors,
+        centeredKernel: centeredK
+    };
 }
