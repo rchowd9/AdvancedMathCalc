@@ -42,3 +42,8 @@ function stochasticNeighborEmbedding
 {
     
 }
+
+function kernelPCA
+{
+    
+}
