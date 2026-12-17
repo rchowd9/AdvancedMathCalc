@@ -617,3 +617,5 @@ function allConfidenceIntervals
 function maxConfidenceIntervals
 {}
 
+function associatonRuleMining
+{}
