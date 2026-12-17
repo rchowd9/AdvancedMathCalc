@@ -639,6 +639,37 @@ function maxConfidenceIntervals
 function associatonRuleMining
 {}
 
-function minimumSupportThreshold
-{}
+function minimumSupportThreshold(
+    transactions,
+    itemset,
+    threshold = 0.3
+) {
+    validateTransactions(transactions);
 
+    if (!Array.isArray(itemset) || itemset.length === 0) {
+        throw new Error("Itemset must be a non-empty array.");
+    }
+
+    if (
+        !Number.isFinite(threshold) ||
+        threshold < 0 ||
+        threshold > 1
+    ) {
+        throw new Error("Threshold must be between 0 and 1.");
+    }
+
+    const count = transactions.filter(transaction =>
+        itemset.every(item => transaction.includes(item))
+    ).length;
+
+    const support = count / transactions.length;
+
+    return {
+        itemset,
+        occurrenceCount: count,
+        totalTransactions: transactions.length,
+        support,
+        minimumSupport: threshold,
+        frequent: support >= threshold
+    };
+}
