@@ -17,3 +17,8 @@ function asymmetricBinaryDissimilarity
 {
     
 }
+
+function asymmetricBinarySimilarity
+{
+    
+}
