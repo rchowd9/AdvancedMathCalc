@@ -32,3 +32,8 @@ function klDivergence
 {
     
 }
+
+function zeromeanNormalization
+{
+    
+}
