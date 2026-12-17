@@ -605,8 +605,17 @@ function kernelPCA(
     };
 }
 
-function imbalanceRatio()
-{}
+function imbalanceRatio(supportA, supportB, supportAB) {
+    validateSupports(supportA, supportB, supportAB);
+
+    const denominator = supportA + supportB - supportAB;
+
+    if (denominator === 0) {
+        return 0;
+    }
+
+    return Math.abs(supportA - supportB) / denominator;
+}
 
 function kulcyznskiMeasure
 {}
