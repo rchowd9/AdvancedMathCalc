@@ -610,3 +610,7 @@ function imbalanceRatio()
 
 function kulcyznskiMeasure
 {}
+
+function allConfidenceIntervals
+{}
+
