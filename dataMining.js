@@ -617,8 +617,18 @@ function imbalanceRatio(supportA, supportB, supportAB) {
     return Math.abs(supportA - supportB) / denominator;
 }
 
-function kulcyznskiMeasure
-{}
+function kulcyznskiMeasure(supportA, supportB, supportAB) {
+    validateSupports(supportA, supportB, supportAB);
+
+    if (supportA === 0 || supportB === 0) {
+        return 0;
+    }
+
+    const confidenceAB = supportAB / supportA;
+    const confidenceBA = supportAB / supportB;
+
+    return (confidenceAB + confidenceBA) / 2;
+}
 
 function allConfidenceIntervals
 {}
