@@ -630,8 +630,17 @@ function kulcyznskiMeasure(supportA, supportB, supportAB) {
     return (confidenceAB + confidenceBA) / 2;
 }
 
-function allConfidenceIntervals
-{}
+function allConfidenceIntervals(supportA, supportB, supportAB) {
+    validateSupports(supportA, supportB, supportAB);
+
+    const maximumSupport = Math.max(supportA, supportB);
+
+    if (maximumSupport === 0) {
+        return 0;
+    }
+
+    return supportAB / maximumSupport;
+}
 
 function maxConfidenceIntervals(supportA, supportB, supportAB) {
     validateSupports(supportA, supportB, supportAB);
