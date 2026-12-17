@@ -66,7 +66,7 @@ describe('machine-learning calculator formulas', () => {
   });
 
   it('builds Plotly-ready data for the machine-learning graph presets', () => {
-    for (const type of ['precision-recall', 'roc', 'linear-regression', 'least-squares', 'box-plot', 'pca', 'logistic-regression', 'decision-boundary', 'partial-dependence', 'fit-diagnostics']) {
+    for (const type of ['precision-recall', 'roc', 'linear-regression', 'least-squares', 'box-plot', 'quantile-plot', 'qq-plot', 'pca', 'logistic-regression', 'decision-boundary', 'partial-dependence', 'fit-diagnostics']) {
       const graph = createMachineLearningGraph(type);
       expect(graph.traces.length).toBeGreaterThan(0);
       expect(graph.layout.xaxis.title).toBeTruthy();
@@ -104,6 +104,31 @@ describe('machine-learning calculator formulas', () => {
     expect(graph.traces.map(trace => trace.name)).toEqual(['Group A', 'Group B', 'Group C']);
     expect(graph.traces.every(trace => trace.type === 'box' && trace.boxpoints === 'all')).toBe(true);
     expect(graph.layout.yaxis.title).toBe('Observed value');
+  });
+
+  it('plots empirical quantiles over the full probability range', () => {
+    const graph = createMachineLearningGraph('quantile-plot');
+    const [quantiles] = graph.traces;
+    expect(quantiles.x).toHaveLength(21);
+    expect(quantiles.x[0]).toBe(0);
+    expect(quantiles.x[quantiles.x.length - 1]).toBe(1);
+    expect(quantiles.y[0]).toBe(-2.4);
+    expect(quantiles.y[quantiles.y.length - 1]).toBe(2.6);
+    expect(quantiles.y).toEqual(quantiles.y.slice().sort((left, right) => left - right));
+    expect(graph.layout.xaxis.title).toBe('Cumulative probability');
+  });
+
+  it('compares sample quantiles with standard normal quantiles in a Q–Q plot', () => {
+    const graph = createMachineLearningGraph('qq-plot');
+    const [sample, reference] = graph.traces;
+    expect(sample.x).toHaveLength(11);
+    expect(sample.y).toHaveLength(11);
+    expect(sample.x[0]).toBeLessThan(0);
+    expect(sample.x[sample.x.length - 1]).toBeGreaterThan(0);
+    expect(sample.y).toEqual(sample.y.slice().sort((left, right) => left - right));
+    expect(reference.x).toEqual(reference.y);
+    expect(graph.layout.xaxis.title).toBe('Theoretical normal quantiles');
+    expect(graph.layout.yaxis.title).toBe('Observed sample quantiles');
   });
 
   it('projects observations onto PCA components with explained-variance labels', () => {

@@ -420,6 +420,8 @@ function App() {
           <button type="button" className="challenge-chip" data-ml-graph="linear-regression">Linear regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="least-squares">Least squares</button>
           <button type="button" className="challenge-chip" data-ml-graph="box-plot">Box plot</button>
+          <button type="button" className="challenge-chip" data-ml-graph="quantile-plot">Quantile plot</button>
+          <button type="button" className="challenge-chip" data-ml-graph="qq-plot">Q–Q plot</button>
           <button type="button" className="challenge-chip" data-ml-graph="pca">PCA</button>
           <button type="button" className="challenge-chip" data-ml-graph="logistic-regression">Logistic regression</button>
           <button type="button" className="challenge-chip" data-ml-graph="decision-boundary">Decision boundary</button>
