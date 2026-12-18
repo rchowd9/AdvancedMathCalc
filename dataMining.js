@@ -785,7 +785,14 @@ function maxConfidenceIntervals(supportA, supportB, supportAB) {
 }
 
 function pointwiseMutualInformation(supportA, supportB, supportAB) 
-{}
+{
+
+}
+
+function averageInverseDocumentFrequency
+{
+
+}
 
 function associatonRuleMining(
     transactions,
