@@ -814,6 +814,11 @@ function coverage
 
 }
 
+function foil
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
