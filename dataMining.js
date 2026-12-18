@@ -809,6 +809,11 @@ function laplaceEstimate
 
 }
 
+function coverage
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
