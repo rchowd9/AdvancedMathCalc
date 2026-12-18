@@ -824,6 +824,11 @@ function likelihoodRatio
 
 }
 
+function mahalanobisDistance
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
