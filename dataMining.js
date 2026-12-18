@@ -1093,14 +1093,135 @@ function gapStatistic
 
 }
 
-function calinskiHarabaszIndex
-{
+function calinskiHarabaszIndex(clusters) {
+    if (
+        !Array.isArray(clusters) ||
+        clusters.length < 2
+    ) {
+        throw new Error("At least two clusters are required.");
+    }
 
+    clusters.forEach(validateMLPoints);
+
+    const points = clusters.flat();
+    const N = points.length;
+    const K = clusters.length;
+
+    if (N <= K) {
+        throw new Error(
+            "Number of observations must exceed number of clusters."
+        );
+    }
+
+    const globalCenter = mlCentroid(points);
+
+    let between = 0;
+
+    for (const cluster of clusters) {
+        const center = mlCentroid(cluster);
+
+        between += cluster.length *
+            mlSquaredDistance(center, globalCenter);
+    }
+
+    const within = mlWithinSumSquares(clusters);
+
+    if (within === 0) {
+        return between === 0 ? 0 : Infinity;
+    }
+
+    return (between / (K - 1)) /
+        (within / (N - K));
 }
 
-function hopkinsStatistic
-{
+function hopkinsStatistic(data, sampleSize = null) {
+    validateMLPoints(data);
 
+    const n = data.length;
+    const dimensions = data[0].length;
+
+    if (n < 3) {
+        throw new Error("At least three observations are required.");
+    }
+
+    const m = sampleSize === null
+        ? Math.max(1, Math.floor(n * 0.1))
+        : sampleSize;
+
+    if (!Number.isInteger(m) || m < 1 || m > n) {
+        throw new Error("Invalid sample size.");
+    }
+
+    const mins = Array(dimensions).fill(Infinity);
+    const maxs = Array(dimensions).fill(-Infinity);
+
+    for (const point of data) {
+        for (let d = 0; d < dimensions; d++) {
+            mins[d] = Math.min(mins[d], point[d]);
+            maxs[d] = Math.max(maxs[d], point[d]);
+        }
+    }
+
+    const indices = Array.from({ length: n }, (_, i) => i);
+
+    // Sample existing observations without replacement.
+    for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+    }
+
+    let randomDistances = 0;
+    let observedDistances = 0;
+
+    for (let i = 0; i < m; i++) {
+        const selectedIndex = indices[i];
+        const selected = data[selectedIndex];
+
+        const randomPoint = mins.map(
+            (minimum, d) =>
+                minimum + Math.random() * (maxs[d] - minimum)
+        );
+
+        let nearestRandom = Infinity;
+        let nearestObserved = Infinity;
+
+        for (let j = 0; j < n; j++) {
+            const randomDistance = mlDistance(
+                randomPoint,
+                data[j]
+            );
+
+            nearestRandom = Math.min(
+                nearestRandom,
+                randomDistance
+            );
+
+            // Exclude the observation itself.
+            if (j !== selectedIndex) {
+                nearestObserved = Math.min(
+                    nearestObserved,
+                    mlDistance(selected, data[j])
+                );
+            }
+        }
+
+        randomDistances += nearestRandom ** dimensions;
+        observedDistances += nearestObserved ** dimensions;
+    }
+
+    const denominator = randomDistances + observedDistances;
+
+    if (denominator === 0) {
+        throw new Error(
+            "Hopkins statistic is undefined for this dataset."
+        );
+    }
+
+    return {
+        statistic: randomDistances / denominator,
+        sampleSize: m,
+        dimensions
+    };
 }
 
 function associatonRuleMining(
