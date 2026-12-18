@@ -807,9 +807,45 @@ function pointwiseMutualInformation(supportA, supportB, supportAB) {
     );
 }
 
-function averageInverseDocumentFrequency
-{
+function averageInverseDocumentFrequency(documents) {
+    if (!Array.isArray(documents) || documents.length === 0) {
+        throw new Error("Documents must be a non-empty array.");
+    }
 
+    const tokenized = documents.map(doc => {
+        if (typeof doc !== "string") {
+            throw new Error("Every document must be a string.");
+        }
+
+        return new Set(
+            doc.toLowerCase().match(/\b[\w]+\b/g) || []
+        );
+    });
+
+    const N = documents.length;
+    const vocabulary = new Set();
+
+    tokenized.forEach(words => {
+        words.forEach(word => vocabulary.add(word));
+    });
+
+    if (vocabulary.size === 0) return 0;
+
+    let totalIDF = 0;
+
+    for (const word of vocabulary) {
+        const documentFrequency = tokenized.filter(
+            words => words.has(word)
+        ).length;
+
+        const idf = Math.log(
+            (N + 1) / (documentFrequency + 1)
+        ) + 1;
+
+        totalIDF += idf;
+    }
+
+    return totalIDF / vocabulary.size;
 }
 
 function maximumPosterioriHypothesis
