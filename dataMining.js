@@ -799,6 +799,11 @@ function maximumPosterioriHypothesis
 
 }
 
+function fisherScore
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
