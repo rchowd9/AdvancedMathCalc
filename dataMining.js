@@ -895,9 +895,48 @@ function maximumPosterioriHypothesis(hypotheses) {
     };
 }
 
-function fisherScore
-{
+function fisherScore(values, labels) {
+    if (
+        !Array.isArray(values) ||
+        !Array.isArray(labels) ||
+        values.length !== labels.length ||
+        values.length < 2 ||
+        !values.every(Number.isFinite)
+    ) {
+        throw new Error("Invalid values or labels.");
+    }
 
+    const classes = [...new Set(labels)];
+
+    if (classes.length < 2) {
+        throw new Error("At least two classes are required.");
+    }
+
+    const globalMean =
+        values.reduce((a, b) => a + b, 0) / values.length;
+
+    let between = 0;
+    let within = 0;
+
+    for (const label of classes) {
+        const group = values.filter(
+            (_, i) => labels[i] === label
+        );
+
+        const mean =
+            group.reduce((a, b) => a + b, 0) / group.length;
+
+        between += group.length * (mean - globalMean) ** 2;
+
+        within += group.reduce(
+            (sum, x) => sum + (x - mean) ** 2,
+            0
+        );
+    }
+
+    return within === 0
+        ? (between === 0 ? 0 : Infinity)
+        : between / within;
 }
 
 function laplaceEstimate
