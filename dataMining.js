@@ -1024,9 +1024,57 @@ function likelihoodRatio(likelihoodH1, likelihoodH0) {
     return likelihoodH1 / likelihoodH0;
 }
 
-function mahalanobisDistance
-{
+function mahalanobisDistance(point, mean, covarianceMatrix) {
+    const mathLib = window.mathInstance || window.math;
 
+    if (!mathLib) {
+        throw new Error("Math.js must be loaded.");
+    }
+
+    if (
+        !Array.isArray(point) ||
+        !Array.isArray(mean) ||
+        point.length === 0 ||
+        point.length !== mean.length ||
+        !point.every(Number.isFinite) ||
+        !mean.every(Number.isFinite)
+    ) {
+        throw new Error("Invalid point or mean vector.");
+    }
+
+    validateMLPoints(covarianceMatrix);
+
+    if (
+        covarianceMatrix.length !== point.length ||
+        covarianceMatrix[0].length !== point.length
+    ) {
+        throw new Error("Covariance matrix dimensions do not match.");
+    }
+
+    const difference = mathLib.subtract(point, mean);
+
+    let inverse;
+
+    try {
+        inverse = mathLib.inv(covarianceMatrix);
+    } catch {
+        throw new Error(
+            "Covariance matrix is singular. Use regularization or a pseudoinverse."
+        );
+    }
+
+    const transformed = mathLib.multiply(inverse, difference);
+
+    const distanceSquared = mathLib.dot(
+        difference,
+        transformed
+    );
+
+    if (distanceSquared < -1e-8) {
+        throw new Error("Invalid covariance matrix.");
+    }
+
+    return Math.sqrt(Math.max(0, distanceSquared));
 }
 
 function withinClusterVariation
