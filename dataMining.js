@@ -794,6 +794,11 @@ function averageInverseDocumentFrequency
 
 }
 
+function maximumPosterioriHypothesis
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
