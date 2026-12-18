@@ -784,6 +784,9 @@ function maxConfidenceIntervals(supportA, supportB, supportAB) {
     return supportAB / minimumSupport;
 }
 
+function pointwiseMutualInformation(supportA, supportB, supportAB) 
+{}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
