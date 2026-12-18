@@ -939,14 +939,43 @@ function fisherScore(values, labels) {
         : between / within;
 }
 
-function laplaceEstimate
-{
+function laplaceEstimate(count, total, categories, alpha = 1) {
+    if (
+        !Number.isInteger(count) ||
+        !Number.isInteger(total) ||
+        count < 0 ||
+        total < count ||
+        !Number.isInteger(categories) ||
+        categories < 1 ||
+        !Number.isFinite(alpha) ||
+        alpha <= 0
+    ) {
+        throw new Error("Invalid Laplace smoothing parameters.");
+    }
 
+    return (count + alpha) /
+        (total + alpha * categories);
 }
 
-function coverage
-{
+function coverage(transactions, antecedent) {
+    if (
+        !Array.isArray(transactions) ||
+        transactions.length === 0 ||
+        !transactions.every(Array.isArray) ||
+        !Array.isArray(antecedent)
+    ) {
+        throw new Error("Invalid transactions or antecedent.");
+    }
 
+    const covered = transactions.filter(transaction =>
+        antecedent.every(item => transaction.includes(item))
+    ).length;
+
+    return {
+        covered,
+        total: transactions.length,
+        coverage: covered / transactions.length
+    };
 }
 
 function foil
