@@ -829,6 +829,11 @@ function mahalanobisDistance
 
 }
 
+function withinClusterVariation
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
