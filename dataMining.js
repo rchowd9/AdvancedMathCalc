@@ -784,9 +784,27 @@ function maxConfidenceIntervals(supportA, supportB, supportAB) {
     return supportAB / minimumSupport;
 }
 
-function pointwiseMutualInformation(supportA, supportB, supportAB) 
-{
+function pointwiseMutualInformation(supportA, supportB, supportAB) {
+    if (
+        ![supportA, supportB, supportAB].every(
+            x => Number.isFinite(x) && x >= 0 && x <= 1
+        )
+    ) {
+        throw new Error("Supports must be between 0 and 1.");
+    }
 
+    if (
+        supportAB > Math.min(supportA, supportB) ||
+        supportA + supportB - supportAB > 1 + 1e-12
+    ) {
+        throw new Error("Inconsistent support probabilities.");
+    }
+
+    if (supportAB === 0) return -Infinity;
+
+    return Math.log2(
+        supportAB / (supportA * supportB)
+    );
 }
 
 function averageInverseDocumentFrequency
