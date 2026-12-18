@@ -1088,9 +1088,63 @@ function withinClusterVariation(clusters) {
     return mlWithinSumSquares(clusters);
 }
 
-function gapStatistic
-{
+function gapStatistic(clusters, referenceClusterings) {
+    if (
+        !Array.isArray(referenceClusterings) ||
+        referenceClusterings.length === 0
+    ) {
+        throw new Error(
+            "Provide reference clusterings generated from a null distribution."
+        );
+    }
 
+    const observedWSS = mlWithinSumSquares(clusters);
+
+    if (observedWSS <= 0) {
+        throw new Error(
+            "Observed dispersion must be positive for the log-gap calculation."
+        );
+    }
+
+    const referenceLogs = referenceClusterings.map(reference => {
+        if (
+            !Array.isArray(reference) ||
+            reference.length !== clusters.length
+        ) {
+            throw new Error(
+                "Each reference must use the same number of clusters."
+            );
+        }
+
+        const wss = mlWithinSumSquares(reference);
+
+        if (wss <= 0) {
+            throw new Error("Reference dispersion must be positive.");
+        }
+
+        return Math.log(wss);
+    });
+
+    const meanLog =
+        referenceLogs.reduce((a, b) => a + b, 0) /
+        referenceLogs.length;
+
+    const gap = meanLog - Math.log(observedWSS);
+
+    const variance = referenceLogs.length > 1
+        ? referenceLogs.reduce(
+            (sum, x) => sum + (x - meanLog) ** 2,
+            0
+        ) / (referenceLogs.length - 1)
+        : 0;
+
+    return {
+        gap,
+        observedWSS,
+        referenceMeanLogWSS: meanLog,
+        standardError: Math.sqrt(variance) *
+            Math.sqrt(1 + 1 / referenceLogs.length)
+    };
 }
 
 function calinskiHarabaszIndex(clusters) {
