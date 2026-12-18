@@ -834,6 +834,16 @@ function withinClusterVariation
 
 }
 
+function gapStatistic
+{
+
+}
+
+function calinskiHarabaszIndex
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
