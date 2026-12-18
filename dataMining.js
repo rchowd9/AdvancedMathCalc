@@ -978,9 +978,29 @@ function coverage(transactions, antecedent) {
     };
 }
 
-function foil
-{
+function foil(p0, n0, p1, n1, t = p1) {
+    const values = [p0, n0, p1, n1, t];
 
+    if (
+        values.some(x => !Number.isFinite(x) || x < 0)
+    ) {
+        throw new Error("Counts must be nonnegative.");
+    }
+
+    if (p0 === 0 || p0 + n0 === 0) {
+        throw new Error("Original rule must cover positive examples.");
+    }
+
+    if (p1 > p0 || n1 > n0 || t > p1) {
+        throw new Error("Invalid refinement counts.");
+    }
+
+    if (t === 0) return 0;
+
+    const before = Math.log2(p0 / (p0 + n0));
+    const after = Math.log2(p1 / (p1 + n1));
+
+    return t * (after - before);
 }
 
 function likelihoodRatio
