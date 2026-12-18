@@ -1077,9 +1077,15 @@ function mahalanobisDistance(point, mean, covarianceMatrix) {
     return Math.sqrt(Math.max(0, distanceSquared));
 }
 
-function withinClusterVariation
-{
+function withinClusterVariation(clusters) {
+    if (
+        !Array.isArray(clusters) ||
+        clusters.length === 0
+    ) {
+        throw new Error("Provide at least one cluster.");
+    }
 
+    return mlWithinSumSquares(clusters);
 }
 
 function gapStatistic
