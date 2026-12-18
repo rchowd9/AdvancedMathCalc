@@ -844,6 +844,11 @@ function calinskiHarabaszIndex
 
 }
 
+function hopkinsStatistic
+{
+
+}
+
 function associatonRuleMining(
     transactions,
     minSupport = 0.2,
