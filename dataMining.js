@@ -848,9 +848,51 @@ function averageInverseDocumentFrequency(documents) {
     return totalIDF / vocabulary.size;
 }
 
-function maximumPosterioriHypothesis
-{
+function maximumPosterioriHypothesis(hypotheses) {
+    if (!Array.isArray(hypotheses) || hypotheses.length === 0) {
+        throw new Error("Provide at least one hypothesis.");
+    }
 
+    let total = 0;
+
+    const results = hypotheses.map(h => {
+        if (
+            !Number.isFinite(h.prior) ||
+            !Number.isFinite(h.likelihood) ||
+            h.prior < 0 ||
+            h.prior > 1 ||
+            h.likelihood < 0 ||
+            h.likelihood > 1
+        ) {
+            throw new Error("Invalid prior or likelihood.");
+        }
+
+        const score = h.prior * h.likelihood;
+        total += score;
+
+        return {
+            hypothesis: h.name,
+            score
+        };
+    });
+
+    if (total <= 0) {
+        throw new Error("The evidence has zero total probability.");
+    }
+
+    results.forEach(result => {
+        result.posterior = result.score / total;
+    });
+
+    const best = results.reduce(
+        (a, b) => a.posterior >= b.posterior ? a : b
+    );
+
+    return {
+        bestHypothesis: best.hypothesis,
+        posteriorProbability: best.posterior,
+        allHypotheses: results
+    };
 }
 
 function fisherScore
