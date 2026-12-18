@@ -1003,9 +1003,25 @@ function foil(p0, n0, p1, n1, t = p1) {
     return t * (after - before);
 }
 
-function likelihoodRatio
-{
+function likelihoodRatio(likelihoodH1, likelihoodH0) {
+    if (
+        !Number.isFinite(likelihoodH1) ||
+        !Number.isFinite(likelihoodH0) ||
+        likelihoodH1 < 0 ||
+        likelihoodH0 < 0
+    ) {
+        throw new Error("Likelihoods must be nonnegative.");
+    }
 
+    if (likelihoodH0 === 0) {
+        if (likelihoodH1 === 0) {
+            throw new Error("Both likelihoods are zero.");
+        }
+
+        return Infinity;
+    }
+
+    return likelihoodH1 / likelihoodH0;
 }
 
 function mahalanobisDistance
