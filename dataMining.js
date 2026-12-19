@@ -1209,6 +1209,9 @@ function LAC
 function nonnegativeMatrixFactorization
 {}
 
+function geodsicDistance
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
