@@ -1188,6 +1188,78 @@ function calinskiHarabaszIndex(clusters) {
         (within / (N - K));
 }
 
+// ============================================================
+// ADVANCED DATA MINING AND MACHINE LEARNING FUNCTIONS
+// ============================================================
+
+// -------------------------------
+// Shared mathematical helpers
+// -------------------------------
+
+function mlValidatePoints(points) {
+    if (
+        !Array.isArray(points) ||
+        points.length === 0 ||
+        !Array.isArray(points[0]) ||
+        points[0].length === 0
+    ) {
+        throw new Error("Provide a non-empty matrix of points.");
+    }
+
+    const dimensions = points[0].length;
+
+    if (!points.every(row =>
+        Array.isArray(row) &&
+        row.length === dimensions &&
+        row.every(Number.isFinite)
+    )) {
+        throw new Error("Points must contain finite numbers with equal dimensions.");
+    }
+}
+
+function mlDistanceSquared(a, b) {
+    if (a.length !== b.length) {
+        throw new Error("Vector dimensions must match.");
+    }
+
+    return a.reduce(
+        (sum, value, i) => sum + (value - b[i]) ** 2,
+        0
+    );
+}
+
+function mlCentroidOf(points) {
+    mlValidatePoints(points);
+
+    return points[0].map((_, j) =>
+        points.reduce((sum, row) => sum + row[j], 0) /
+        points.length
+    );
+}
+
+function mlNormalizeWeights(weights) {
+    if (
+        !Array.isArray(weights) ||
+        weights.length === 0 ||
+        weights.some(w => !Number.isFinite(w) || w < 0)
+    ) {
+        throw new Error("Weights must be finite and nonnegative.");
+    }
+
+    const sum = weights.reduce((a, b) => a + b, 0);
+
+    if (sum <= 0) {
+        throw new Error("Weights must have a positive sum.");
+    }
+
+    return weights.map(w => w / sum);
+}
+
+
+// ============================================================
+// 1. JACCARD COEFFICIENT
+// ============================================================
+
 function jacardCoefficient(setA, setB) {
     const A = new Set(setA);
     const B = new Set(setB);
@@ -1207,6 +1279,10 @@ function jacardCoefficient(setA, setB) {
     };
 }
 
+
+// ============================================================
+// 2. FUZZY SET
+// ============================================================
 
 function fuzzySet(elements, memberships) {
     if (
@@ -1246,6 +1322,11 @@ function fuzzySet(elements, memberships) {
     };
 }
 
+
+// ============================================================
+// 3. EXPECTATION MAXIMIZATION
+// One-dimensional Gaussian Mixture Model
+// ============================================================
 
 function expectationMaximizaiton(
     data,
@@ -1296,29 +1377,894 @@ function expectationMaximizaiton(
     let responsibilities = [];
     let logLikelihood = -Infinity;
 
-function normDistance
-{}
+    function normalPDF(x, mean, variance) {
+        return Math.exp(
+            -((x - mean) ** 2) / (2 * variance)
+        ) / Math.sqrt(2 * Math.PI * variance);
+    }
 
-function proclus
-{}
+    for (let iteration = 0; iteration < iterations; iteration++) {
 
-function LAC
-{}
+        // E-step: responsibilities
+        responsibilities = data.map(x => {
+            const probabilities = means.map(
+                (mean, j) =>
+                    weights[j] * normalPDF(
+                        x,
+                        mean,
+                        variances[j]
+                    )
+            );
 
-function nonnegativeMatrixFactorization
-{}
+            const total = probabilities.reduce(
+                (a, b) => a + b,
+                0
+            );
 
-function geodsicDistance
-{}
+            if (total <= 0) {
+                return Array(k).fill(1 / k);
+            }
 
-function personalizedPageRank
-{}
+            return probabilities.map(p => p / total);
+        });
 
-function structuralClusteringAlgorithm
-{}
+        // M-step: update mixture parameters
+        for (let j = 0; j < k; j++) {
+            const effectiveCount = responsibilities.reduce(
+                (sum, row) => sum + row[j],
+                0
+            );
 
-function alignmentVector
-{}
+            if (effectiveCount < 1e-10) {
+                continue;
+            }
+
+            weights[j] = effectiveCount / n;
+
+            const mean = data.reduce(
+                (sum, x, i) =>
+                    sum + responsibilities[i][j] * x,
+                0
+            ) / effectiveCount;
+
+            means[j] = mean;
+
+            variances[j] = Math.max(
+                data.reduce(
+                    (sum, x, i) =>
+                        sum + responsibilities[i][j] * (x - mean) ** 2,
+                    0
+                ) / effectiveCount,
+                1e-6
+            );
+        }
+
+        weights = mlNormalizeWeights(weights);
+
+        const newLikelihood = data.reduce((sum, x) => {
+            const probability = means.reduce(
+                (total, mean, j) =>
+                    total + weights[j] *
+                    normalPDF(x, mean, variances[j]),
+                0
+            );
+
+            return sum + Math.log(Math.max(probability, 1e-300));
+        }, 0);
+
+        if (Math.abs(newLikelihood - logLikelihood) < 1e-7) {
+            logLikelihood = newLikelihood;
+            break;
+        }
+
+        logLikelihood = newLikelihood;
+    }
+
+    return {
+        means,
+        variances,
+        weights,
+        responsibilities,
+        logLikelihood
+    };
+}
+
+
+// ============================================================
+// 4. NORM DISTANCE
+// Minkowski distance
+// ============================================================
+
+function normDistance(vectorA, vectorB, p = 2) {
+    if (
+        !Array.isArray(vectorA) ||
+        !Array.isArray(vectorB) ||
+        vectorA.length === 0 ||
+        vectorA.length !== vectorB.length ||
+        !vectorA.every(Number.isFinite) ||
+        !vectorB.every(Number.isFinite)
+    ) {
+        throw new Error("Vectors must have matching numeric dimensions.");
+    }
+
+    if (p === Infinity) {
+        return Math.max(
+            ...vectorA.map((x, i) => Math.abs(x - vectorB[i]))
+        );
+    }
+
+    if (!Number.isFinite(p) || p < 1) {
+        throw new Error("p must be at least 1.");
+    }
+
+    return Math.pow(
+        vectorA.reduce(
+            (sum, x, i) =>
+                sum + Math.abs(x - vectorB[i]) ** p,
+            0
+        ),
+        1 / p
+    );
+}
+
+
+// ============================================================
+// 5. PROCLUS
+// Simplified projected medoid-based clustering
+// ============================================================
+
+function proclus(data, k = 2, dimensions = 2, iterations = 30) {
+    mlValidatePoints(data);
+
+    const n = data.length;
+    const d = data[0].length;
+
+    if (
+        !Number.isInteger(k) || k < 1 || k > n ||
+        !Number.isInteger(dimensions) ||
+        dimensions < 1 || dimensions > d ||
+        !Number.isInteger(iterations) || iterations < 1
+    ) {
+        throw new Error("Invalid PROCLUS parameters.");
+    }
+
+    // Initialize medoids from different portions of the dataset.
+    let medoidIndices = Array.from(
+        { length: k },
+        (_, i) => Math.floor((i + 0.5) * n / k)
+    );
+
+    let relevantDimensions = Array.from(
+        { length: k },
+        () => Array.from({ length: dimensions }, (_, j) => j)
+    );
+
+    let assignments = Array(n).fill(0);
+
+    for (let iteration = 0; iteration < iterations; iteration++) {
+
+        // Assign points by projected distance.
+        assignments = data.map(point => {
+            let bestCluster = 0;
+            let bestDistance = Infinity;
+
+            for (let c = 0; c < k; c++) {
+                const medoid = data[medoidIndices[c]];
+
+                const distance = relevantDimensions[c].reduce(
+                    (sum, j) =>
+                        sum + (point[j] - medoid[j]) ** 2,
+                    0
+                );
+
+                if (distance < bestDistance) {
+                    bestDistance = distance;
+                    bestCluster = c;
+                }
+            }
+
+            return bestCluster;
+        });
+
+        const nextMedoids = [...medoidIndices];
+
+        for (let c = 0; c < k; c++) {
+            const indices = assignments
+                .map((label, i) => label === c ? i : -1)
+                .filter(i => i !== -1);
+
+            if (indices.length === 0) continue;
+
+            // Select features with smallest within-cluster variation.
+            const variances = Array.from({ length: d }, (_, j) => {
+                const mean = indices.reduce(
+                    (sum, i) => sum + data[i][j],
+                    0
+                ) / indices.length;
+
+                return {
+                    dimension: j,
+                    variance: indices.reduce(
+                        (sum, i) =>
+                            sum + (data[i][j] - mean) ** 2,
+                        0
+                    ) / indices.length
+                };
+            });
+
+            variances.sort((a, b) => a.variance - b.variance);
+
+            relevantDimensions[c] = variances
+                .slice(0, dimensions)
+                .map(x => x.dimension);
+
+            // Choose the best medoid among cluster members.
+            let bestCost = Infinity;
+
+            for (const candidate of indices) {
+                const cost = indices.reduce(
+                    (sum, index) =>
+                        sum + relevantDimensions[c].reduce(
+                            (distance, j) =>
+                                distance +
+                                (data[index][j] - data[candidate][j]) ** 2,
+                            0
+                        ),
+                    0
+                );
+
+                if (cost < bestCost) {
+                    bestCost = cost;
+                    nextMedoids[c] = candidate;
+                }
+            }
+        }
+
+        if (
+            nextMedoids.every((value, i) => value === medoidIndices[i])
+        ) {
+            medoidIndices = nextMedoids;
+            break;
+        }
+
+        medoidIndices = nextMedoids;
+    }
+
+    // Report assignments using the final medoids and dimensions.
+    assignments = data.map(point => {
+        let bestCluster = 0;
+        let bestDistance = Infinity;
+
+        for (let c = 0; c < k; c++) {
+            const medoid = data[medoidIndices[c]];
+
+            const distance = relevantDimensions[c].reduce(
+                (sum, j) =>
+                    sum + (point[j] - medoid[j]) ** 2,
+                0
+            );
+
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                bestCluster = c;
+            }
+        }
+
+        return bestCluster;
+    });
+
+    return {
+        medoids: medoidIndices.map(i => data[i]),
+        medoidIndices,
+        relevantDimensions,
+        assignments,
+        note: "Educational projected clustering approximation."
+    };
+}
+
+
+// ============================================================
+// 6. LAC
+// Simplified Locally Adaptive Clustering
+// ============================================================
+
+function LAC(data, k = 2, h = 1, iterations = 50) {
+    mlValidatePoints(data);
+
+    const n = data.length;
+    const d = data[0].length;
+
+    if (
+        !Number.isInteger(k) || k < 1 || k > n ||
+        !Number.isFinite(h) || h <= 0 ||
+        !Number.isInteger(iterations) || iterations < 1
+    ) {
+        throw new Error("Invalid LAC parameters.");
+    }
+
+    let centroids = Array.from(
+        { length: k },
+        (_, i) => [
+            ...data[Math.floor((i + 0.5) * n / k)]
+        ]
+    );
+
+    let weights = Array.from(
+        { length: k },
+        () => Array(d).fill(1 / d)
+    );
+
+    let assignments = Array(n).fill(0);
+
+    for (let iteration = 0; iteration < iterations; iteration++) {
+
+        assignments = data.map(point => {
+            let best = 0;
+            let minimum = Infinity;
+
+            for (let c = 0; c < k; c++) {
+                const distance = point.reduce(
+                    (sum, x, j) =>
+                        sum + weights[c][j] *
+                        (x - centroids[c][j]) ** 2,
+                    0
+                );
+
+                if (distance < minimum) {
+                    minimum = distance;
+                    best = c;
+                }
+            }
+
+            return best;
+        });
+
+        for (let c = 0; c < k; c++) {
+            const members = data.filter(
+                (_, i) => assignments[i] === c
+            );
+
+            if (members.length === 0) continue;
+
+            centroids[c] = mlCentroidOf(members);
+
+            const variances = Array.from(
+                { length: d },
+                (_, j) => members.reduce(
+                    (sum, point) =>
+                        sum + (point[j] - centroids[c][j]) ** 2,
+                    0
+                ) / members.length
+            );
+
+            const minimumVariance = Math.min(...variances);
+
+            const featureWeights = variances.map(
+                variance => Math.exp(
+                    -(variance - minimumVariance) / h
+                )
+            );
+
+            weights[c] = mlNormalizeWeights(featureWeights);
+        }
+    }
+
+    return {
+        centroids,
+        featureWeights: weights,
+        assignments,
+        note: "Educational locally weighted k-means approximation."
+    };
+}
+
+
+// ============================================================
+// 7. NONNEGATIVE MATRIX FACTORIZATION
+// Multiplicative-update NMF
+// ============================================================
+
+function nonnegativeMatrixFactorization(
+    matrix,
+    rank = 2,
+    iterations = 500
+) {
+    mlValidatePoints(matrix);
+
+    if (matrix.some(row => row.some(value => value < 0))) {
+        throw new Error("NMF requires nonnegative matrix entries.");
+    }
+
+    const m = matrix.length;
+    const n = matrix[0].length;
+
+    if (
+        !Number.isInteger(rank) ||
+        rank < 1 ||
+        rank > Math.min(m, n) ||
+        !Number.isInteger(iterations) ||
+        iterations < 1
+    ) {
+        throw new Error("Invalid NMF parameters.");
+    }
+
+    const epsilon = 1e-10;
+
+    let W = Array.from(
+        { length: m },
+        () => Array.from({ length: rank }, () => Math.random() + 0.1)
+    );
+
+    let H = Array.from(
+        { length: rank },
+        () => Array.from({ length: n }, () => Math.random() + 0.1)
+    );
+
+    for (let iteration = 0; iteration < iterations; iteration++) {
+
+        // Update H
+        const newH = H.map(row => [...row]);
+
+        for (let a = 0; a < rank; a++) {
+            for (let j = 0; j < n; j++) {
+                let numerator = 0;
+                let denominator = 0;
+
+                for (let i = 0; i < m; i++) {
+                    numerator += W[i][a] * matrix[i][j];
+
+                    let reconstructed = 0;
+
+                    for (let b = 0; b < rank; b++) {
+                        reconstructed += W[i][b] * H[b][j];
+                    }
+
+                    denominator += W[i][a] * reconstructed;
+                }
+
+                newH[a][j] *= numerator / Math.max(
+                    denominator,
+                    epsilon
+                );
+            }
+        }
+
+        H = newH;
+
+        // Update W
+        const newW = W.map(row => [...row]);
+
+        for (let i = 0; i < m; i++) {
+            for (let a = 0; a < rank; a++) {
+                let numerator = 0;
+                let denominator = 0;
+
+                for (let j = 0; j < n; j++) {
+                    numerator += matrix[i][j] * H[a][j];
+
+                    let reconstructed = 0;
+
+                    for (let b = 0; b < rank; b++) {
+                        reconstructed += W[i][b] * H[b][j];
+                    }
+
+                    denominator += reconstructed * H[a][j];
+                }
+
+                newW[i][a] *= numerator / Math.max(
+                    denominator,
+                    epsilon
+                );
+            }
+        }
+
+        W = newW;
+    }
+
+    const reconstruction = W.map(row =>
+        Array.from(
+            { length: n },
+            (_, j) => row.reduce(
+                (sum, value, a) => sum + value * H[a][j],
+                0
+            )
+        )
+    );
+
+    let reconstructionError = 0;
+
+    for (let i = 0; i < m; i++) {
+        for (let j = 0; j < n; j++) {
+            reconstructionError +=
+                (matrix[i][j] - reconstruction[i][j]) ** 2;
+        }
+    }
+
+    return {
+        W,
+        H,
+        reconstruction,
+        reconstructionError: Math.sqrt(reconstructionError)
+    };
+}
+
+
+// ============================================================
+// 8. GEODESIC DISTANCE
+// Shortest paths in a weighted graph
+// ============================================================
+
+function geodsicDistance(graph, start, end) {
+    if (
+        !Array.isArray(graph) ||
+        graph.length === 0 ||
+        !graph.every(row =>
+            Array.isArray(row) &&
+            row.length === graph.length &&
+            row.every(x =>
+                (Number.isFinite(x) && x >= 0) || x === Infinity
+            )
+        )
+    ) {
+        throw new Error("Graph must be a square nonnegative weight matrix.");
+    }
+
+    const n = graph.length;
+
+    if (
+        !Number.isInteger(start) ||
+        !Number.isInteger(end) ||
+        start < 0 || start >= n ||
+        end < 0 || end >= n
+    ) {
+        throw new Error("Invalid start or end vertex.");
+    }
+
+    const distances = Array(n).fill(Infinity);
+    const previous = Array(n).fill(null);
+    const visited = Array(n).fill(false);
+
+    distances[start] = 0;
+
+    for (let step = 0; step < n; step++) {
+        let u = -1;
+
+        for (let i = 0; i < n; i++) {
+            if (
+                !visited[i] &&
+                (u === -1 || distances[i] < distances[u])
+            ) {
+                u = i;
+            }
+        }
+
+        if (u === -1 || distances[u] === Infinity) break;
+
+        visited[u] = true;
+
+        for (let v = 0; v < n; v++) {
+            const weight = graph[u][v];
+
+            if (
+                !visited[v] &&
+                distances[u] + weight < distances[v]
+            ) {
+                distances[v] = distances[u] + weight;
+                previous[v] = u;
+            }
+        }
+    }
+
+    const path = [];
+
+    if (distances[end] !== Infinity) {
+        let current = end;
+
+        while (current !== null) {
+            path.unshift(current);
+            current = previous[current];
+        }
+    }
+
+    return {
+        distance: distances[end],
+        path,
+        reachable: distances[end] !== Infinity
+    };
+}
+
+
+// ============================================================
+// 9. PERSONALIZED PAGERANK
+// ============================================================
+
+function personalizedPageRank(
+    adjacencyMatrix,
+    personalizationVector,
+    damping = 0.85,
+    iterations = 100
+) {
+    if (
+        !Array.isArray(adjacencyMatrix) ||
+        adjacencyMatrix.length === 0
+    ) {
+        throw new Error("Invalid adjacency matrix.");
+    }
+
+    const n = adjacencyMatrix.length;
+
+    if (!adjacencyMatrix.every(row =>
+        Array.isArray(row) &&
+        row.length === n &&
+        row.every(x => Number.isFinite(x) && x >= 0)
+    )) {
+        throw new Error("Adjacency matrix must be square and nonnegative.");
+    }
+
+    if (
+        !Array.isArray(personalizationVector) ||
+        personalizationVector.length !== n ||
+        !Number.isFinite(damping) ||
+        damping < 0 || damping >= 1 ||
+        !Number.isInteger(iterations) ||
+        iterations < 1
+    ) {
+        throw new Error("Invalid PageRank parameters.");
+    }
+
+    const personalization = mlNormalizeWeights(personalizationVector);
+
+    let ranks = [...personalization];
+
+    for (let iteration = 0; iteration < iterations; iteration++) {
+        const next = personalization.map(
+            value => (1 - damping) * value
+        );
+
+        for (let i = 0; i < n; i++) {
+            const outWeight = adjacencyMatrix[i].reduce(
+                (a, b) => a + b,
+                0
+            );
+
+            if (outWeight === 0) {
+                // Dangling node redistributes according to personalization.
+                for (let j = 0; j < n; j++) {
+                    next[j] += damping * ranks[i] * personalization[j];
+                }
+            } else {
+                for (let j = 0; j < n; j++) {
+                    next[j] += damping * ranks[i] *
+                        adjacencyMatrix[i][j] / outWeight;
+                }
+            }
+        }
+
+        const difference = next.reduce(
+            (sum, value, i) => sum + Math.abs(value - ranks[i]),
+            0
+        );
+
+        ranks = next;
+
+        if (difference < 1e-12) break;
+    }
+
+    return {
+        pageRank: ranks,
+        damping,
+        personalization
+    };
+}
+
+
+// ============================================================
+// 10. STRUCTURAL CLUSTERING ALGORITHM
+// SCAN-style graph clustering
+// ============================================================
+
+function structuralClusteringAlgorithm(
+    adjacencyMatrix,
+    epsilon = 0.7,
+    mu = 2
+) {
+    if (
+        !Array.isArray(adjacencyMatrix) ||
+        adjacencyMatrix.length === 0
+    ) {
+        throw new Error("Invalid adjacency matrix.");
+    }
+
+    const n = adjacencyMatrix.length;
+
+    if (!adjacencyMatrix.every(row =>
+        Array.isArray(row) &&
+        row.length === n &&
+        row.every(x => x === 0 || x === 1)
+    )) {
+        throw new Error("Graph must contain binary adjacency values.");
+    }
+
+    if (
+        !Number.isFinite(epsilon) ||
+        epsilon < 0 || epsilon > 1 ||
+        !Number.isInteger(mu) ||
+        mu < 1
+    ) {
+        throw new Error("Invalid SCAN parameters.");
+    }
+
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            if (adjacencyMatrix[i][j] !== adjacencyMatrix[j][i]) {
+                throw new Error("SCAN requires an undirected graph.");
+            }
+        }
+    }
+
+    // Closed neighborhoods include the vertex itself.
+    const neighborhoods = Array.from(
+        { length: n },
+        (_, i) => {
+            const neighbors = new Set([i]);
+
+            for (let j = 0; j < n; j++) {
+                if (adjacencyMatrix[i][j] === 1) {
+                    neighbors.add(j);
+                }
+            }
+
+            return neighbors;
+        }
+    );
+
+    function similarity(i, j) {
+        const A = neighborhoods[i];
+        const B = neighborhoods[j];
+
+        let intersection = 0;
+
+        for (const x of A) {
+            if (B.has(x)) intersection++;
+        }
+
+        return intersection / Math.sqrt(A.size * B.size);
+    }
+
+    const epsilonNeighbors = Array.from(
+        { length: n },
+        (_, i) => {
+            const neighbors = [];
+
+            for (let j = 0; j < n; j++) {
+                if (
+                    (i === j || adjacencyMatrix[i][j] === 1) &&
+                    similarity(i, j) >= epsilon
+                ) {
+                    neighbors.push(j);
+                }
+            }
+
+            return neighbors;
+        }
+    );
+
+    const core = epsilonNeighbors.map(
+        neighbors => neighbors.length >= mu
+    );
+
+    const labels = Array(n).fill(-1);
+    const clusters = [];
+
+    for (let i = 0; i < n; i++) {
+        if (!core[i] || labels[i] !== -1) continue;
+
+        const clusterId = clusters.length;
+        const queue = [i];
+        const cluster = [];
+
+        labels[i] = clusterId;
+
+        while (queue.length > 0) {
+            const current = queue.shift();
+            cluster.push(current);
+
+            if (!core[current]) continue;
+
+            for (const neighbor of epsilonNeighbors[current]) {
+                if (labels[neighbor] === -1) {
+                    labels[neighbor] = clusterId;
+                    queue.push(neighbor);
+                }
+            }
+        }
+
+        clusters.push(cluster);
+    }
+
+    const hubs = [];
+    const outliers = [];
+
+    for (let i = 0; i < n; i++) {
+        if (labels[i] !== -1) continue;
+
+        const neighboringClusters = new Set();
+
+        for (let j = 0; j < n; j++) {
+            if (
+                adjacencyMatrix[i][j] === 1 &&
+                labels[j] !== -1
+            ) {
+                neighboringClusters.add(labels[j]);
+            }
+        }
+
+        if (neighboringClusters.size >= 2) {
+            hubs.push(i);
+        } else {
+            outliers.push(i);
+        }
+    }
+
+    return {
+        clusters,
+        labels,
+        coreVertices: core
+            .map((value, i) => value ? i : -1)
+            .filter(i => i !== -1),
+        hubs,
+        outliers
+    };
+}
+
+
+// ============================================================
+// 11. ALIGNMENT VECTOR
+// Cosine-based vector alignment
+// ============================================================
+
+function alignmentVector(vectorA, vectorB) {
+    if (
+        !Array.isArray(vectorA) ||
+        !Array.isArray(vectorB) ||
+        vectorA.length === 0 ||
+        vectorA.length !== vectorB.length ||
+        !vectorA.every(Number.isFinite) ||
+        !vectorB.every(Number.isFinite)
+    ) {
+        throw new Error("Vectors must be numeric and have equal dimensions.");
+    }
+
+    const dotProduct = vectorA.reduce(
+        (sum, value, i) => sum + value * vectorB[i],
+        0
+    );
+
+    const normA = Math.sqrt(
+        vectorA.reduce((sum, x) => sum + x * x, 0)
+    );
+
+    const normB = Math.sqrt(
+        vectorB.reduce((sum, x) => sum + x * x, 0)
+    );
+
+    if (normA === 0 || normB === 0) {
+        throw new Error("Cannot calculate alignment with a zero vector.");
+    }
+
+    const cosineSimilarity = Math.max(
+        -1,
+        Math.min(1, dotProduct / (normA * normB))
+    );
+
+    const angleRadians = Math.acos(cosineSimilarity);
+
+    return {
+        dotProduct,
+        cosineSimilarity,
+        angleDegrees: angleRadians * 180 / Math.PI,
+        aligned: Math.abs(cosineSimilarity - 1) < 1e-10
+    };
+}
 
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
