@@ -1197,6 +1197,9 @@ function fuzzySet
 function expectationMaximizaiton
 {}
 
+function normDistance
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
