@@ -1188,6 +1188,9 @@ function calinskiHarabaszIndex(clusters) {
         (within / (N - K));
 }
 
+function jacardCoefficient(setA, setB)
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
