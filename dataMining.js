@@ -1191,6 +1191,9 @@ function calinskiHarabaszIndex(clusters) {
 function jacardCoefficient(setA, setB)
 {}
 
+function fuzzySet
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
