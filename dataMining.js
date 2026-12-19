@@ -1194,6 +1194,9 @@ function jacardCoefficient(setA, setB)
 function fuzzySet
 {}
 
+function expectationMaximizaiton
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
