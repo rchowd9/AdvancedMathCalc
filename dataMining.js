@@ -1206,6 +1206,9 @@ function proclus
 function LAC
 {}
 
+function nonnegativeMatrixFactorization
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
