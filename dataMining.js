@@ -1200,6 +1200,9 @@ function expectationMaximizaiton
 function normDistance
 {}
 
+function proclus
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
