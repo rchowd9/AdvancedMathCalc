@@ -1247,8 +1247,54 @@ function fuzzySet(elements, memberships) {
 }
 
 
-function expectationMaximizaiton
-{}
+function expectationMaximizaiton(
+    data,
+    k = 2,
+    iterations = 100
+) {
+    if (
+        !Array.isArray(data) ||
+        data.length < 2 ||
+        !data.every(Number.isFinite)
+    ) {
+        throw new Error("Provide at least two numeric observations.");
+    }
+
+    if (
+        !Number.isInteger(k) ||
+        k < 1 ||
+        k > data.length
+    ) {
+        throw new Error("Invalid number of components.");
+    }
+
+    if (!Number.isInteger(iterations) || iterations < 1) {
+        throw new Error("Iterations must be a positive integer.");
+    }
+
+    const n = data.length;
+    const sorted = [...data].sort((a, b) => a - b);
+
+    let means = Array.from(
+        { length: k },
+        (_, i) => sorted[Math.floor((i + 0.5) * n / k)]
+    );
+
+    const globalMean = data.reduce((a, b) => a + b, 0) / n;
+
+    const globalVariance = Math.max(
+        data.reduce(
+            (sum, x) => sum + (x - globalMean) ** 2,
+            0
+        ) / n,
+        1e-6
+    );
+
+    let variances = Array(k).fill(globalVariance);
+    let weights = Array(k).fill(1 / k);
+
+    let responsibilities = [];
+    let logLikelihood = -Infinity;
 
 function normDistance
 {}
