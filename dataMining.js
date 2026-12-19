@@ -1191,8 +1191,44 @@ function calinskiHarabaszIndex(clusters) {
 function jacardCoefficient(setA, setB)
 {}
 
-function fuzzySet
-{}
+function fuzzySet(elements, memberships) {
+    if (
+        !Array.isArray(elements) ||
+        !Array.isArray(memberships) ||
+        elements.length !== memberships.length
+    ) {
+        throw new Error("Elements and memberships must have equal lengths.");
+    }
+
+    const fuzzy = elements.map((element, i) => {
+        const membership = memberships[i];
+
+        if (
+            !Number.isFinite(membership) ||
+            membership < 0 ||
+            membership > 1
+        ) {
+            throw new Error("Membership values must be between 0 and 1.");
+        }
+
+        return {
+            element,
+            membership
+        };
+    });
+
+    return {
+        fuzzySet: fuzzy,
+        height: Math.max(0, ...memberships),
+        core: fuzzy
+            .filter(x => x.membership === 1)
+            .map(x => x.element),
+        support: fuzzy
+            .filter(x => x.membership > 0)
+            .map(x => x.element)
+    };
+}
+
 
 function expectationMaximizaiton
 {}
