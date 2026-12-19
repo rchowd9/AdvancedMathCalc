@@ -1212,6 +1212,9 @@ function nonnegativeMatrixFactorization
 function geodsicDistance
 {}
 
+function personalizedPageRank
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
