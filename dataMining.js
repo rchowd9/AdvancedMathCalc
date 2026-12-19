@@ -1188,8 +1188,25 @@ function calinskiHarabaszIndex(clusters) {
         (within / (N - K));
 }
 
-function jacardCoefficient(setA, setB)
-{}
+function jacardCoefficient(setA, setB) {
+    const A = new Set(setA);
+    const B = new Set(setB);
+
+    const intersection = [...A].filter(x => B.has(x));
+    const union = new Set([...A, ...B]);
+
+    return {
+        intersection: intersection,
+        union: [...union],
+        similarity: union.size === 0
+            ? 1
+            : intersection.length / union.size,
+        distance: union.size === 0
+            ? 0
+            : 1 - intersection.length / union.size
+    };
+}
+
 
 function fuzzySet(elements, memberships) {
     if (
