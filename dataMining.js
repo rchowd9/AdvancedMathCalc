@@ -1218,6 +1218,9 @@ function personalizedPageRank
 function structuralClusteringAlgorithm
 {}
 
+function alignmentVector
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
