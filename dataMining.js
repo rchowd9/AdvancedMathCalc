@@ -1215,6 +1215,9 @@ function geodsicDistance
 function personalizedPageRank
 {}
 
+function structuralClusteringAlgorithm
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
