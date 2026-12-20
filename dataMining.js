@@ -2339,9 +2339,50 @@ function maximumLikelihoodEstimation(data, distribution = "normal") {
     }
 }
 
-function grubbTest
-{
+function grubbTest(data) {
+    if (
+        !Array.isArray(data) ||
+        data.length < 3 ||
+        !data.every(Number.isFinite)
+    ) {
+        throw new Error("Grubbs' test requires at least 3 numeric observations.");
+    }
 
+    const n = data.length;
+    const mean = data.reduce((a, b) => a + b, 0) / n;
+
+    const variance = data.reduce(
+        (sum, x) => sum + (x - mean) ** 2,
+        0
+    ) / (n - 1);
+
+    const standardDeviation = Math.sqrt(variance);
+
+    if (standardDeviation === 0) {
+        return {
+            statistic: 0,
+            suspectedOutlier: null,
+            index: null,
+            mean,
+            standardDeviation,
+            note: "All observations are identical."
+        };
+    }
+
+    const deviations = data.map(x => Math.abs(x - mean));
+
+    const maximumDeviation = Math.max(...deviations);
+    const index = deviations.indexOf(maximumDeviation);
+
+    return {
+        statistic: maximumDeviation / standardDeviation,
+        suspectedOutlier: data[index],
+        index,
+        mean,
+        standardDeviation,
+        sampleSize: n,
+        note: "Compare the statistic against the appropriate critical value before declaring an outlier."
+    };
 }
 
 function outliernessScore
