@@ -2385,9 +2385,43 @@ function grubbTest(data) {
     };
 }
 
-function outliernessScore
-{
+function outliernessScore(data) {
+    if (
+        !Array.isArray(data) ||
+        data.length < 2 ||
+        !data.every(Number.isFinite)
+    ) {
+        throw new Error("Provide at least two numeric observations.");
+    }
 
+    const n = data.length;
+    const mean = data.reduce((a, b) => a + b, 0) / n;
+
+    const variance = data.reduce(
+        (sum, x) => sum + (x - mean) ** 2,
+        0
+    ) / n;
+
+    const standardDeviation = Math.sqrt(variance);
+
+    const scores = data.map(x =>
+        standardDeviation === 0
+            ? 0
+            : Math.abs(x - mean) / standardDeviation
+    );
+
+    return {
+        mean,
+        standardDeviation,
+        scores,
+        ranking: scores
+            .map((score, index) => ({
+                index,
+                value: data[index],
+                score
+            }))
+            .sort((a, b) => b.score - a.score)
+    };
 }
 
 function sparsityCoefficient
