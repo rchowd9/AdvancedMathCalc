@@ -2424,9 +2424,44 @@ function outliernessScore(data) {
     };
 }
 
-function sparsityCoefficient
-{
+function sparsityCoefficient(vector) {
+    if (
+        !Array.isArray(vector) ||
+        vector.length < 2 ||
+        !vector.every(Number.isFinite)
+    ) {
+        throw new Error("Provide a numeric vector with at least two elements.");
+    }
 
+    const n = vector.length;
+
+    const L1 = vector.reduce(
+        (sum, x) => sum + Math.abs(x),
+        0
+    );
+
+    const L2 = Math.sqrt(
+        vector.reduce((sum, x) => sum + x * x, 0)
+    );
+
+    if (L2 === 0) {
+        return {
+            sparsity: 1,
+            zeroFraction: 1,
+            note: "Zero vector: sparsity set to 1 by convention."
+        };
+    }
+
+    const sparsity =
+        (Math.sqrt(n) - L1 / L2) /
+        (Math.sqrt(n) - 1);
+
+    return {
+        sparsity: Math.max(0, Math.min(1, sparsity)),
+        zeroFraction: vector.filter(x => x === 0).length / n,
+        L1,
+        L2
+    };
 }
 
 function angleBasedOutlierFactor
