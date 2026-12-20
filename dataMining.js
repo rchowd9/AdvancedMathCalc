@@ -2291,6 +2291,13 @@ function angleBasedOutlierFactor
 
 }
 
+function localOutlierFactor
+{
+
+}
+
+function
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
