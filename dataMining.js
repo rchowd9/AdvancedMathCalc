@@ -2276,7 +2276,10 @@ function grubbTest
 
 }
 
-
+function outliernessScore
+{
+    
+}
 
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
