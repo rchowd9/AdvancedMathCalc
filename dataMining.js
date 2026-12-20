@@ -2615,9 +2615,50 @@ function angleBasedOutlierFactor(data, k = 10) {
     };
 }
 
-function localOutlierFactor
-{
+function localOutlierFactor(data, k = 5) {
+    validateOutlierDataset(data);
 
+    const {
+        densities,
+        neighborhoods
+    } = localreachabilityDensity(data, k);
+
+    const scores = densities.map((density, i) => {
+        const neighbors = neighborhoods[i];
+
+        // Handle exact duplicate clusters.
+        if (density === Infinity) {
+            return 1;
+        }
+
+        if (density <= 0 || !Number.isFinite(density)) {
+            throw new Error("Invalid local reachability density.");
+        }
+
+        const ratios = neighbors.map(j => {
+            if (densities[j] === Infinity) {
+                return Infinity;
+            }
+
+            return densities[j] / density;
+        });
+
+        return ratios.reduce((a, b) => a + b, 0) /
+            ratios.length;
+    });
+
+    return {
+        scores,
+        ranking: scores
+            .map((score, index) => ({
+                index,
+                point: data[index],
+                score
+            }))
+            .sort((a, b) => b.score - a.score),
+        k,
+        interpretation: "Higher LOF scores indicate stronger local outlier candidates."
+    };
 }
 
 function localreachabilityDensity(data, k = 5) {
