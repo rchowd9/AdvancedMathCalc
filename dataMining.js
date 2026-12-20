@@ -2286,6 +2286,11 @@ function sparsityCoefficient
 
 }
 
+function angleBasedOutlierFactor
+{
+
+}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
