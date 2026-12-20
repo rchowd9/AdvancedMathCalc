@@ -2276,10 +2276,7 @@ function grubbTest
 
 }
 
-function distanceBasedOutlier
-{
-    
-}
+
 
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
