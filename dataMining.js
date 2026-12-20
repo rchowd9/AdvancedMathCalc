@@ -2268,12 +2268,17 @@ function alignmentVector(vectorA, vectorB) {
 
 function maximumLikelihoodEstimation
 {
-    
+
 }
 
 function grubbTest
 {
 
+}
+
+function distanceBasedOutlier
+{
+    
 }
 
 function hopkinsStatistic(data, sampleSize = null) {
