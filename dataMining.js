@@ -2266,9 +2266,77 @@ function alignmentVector(vectorA, vectorB) {
     };
 }
 
-function maximumLikelihoodEstimation
-{
+function maximumLikelihoodEstimation(data, distribution = "normal") {
+    if (
+        !Array.isArray(data) ||
+        data.length === 0 ||
+        !data.every(Number.isFinite)
+    ) {
+        throw new Error("Provide a non-empty numeric dataset.");
+    }
 
+    const n = data.length;
+    const mean = data.reduce((a, b) => a + b, 0) / n;
+
+    switch (distribution.toLowerCase()) {
+        case "normal": {
+            const variance = data.reduce(
+                (sum, x) => sum + (x - mean) ** 2,
+                0
+            ) / n;
+
+            return {
+                distribution: "Normal",
+                mean,
+                variance,
+                standardDeviation: Math.sqrt(variance),
+                sampleSize: n
+            };
+        }
+
+        case "poisson": {
+            if (data.some(x => !Number.isInteger(x) || x < 0)) {
+                throw new Error(
+                    "Poisson data must contain nonnegative integers."
+                );
+            }
+
+            return {
+                distribution: "Poisson",
+                lambda: mean,
+                sampleSize: n
+            };
+        }
+
+        case "exponential": {
+            if (data.some(x => x < 0) || mean <= 0) {
+                throw new Error(
+                    "Exponential observations must be nonnegative with positive mean."
+                );
+            }
+
+            return {
+                distribution: "Exponential",
+                lambda: 1 / mean,
+                sampleSize: n
+            };
+        }
+
+        case "bernoulli": {
+            if (data.some(x => x !== 0 && x !== 1)) {
+                throw new Error("Bernoulli data must contain only 0 and 1.");
+            }
+
+            return {
+                distribution: "Bernoulli",
+                probability: mean,
+                sampleSize: n
+            };
+        }
+
+        default:
+            throw new Error("Supported distributions: normal, poisson, exponential, bernoulli.");
+    }
 }
 
 function grubbTest
