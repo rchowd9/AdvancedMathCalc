@@ -2464,6 +2464,81 @@ function sparsityCoefficient(vector) {
     };
 }
 
+function validateOutlierDataset(data, minPoints = 3) {
+    if (
+        !Array.isArray(data) ||
+        data.length < minPoints ||
+        !Array.isArray(data[0]) ||
+        data[0].length === 0
+    ) {
+        throw new Error(`Provide at least ${minPoints} multidimensional observations.`);
+    }
+
+    const dimensions = data[0].length;
+
+    if (!data.every(point =>
+        Array.isArray(point) &&
+        point.length === dimensions &&
+        point.every(Number.isFinite)
+    )) {
+        throw new Error("All observations must have matching numeric dimensions.");
+    }
+}
+
+function outlierEuclideanDistance(a, b) {
+    return Math.sqrt(
+        a.reduce(
+            (sum, x, i) => sum + (x - b[i]) ** 2,
+            0
+        )
+    );
+}
+
+function buildOutlierNeighborhoods(data, k) {
+    validateOutlierDataset(data);
+
+    if (
+        !Number.isInteger(k) ||
+        k < 1 ||
+        k >= data.length
+    ) {
+        throw new Error("k must be between 1 and n - 1.");
+    }
+
+    const distances = data.map((pointA, i) =>
+        data.map((pointB, j) =>
+            i === j ? 0 : outlierEuclideanDistance(pointA, pointB)
+        )
+    );
+
+    const kDistances = [];
+    const neighborhoods = [];
+
+    for (let i = 0; i < data.length; i++) {
+        const sorted = distances[i]
+            .map((distance, index) => ({ index, distance }))
+            .filter(item => item.index !== i)
+            .sort((a, b) => a.distance - b.distance);
+
+        const kthDistance = sorted[k - 1].distance;
+
+        kDistances.push(kthDistance);
+
+        // Include all tied neighbors at the kth distance.
+        neighborhoods.push(
+            sorted
+                .filter(item => item.distance <= kthDistance)
+                .map(item => item.index)
+        );
+    }
+
+    return {
+        distances,
+        kDistances,
+        neighborhoods
+    };
+}
+
 function angleBasedOutlierFactor
 {
 
