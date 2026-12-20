@@ -2539,9 +2539,80 @@ function buildOutlierNeighborhoods(data, k) {
     };
 }
 
-function angleBasedOutlierFactor
-{
+function angleBasedOutlierFactor(data, k = 10) {
+    validateOutlierDataset(data, 4);
 
+    k = Math.min(k, data.length - 1);
+
+    if (!Number.isInteger(k) || k < 2) {
+        throw new Error("k must be at least 2.");
+    }
+
+    const { neighborhoods } = buildOutlierNeighborhoods(data, k);
+
+    const scores = data.map((point, index) => {
+        const neighbors = neighborhoods[index];
+
+        const values = [];
+
+        for (let i = 0; i < neighbors.length; i++) {
+            for (let j = i + 1; j < neighbors.length; j++) {
+                const A = data[neighbors[i]].map(
+                    (x, d) => x - point[d]
+                );
+
+                const B = data[neighbors[j]].map(
+                    (x, d) => x - point[d]
+                );
+
+                const normA2 = A.reduce(
+                    (sum, x) => sum + x * x,
+                    0
+                );
+
+                const normB2 = B.reduce(
+                    (sum, x) => sum + x * x,
+                    0
+                );
+
+                if (normA2 === 0 || normB2 === 0) {
+                    continue;
+                }
+
+                const dot = A.reduce(
+                    (sum, x, d) => sum + x * B[d],
+                    0
+                );
+
+                values.push(dot / (normA2 * normB2));
+            }
+        }
+
+        if (values.length === 0) {
+            return null;
+        }
+
+        const mean = values.reduce(
+            (a, b) => a + b,
+            0
+        ) / values.length;
+
+        const variance = values.reduce(
+            (sum, x) => sum + (x - mean) ** 2,
+            0
+        ) / values.length;
+
+        return variance;
+    });
+
+    return {
+        scores,
+        ranking: scores
+            .map((score, index) => ({ index, score }))
+            .filter(item => item.score !== null)
+            .sort((a, b) => a.score - b.score),
+        interpretation: "Lower scores indicate potentially stronger outliers."
+    };
 }
 
 function localOutlierFactor
