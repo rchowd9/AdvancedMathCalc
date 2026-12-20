@@ -2960,4 +2960,193 @@ function minimumSupportThreshold(
     };
 }
 
-export { kernelPCA, tSNE };
+const formatDataMiningValue = (value) => {
+    if (typeof value === 'number') {
+        if (Number.isNaN(value)) return 'undefined';
+        return Number.isFinite(value) ? String(Number(value.toPrecision(8))) : String(value);
+    }
+    if (Array.isArray(value)) return `[${value.map(formatDataMiningValue).join(', ')}]`;
+    if (value && typeof value === 'object') {
+        return `{ ${Object.entries(value).map(([key, item]) => `${key}: ${formatDataMiningValue(item)}`).join(', ')} }`;
+    }
+    return String(value);
+};
+
+const dataMiningFunctions = {
+    weightedAvg,
+    dissimilarityMatrix,
+    symmetricBinaryDissimilarity,
+    asymmetricBinaryDissimilarity,
+    asymmetricBinarySimilarity,
+    supremumDistance,
+    klDivergence,
+    zeromeanNormalization,
+    stochasticNeighborEmbedding,
+    tSNE,
+    kernelPCA,
+    imbalanceRatio,
+    kulcyznskiMeasure,
+    allConfidenceIntervals,
+    maxConfidenceIntervals,
+    pointwiseMutualInformation,
+    averageInverseDocumentFrequency,
+    maximumPosterioriHypothesis,
+    fisherScore,
+    laplaceEstimate,
+    coverage,
+    foil,
+    likelihoodRatio,
+    mahalanobisDistance,
+    withinClusterVariation,
+    gapStatistic,
+    calinskiHarabaszIndex,
+    jacardCoefficient,
+    fuzzySet,
+    expectationMaximizaiton,
+    normDistance,
+    proclus,
+    LAC,
+    nonnegativeMatrixFactorization,
+    geodsicDistance,
+    personalizedPageRank,
+    structuralClusteringAlgorithm,
+    alignmentVector,
+    maximumLikelihoodEstimation,
+    grubbTest,
+    outliernessScore,
+    sparsityCoefficient,
+    angleBasedOutlierFactor,
+    localOutlierFactor,
+    localreachabilityDensity,
+    hopkinsStatistic,
+    associatonRuleMining,
+    minimumSupportThreshold
+};
+
+export const DATA_MINING_MODE_NAMES = new Set(
+    Object.keys(dataMiningFunctions).map(name => name.toLowerCase())
+);
+
+export function solveDataMining(mode, values) {
+    const canonicalName = Object.keys(dataMiningFunctions)
+        .find(name => name.toLowerCase() === mode.toLowerCase());
+    if (!canonicalName) {
+        throw new Error(`Unknown data-mining formula: ${mode}.`);
+    }
+
+    const modeName = canonicalName.toLowerCase();
+    const result = dataMiningFunctions[canonicalName](...values);
+    let formula = `${canonicalName} applies the corresponding data-mining computation to the supplied inputs`;
+    let interpretation = `Inputs: ${formatDataMiningValue(values)}.`;
+    let calculationDetails = '';
+
+    if (modeName === 'weightedavg') {
+        const [data, weights] = values;
+        formula = 'weighted mean = Σ(dataᵢ × weightᵢ) / Σweightᵢ';
+        interpretation = `Weighted sum = ${formatDataMiningValue(data.reduce((sum, value, index) => sum + value * weights[index], 0))}; total weight = ${formatDataMiningValue(weights.reduce((sum, weight) => sum + weight, 0))}.`;
+    } else if (modeName === 'dissimilaritymatrix') {
+        formula = 'Euclidean distance d(i,j) = √Σ(xᵢₖ − xⱼₖ)²';
+        interpretation = `Pairwise distance matrix: ${formatDataMiningValue(result)}.`;
+    } else if (['symmetricbinarydissimilarity', 'asymmetricbinarydissimilarity', 'asymmetricbinarysimilarity'].includes(modeName)) {
+        const [left, right] = values;
+        const mismatches = left.filter((value, index) => value !== right[index]).length;
+        formula = modeName === 'symmetricbinarydissimilarity'
+            ? 'symmetric dissimilarity = mismatches / total attributes'
+            : modeName === 'asymmetricbinarysimilarity'
+                ? 'asymmetric similarity = Jaccard similarity'
+                : 'asymmetric dissimilarity = 1 − Jaccard similarity';
+        interpretation = `Mismatches = ${mismatches}; binary attributes = ${left.length}.`;
+    } else if (modeName === 'supremumdistance') {
+        const [left, right] = values;
+        formula = 'supremum distance = maxᵢ |aᵢ − bᵢ|';
+        interpretation = `Absolute coordinate differences: ${formatDataMiningValue(left.map((value, index) => Math.abs(value - right[index])))}.`;
+    } else if (modeName === 'kldivergence') {
+        formula = 'KL(P‖Q) = Σpᵢ log(pᵢ/qᵢ)';
+        interpretation = `P = ${formatDataMiningValue(values[0])}; Q = ${formatDataMiningValue(values[1])}.`;
+    } else if (modeName === 'zeromeannormalization') {
+        formula = 'normalized value = x − mean(feature)';
+        interpretation = `Zero-centered output: ${formatDataMiningValue(result)}.`;
+    } else if (modeName === 'minimumsupportthreshold') {
+        formula = 'support(itemset) = transactions containing itemset / all transactions';
+        interpretation = `${result.occurrenceCount} of ${result.totalTransactions} transactions contain the itemset; frequent = ${result.frequent}.`;
+    } else if (modeName === 'associatonrulemining') {
+        formula = 'support = support(A∪C); confidence = support(A∪C)/support(A); lift = confidence/support(C)';
+        interpretation = `Generated rules: ${formatDataMiningValue(result)}.`;
+    } else if (modeName === 'maximumaposterioryhypothesis' || modeName === 'maximumposteriorihypothesis') {
+        formula = 'MAP posterior ∝ prior × likelihood';
+        interpretation = `Selected hypothesis: ${result.bestHypothesis}; posterior = ${formatDataMiningValue(result.posteriorProbability)}.`;
+    } else if (modeName === 'averaginversedocumentfrequency') {
+        formula = 'IDF(w) = log((N+1)/(df(w)+1)) + 1';
+        interpretation = 'Each document term set is evaluated, then the mean IDF across the vocabulary is returned.';
+    } else if (modeName === 'kernelpca') {
+        formula = 'RBF kernel Kᵢⱼ = exp(−γ‖xᵢ − xⱼ‖²); then center K and extract eigenvectors';
+        interpretation = `Eigenvalues: ${formatDataMiningValue(result.eigenvalues)}.`;
+        calculationDetails = `Projected observations: ${formatDataMiningValue(result.transformed)}.`;
+    } else if (modeName === 'tsne' || modeName === 'stochasticneighborembedding') {
+        formula = modeName === 'tsne'
+            ? 't-SNE: minimize divergence between high- and low-dimensional neighbor probabilities'
+            : 'SNE: minimize divergence between high- and low-dimensional neighbor affinities';
+        interpretation = `Embedded coordinates: ${formatDataMiningValue(result)}.`;
+    }
+
+    const steps = [
+        `Data mining — ${canonicalName}`,
+        `Step 1: Identify the inputs: ${formatDataMiningValue(values)}.`,
+        `Step 2: Apply the formula: ${formula}.`,
+        `Step 3: ${interpretation}`
+    ];
+    if (calculationDetails) steps.push(`Step 4: ${calculationDetails}`);
+    steps.push(`Result: ${formatDataMiningValue(result)}`);
+    return steps.join('\n');
+}
+
+export {
+    weightedAvg,
+    dissimilarityMatrix,
+    symmetricBinaryDissimilarity,
+    asymmetricBinaryDissimilarity,
+    asymmetricBinarySimilarity,
+    supremumDistance,
+    klDivergence,
+    zeromeanNormalization,
+    stochasticNeighborEmbedding,
+    tSNE,
+    kernelPCA,
+    imbalanceRatio,
+    kulcyznskiMeasure,
+    allConfidenceIntervals,
+    maxConfidenceIntervals,
+    pointwiseMutualInformation,
+    averageInverseDocumentFrequency,
+    maximumPosterioriHypothesis,
+    fisherScore,
+    laplaceEstimate,
+    coverage,
+    foil,
+    likelihoodRatio,
+    mahalanobisDistance,
+    withinClusterVariation,
+    gapStatistic,
+    calinskiHarabaszIndex,
+    jacardCoefficient,
+    fuzzySet,
+    expectationMaximizaiton,
+    normDistance,
+    proclus,
+    LAC,
+    nonnegativeMatrixFactorization,
+    geodsicDistance,
+    personalizedPageRank,
+    structuralClusteringAlgorithm,
+    alignmentVector,
+    maximumLikelihoodEstimation,
+    grubbTest,
+    outliernessScore,
+    sparsityCoefficient,
+    angleBasedOutlierFactor,
+    localOutlierFactor,
+    localreachabilityDensity,
+    hopkinsStatistic,
+    associatonRuleMining,
+    minimumSupportThreshold
+};

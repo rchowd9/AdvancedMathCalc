@@ -5,6 +5,10 @@ import Plotly from 'plotly.js-dist-min';
 import { solveLinearAlgebra, solveSequence } from './lib/linearAlgebraSequences.js';
 import { LEGACY_SCRIPTS } from './legacyScripts.js';
 import {
+  DATA_MINING_MODE_NAMES,
+  solveDataMining
+} from '../dataMining.js';
+import {
   MACHINE_LEARNING_MODE_NAMES,
   createMachineLearningGraph,
   solveMachineLearning
