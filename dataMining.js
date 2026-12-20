@@ -2269,6 +2269,9 @@ function alignmentVector(vectorA, vectorB) {
 function maximumLikelihoodEstimation
 {}
 
+function grubbTest
+{}
+
 function hopkinsStatistic(data, sampleSize = null) {
     validateMLPoints(data);
 
