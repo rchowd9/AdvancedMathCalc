@@ -2620,9 +2620,48 @@ function localOutlierFactor
 
 }
 
-function localreachabilityDensity
-{
+function localreachabilityDensity(data, k = 5) {
+    validateOutlierDataset(data);
 
+    const {
+        distances,
+        kDistances,
+        neighborhoods
+    } = buildOutlierNeighborhoods(data, k);
+
+    const densities = [];
+
+    for (let i = 0; i < data.length; i++) {
+        const neighbors = neighborhoods[i];
+
+        let reachabilitySum = 0;
+
+        for (const j of neighbors) {
+            const reachDistance = Math.max(
+                kDistances[j],
+                distances[i][j]
+            );
+
+            reachabilitySum += reachDistance;
+        }
+
+        const averageReachability =
+            reachabilitySum / neighbors.length;
+
+        // Identical points can have zero reachability distance.
+        densities.push(
+            averageReachability === 0
+                ? Infinity
+                : 1 / averageReachability
+        );
+    }
+
+    return {
+        densities,
+        k,
+        neighborhoods,
+        kDistances
+    };
 }
 
 function hopkinsStatistic(data, sampleSize = null) {
