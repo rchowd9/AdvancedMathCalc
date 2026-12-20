@@ -848,6 +848,16 @@ if (expr.startsWith("integrationByParts(")) {
     }
 
     const machineLearningMatch = expr.match(/^([a-zA-Z]\w*)\(/);
+    if (machineLearningMatch && window.DATA_MINING_MODE_NAMES?.has(machineLearningMatch[1].toLowerCase())) {
+      const call = mathInstance.parse(expr);
+      if (call.type !== 'FunctionNode') throw new Error('Enter a valid data-mining formula call.');
+      const values = call.args.map((argument) => argument.compile().evaluate());
+      solvedMessage = window.solveDataMining(machineLearningMatch[1], values);
+      awardProgress(40, 'Data-mining formula solved!', 'datamining');
+      resultEl.textContent = solvedMessage;
+      return;
+    }
+
     if (machineLearningMatch && window.MACHINE_LEARNING_MODE_NAMES?.has(machineLearningMatch[1].toLowerCase())) {
       const call = mathInstance.parse(expr);
       if (call.type !== 'FunctionNode') throw new Error('Enter a valid machine-learning formula call.');

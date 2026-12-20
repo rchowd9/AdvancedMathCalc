@@ -44,6 +44,8 @@ window.solveStatistics = solveStatistics;
 window.MACHINE_LEARNING_MODE_NAMES = MACHINE_LEARNING_MODE_NAMES;
 window.solveMachineLearning = solveMachineLearning;
 window.createMachineLearningGraph = createMachineLearningGraph;
+window.DATA_MINING_MODE_NAMES = DATA_MINING_MODE_NAMES;
+window.solveDataMining = solveDataMining;
 window.ARTIFICIAL_INTELLIGENCE_MODE_NAMES = ARTIFICIAL_INTELLIGENCE_MODE_NAMES;
 window.solveArtificialIntelligence = solveArtificialIntelligence;
 window.GENETICS_FORMULAS = GENETICS_FORMULAS;
@@ -610,6 +612,19 @@ function App() {
               <li>sigmoidKernel([1, 2], [3, 4], 1, 0)</li>
               <li>decisionFunction([1, -1], [2, 3], 0)</li>
               <li>hierarchicalClustering([[1, 1], [1.5, 2], [5, 5]], 2)</li>
+            </ul>
+          </div>
+          <div className="examples-group">
+            <h3>Data Mining</h3>
+            <ul>
+              <li>weightedAvg([2, 4, 6], [1, 2, 3])</li>
+              <li>dissimilarityMatrix([[1, 2], [4, 6], [7, 8]])</li>
+              <li>symmetricBinaryDissimilarity([1, 0, 1], [1, 1, 0])</li>
+              <li>asymmetricBinarySimilarity([1, 0, 1], [1, 1, 0])</li>
+              <li>supremumDistance([1, 5, 3], [4, 2, 7])</li>
+              <li>klDivergence([0.5, 0.5], [0.25, 0.75])</li>
+              <li>zeromeanNormalization([[1, 10], [3, 20], [5, 30]])</li>
+              <li>minimumSupportThreshold([[milk, bread], [milk], [bread]], [milk, bread], 0.3)</li>
             </ul>
           </div>
           <div className="examples-group">

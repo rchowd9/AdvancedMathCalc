@@ -3072,7 +3072,7 @@ export function solveDataMining(mode, values) {
     } else if (modeName === 'associatonrulemining') {
         formula = 'support = support(A∪C); confidence = support(A∪C)/support(A); lift = confidence/support(C)';
         interpretation = `Generated rules: ${formatDataMiningValue(result)}.`;
-    } else if (modeName === 'maximumaposterioryhypothesis' || modeName === 'maximumposteriorihypothesis') {
+    } else if (modeName === 'maximumposteriorihypothesis') {
         formula = 'MAP posterior ∝ prior × likelihood';
         interpretation = `Selected hypothesis: ${result.bestHypothesis}; posterior = ${formatDataMiningValue(result.posteriorProbability)}.`;
     } else if (modeName === 'averaginversedocumentfrequency') {
