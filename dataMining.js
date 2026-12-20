@@ -2278,7 +2278,12 @@ function grubbTest
 
 function outliernessScore
 {
-    
+
+}
+
+function sparsityCoefficient
+{
+
 }
 
 function hopkinsStatistic(data, sampleSize = null) {
