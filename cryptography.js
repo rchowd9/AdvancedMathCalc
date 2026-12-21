@@ -7,3 +7,8 @@ function neglibleFunction
 {
 
 }
+
+function messageIndistinguishability
+{
+
+}
