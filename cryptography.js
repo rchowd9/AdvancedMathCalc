@@ -22,3 +22,8 @@ function semanticSecurity
 {
 
 }
+
+function psuedorandomGenerator
+{
+
+}
