@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { all, create } from 'mathjs';
 import {
   MACHINE_LEARNING_MODE_NAMES,
+  bellmanEquation,
   createMachineLearningGraph,
+  fStatistic,
   gainRatio,
   hierarchicalClustering,
   linearRegression,
@@ -188,6 +190,27 @@ describe('machine-learning calculator formulas', () => {
     expect(polynomialKernel([1, 2], [3, 4], 2)).toBe(144);
     expect(radialBasisKernel([0], [1], 1)).toBeCloseTo(Math.exp(-1));
     expect(sigmoidKernel([1], [1], 1, 0)).toBeCloseTo(Math.tanh(1));
+  });
+
+  it('calculates and explains the Bellman optimality equation', () => {
+    expect(MACHINE_LEARNING_MODE_NAMES.has('bellmanequation')).toBe(true);
+    expect(bellmanEquation(5, 0.9, [2, 3])).toBeCloseTo(7.7);
+    const explanation = solveMachineLearning('bellmanEquation', [5, 0.9, [2, 3]]);
+    expect(explanation).toContain('Q*(s, a) = R(s, a) + γ maxₐ′ Q*(s′, a′)');
+    expect(explanation).toContain('Result: 7.7');
+    expect(() => bellmanEquation(5, 1.1, [2, 3])).toThrow('between 0 and 1');
+    expect(() => bellmanEquation(5, 0.9, [])).toThrow('Next action values');
+  });
+
+  it('calculates and explains a one-way ANOVA F-statistic', () => {
+    expect(MACHINE_LEARNING_MODE_NAMES.has('fstatistic')).toBe(true);
+    expect(fStatistic([[1, 2], [3, 4]])).toBe(2);
+    const explanation = solveMachineLearning('fStatistic', [[[1, 2], [3, 4]]]);
+    expect(explanation).toContain('F = MSbetween / MSwithin');
+    expect(explanation).toContain('SSbetween = 2 (df = 1); SSwithin = 2 (df = 2)');
+    expect(explanation).toContain('Result: 2');
+    expect(() => fStatistic([[1, 2]])).toThrow('at least two non-empty groups');
+    expect(() => fStatistic([[1], [2]])).toThrow('within-group degrees of freedom');
   });
 
   it('builds Ward-linkage clusters and a complete dendrogram', () => {
