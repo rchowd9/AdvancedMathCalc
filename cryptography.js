@@ -17,3 +17,8 @@ function perfectSecurity
 {
 
 }
+
+function semanticSecurity
+{
+
+}
