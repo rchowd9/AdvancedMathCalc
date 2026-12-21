@@ -1,34 +1,442 @@
-function symmetricKeyEncryption
-{
+// ============================================================
+// CRYPTOGRAPHY MODULE
+// Advanced Math Calculator
+// ============================================================
 
+// ------------------------------------------------------------
+// HELPER FUNCTIONS
+// ------------------------------------------------------------
+
+function bytesToHex(bytes) {
+    return Array.from(
+        bytes,
+        byte => byte.toString(16).padStart(2, "0")
+    ).join("");
 }
 
-function neglibleFunction
-{
+function hexToBytes(hex) {
+    if (
+        typeof hex !== "string" ||
+        hex.length % 2 !== 0 ||
+        !/^[0-9a-f]*$/i.test(hex)
+    ) {
+        throw new Error("Invalid hexadecimal input.");
+    }
 
+    return Uint8Array.from(
+        hex.match(/.{2}/g) || [],
+        value => parseInt(value, 16)
+    );
 }
 
-function messageIndistinguishability
-{
 
+// ============================================================
+// 1. SYMMETRIC KEY ENCRYPTION
+// AES-256-GCM
+// ============================================================
+
+async function generateSymmetricKey() {
+    return crypto.subtle.generateKey(
+        {
+            name: "AES-GCM",
+            length: 256
+        },
+        false,
+        ["encrypt", "decrypt"]
+    );
 }
 
-function perfectSecurity
-{
+async function symmetricKeyEncryption(message, key) {
+    if (typeof message !== "string") {
+        throw new Error("Message must be a string.");
+    }
 
+    if (!key) {
+        throw new Error("An AES-GCM CryptoKey is required.");
+    }
+
+    const encoder = new TextEncoder();
+
+    const encodedMessage = encoder.encode(message);
+
+    // Generate a fresh 96-bit initialization vector.
+    const iv = crypto.getRandomValues(
+        new Uint8Array(12)
+    );
+
+    const ciphertext = await crypto.subtle.encrypt(
+        {
+            name: "AES-GCM",
+            iv
+        },
+        key,
+        encodedMessage
+    );
+
+    return {
+        algorithm: "AES-256-GCM",
+        iv: bytesToHex(iv),
+        ciphertext: bytesToHex(
+            new Uint8Array(ciphertext)
+        )
+    };
 }
 
-function semanticSecurity
-{
+async function symmetricKeyDecryption(encrypted, key) {
+    if (
+        !encrypted ||
+        typeof encrypted.iv !== "string" ||
+        typeof encrypted.ciphertext !== "string"
+    ) {
+        throw new Error("Invalid encrypted message.");
+    }
 
+    const iv = hexToBytes(encrypted.iv);
+
+    if (iv.length !== 12) {
+        throw new Error("Invalid AES-GCM initialization vector.");
+    }
+
+    const ciphertext = hexToBytes(encrypted.ciphertext);
+
+    const plaintext = await crypto.subtle.decrypt(
+        {
+            name: "AES-GCM",
+            iv
+        },
+        key,
+        ciphertext
+    );
+
+    return new TextDecoder().decode(plaintext);
 }
 
-function psuedorandomGenerator
-{
 
+// ============================================================
+// 2. NEGLIGIBLE FUNCTION
+// ============================================================
+
+// Example of a negligible function:
+// f(n) = 2^(-n)
+
+function neglibleFunction(n) {
+    if (!Number.isInteger(n) || n < 0) {
+        throw new Error(
+            "Security parameter must be a nonnegative integer."
+        );
+    }
+
+    const value = Math.pow(2, -n);
+
+    return {
+        securityParameter: n,
+        function: "2^(-n)",
+        value,
+        negligibleAsymptotically: true
+    };
 }
 
-function RC4
-{
 
+// ============================================================
+// 3. MESSAGE INDISTINGUISHABILITY
+// ============================================================
+
+// Compare probabilities from two distinguishing experiments.
+
+function messageIndistinguishability(p0, p1) {
+    if (
+        !Number.isFinite(p0) ||
+        !Number.isFinite(p1) ||
+        p0 < 0 ||
+        p0 > 1 ||
+        p1 < 0 ||
+        p1 > 1
+    ) {
+        throw new Error(
+            "Probabilities must be between 0 and 1."
+        );
+    }
+
+    const advantage = Math.abs(p0 - p1);
+
+    return {
+        probabilityMessage0: p0,
+        probabilityMessage1: p1,
+        distinguishingAdvantage: advantage,
+        identicalObservedProbabilities: advantage === 0,
+        note:
+            "This compares supplied probabilities. " +
+            "It does not prove encryption security."
+    };
+}
+
+
+// ============================================================
+// 4. PERFECT SECURITY
+// ============================================================
+
+// Each row represents P(ciphertext | plaintext).
+// Perfect secrecy requires identical ciphertext
+// distributions for every plaintext.
+
+function perfectSecurity(distributions, tolerance = 1e-10) {
+    if (
+        !Array.isArray(distributions) ||
+        distributions.length < 2 ||
+        !Array.isArray(distributions[0])
+    ) {
+        throw new Error(
+            "Provide at least two ciphertext distributions."
+        );
+    }
+
+    const columns = distributions[0].length;
+
+    if (
+        columns === 0 ||
+        !Number.isFinite(tolerance) ||
+        tolerance < 0
+    ) {
+        throw new Error("Invalid distributions or tolerance.");
+    }
+
+    for (const distribution of distributions) {
+        if (
+            !Array.isArray(distribution) ||
+            distribution.length !== columns ||
+            distribution.some(
+                p => !Number.isFinite(p) || p < 0 || p > 1
+            )
+        ) {
+            throw new Error(
+                "All distributions must contain valid probabilities."
+            );
+        }
+
+        const total = distribution.reduce(
+            (a, b) => a + b,
+            0
+        );
+
+        if (Math.abs(total - 1) > tolerance) {
+            throw new Error(
+                "Each probability distribution must sum to 1."
+            );
+        }
+    }
+
+    let maximumDifference = 0;
+
+    for (let i = 1; i < distributions.length; i++) {
+        for (let j = 0; j < columns; j++) {
+            maximumDifference = Math.max(
+                maximumDifference,
+                Math.abs(
+                    distributions[i][j] -
+                    distributions[0][j]
+                )
+            );
+        }
+    }
+
+    return {
+        perfectSecrecyForProvidedModel:
+            maximumDifference <= tolerance,
+        maximumDifference,
+        tolerance
+    };
+}
+
+
+// ============================================================
+// 5. SEMANTIC SECURITY
+// ============================================================
+
+// Empirical IND-CPA-style success advantage.
+// Random guessing baseline = 0.5.
+
+function semanticSecurity(successes, trials) {
+    if (
+        !Number.isInteger(successes) ||
+        !Number.isInteger(trials) ||
+        trials <= 0 ||
+        successes < 0 ||
+        successes > trials
+    ) {
+        throw new Error("Invalid experiment counts.");
+    }
+
+    const successProbability = successes / trials;
+
+    const advantage = Math.abs(
+        successProbability - 0.5
+    );
+
+    return {
+        successes,
+        trials,
+        successProbability,
+        advantage,
+        randomGuessingBaseline: 0.5,
+        note:
+            "An empirical advantage cannot establish " +
+            "semantic security for all adversaries."
+    };
+}
+
+
+// ============================================================
+// 6. PSEUDORANDOM GENERATOR
+// HMAC-SHA256 counter-mode expansion
+// ============================================================
+
+function generatePRGSeed() {
+    return crypto.getRandomValues(
+        new Uint8Array(32)
+    );
+}
+
+async function psuedorandomGenerator(seed, length = 32) {
+    if (
+        !(seed instanceof Uint8Array) ||
+        seed.length !== 32
+    ) {
+        throw new Error(
+            "Seed must be a Uint8Array containing 32 bytes."
+        );
+    }
+
+    if (
+        !Number.isInteger(length) ||
+        length < 1 ||
+        length > 65536
+    ) {
+        throw new Error(
+            "Requested output length must be between 1 and 65536 bytes."
+        );
+    }
+
+    const key = await crypto.subtle.importKey(
+        "raw",
+        seed,
+        {
+            name: "HMAC",
+            hash: "SHA-256"
+        },
+        false,
+        ["sign"]
+    );
+
+    const output = new Uint8Array(length);
+
+    const domain = new TextEncoder().encode(
+        "AdvancedMathCalc-PRG-v1"
+    );
+
+    let offset = 0;
+    let counter = 0;
+
+    while (offset < length) {
+        const input = new Uint8Array(
+            domain.length + 4
+        );
+
+        input.set(domain);
+
+        new DataView(input.buffer).setUint32(
+            domain.length,
+            counter,
+            false
+        );
+
+        counter++;
+
+        const block = new Uint8Array(
+            await crypto.subtle.sign(
+                "HMAC",
+                key,
+                input
+            )
+        );
+
+        const bytesNeeded = Math.min(
+            block.length,
+            length - offset
+        );
+
+        output.set(
+            block.subarray(0, bytesNeeded),
+            offset
+        );
+
+        offset += bytesNeeded;
+    }
+
+    return output;
+}
+
+
+// ============================================================
+// 7. RC4
+// Legacy stream cipher: EDUCATIONAL USE ONLY
+// ============================================================
+
+// RC4 is insecure and must never be used to
+// protect sensitive or production data.
+//
+// Encryption and decryption use the same operation.
+
+function RC4(data, key) {
+    if (
+        !(data instanceof Uint8Array) ||
+        !(key instanceof Uint8Array) ||
+        key.length < 1 ||
+        key.length > 256
+    ) {
+        throw new Error(
+            "Provide Uint8Array data and a key of 1 to 256 bytes."
+        );
+    }
+
+    const S = Array.from(
+        { length: 256 },
+        (_, i) => i
+    );
+
+    let j = 0;
+
+    // Key Scheduling Algorithm (KSA)
+    for (let i = 0; i < 256; i++) {
+        j = (
+            j +
+            S[i] +
+            key[i % key.length]
+        ) % 256;
+
+        [S[i], S[j]] = [S[j], S[i]];
+    }
+
+    let i = 0;
+    j = 0;
+
+    const output = new Uint8Array(
+        data.length
+    );
+
+    // Pseudorandom Generation Algorithm (PRGA)
+    for (let k = 0; k < data.length; k++) {
+        i = (i + 1) % 256;
+
+        j = (j + S[i]) % 256;
+
+        [S[i], S[j]] = [S[j], S[i]];
+
+        const t = (S[i] + S[j]) % 256;
+
+        const keystreamByte = S[t];
+
+        output[k] = data[k] ^ keystreamByte;
+    }
+
+    return output;
 }
