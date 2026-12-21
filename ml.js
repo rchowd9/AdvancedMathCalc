@@ -1919,6 +1919,46 @@ function tTest(sample1, sample2)
     return (mean1 - mean2) / standardError;
 }
 
+function bellmanEquation(reward, discountFactor, nextActionValues) {
+    if (typeof reward !== 'number' || !Number.isFinite(reward)) {
+        throw new Error('Reward must be a finite number.');
+    }
+    if (typeof discountFactor !== 'number' || !Number.isFinite(discountFactor) ||
+        discountFactor < 0 || discountFactor > 1) {
+        throw new Error('Discount factor must be a finite number between 0 and 1.');
+    }
+    assertFiniteArray(nextActionValues, 'Next action values');
+    return reward + discountFactor * Math.max(...nextActionValues);
+}
+
+function fStatistic(groups) {
+    if (!Array.isArray(groups) || groups.length < 2 ||
+        !groups.every(group => Array.isArray(group) && group.length > 0 && group.every(Number.isFinite))) {
+        throw new Error('F-statistic requires at least two non-empty groups of finite numbers.');
+    }
+    const observationCount = groups.reduce((count, group) => count + group.length, 0);
+    const groupCount = groups.length;
+    if (observationCount <= groupCount) {
+        throw new Error('F-statistic requires positive within-group degrees of freedom.');
+    }
+
+    const groupMeans = groups.map(group => group.reduce((sum, value) => sum + value, 0) / group.length);
+    const grandMean = groups.reduce((sum, group) => sum + group.reduce((groupSum, value) => groupSum + value, 0), 0) /
+        observationCount;
+    const betweenGroupSumSquares = groups.reduce((sum, group, index) =>
+        sum + group.length * (groupMeans[index] - grandMean) ** 2, 0);
+    const withinGroupSumSquares = groups.reduce((sum, group, index) =>
+        sum + group.reduce((groupSum, value) => groupSum + (value - groupMeans[index]) ** 2, 0), 0);
+    if (withinGroupSumSquares === 0) {
+        if (betweenGroupSumSquares === 0) {
+            throw new Error('F-statistic is undefined when both between-group and within-group variance are zero.');
+        }
+        return Infinity;
+    }
+    return (betweenGroupSumSquares / (groupCount - 1)) /
+        (withinGroupSumSquares / (observationCount - groupCount));
+}
+
 function pearsonCorrelation(x,y)
 {
     if (x.length !== y.length) {
@@ -2047,6 +2087,8 @@ const machineLearningFunctions = {
     splitInformation,
     specificity,
     tTest,
+    bellmanEquation,
+    fStatistic,
     hierarchicalClustering
 };
 
@@ -2392,6 +2434,28 @@ export function solveMachineLearning(mode, values, mathInstance) {
         formula = 't = (x̄₁ − x̄₂) / √(s₁²/n₁ + s₂²/n₂), using Welch’s two-sample test';
         interpretation = `Sample means: ${formatMLValue(mean1)} and ${formatMLValue(mean2)}.`;
         calculationDetails = `Welch t-statistic = ${formatMLValue(result)}.`;
+    } else if (modeName === 'bellmanequation') {
+        requireArgs(3);
+        const [reward, discountFactor, nextActionValues] = values;
+        result = bellmanEquation(reward, discountFactor, nextActionValues);
+        formula = 'Q*(s, a) = R(s, a) + γ maxₐ′ Q*(s′, a′)';
+        interpretation = `Immediate reward = ${formatMLValue(reward)}; best next-action value = ${formatMLValue(Math.max(...nextActionValues))}.`;
+        calculationDetails = `Discounted future value = ${formatMLValue(discountFactor * Math.max(...nextActionValues))}.`;
+    } else if (modeName === 'fstatistic') {
+        requireArgs(1);
+        const [groups] = values;
+        result = fStatistic(groups);
+        const observationCount = groups.reduce((count, group) => count + group.length, 0);
+        const groupMeans = groups.map(group => group.reduce((sum, value) => sum + value, 0) / group.length);
+        const grandMean = groups.reduce((sum, group) => sum + group.reduce((groupSum, value) => groupSum + value, 0), 0) /
+            observationCount;
+        const betweenGroupSumSquares = groups.reduce((sum, group, index) =>
+            sum + group.length * (groupMeans[index] - grandMean) ** 2, 0);
+        const withinGroupSumSquares = groups.reduce((sum, group, index) =>
+            sum + group.reduce((groupSum, value) => groupSum + (value - groupMeans[index]) ** 2, 0), 0);
+        formula = 'F = MSbetween / MSwithin';
+        interpretation = `Group means: ${formatMLValue(groupMeans)}; grand mean: ${formatMLValue(grandMean)}.`;
+        calculationDetails = `SSbetween = ${formatMLValue(betweenGroupSumSquares)} (df = ${groups.length - 1}); SSwithin = ${formatMLValue(withinGroupSumSquares)} (df = ${observationCount - groups.length)}.`;
     } else if (modeName === 'discriminantweighted') {
         requireArgs(3);
         const [features, labels, weights] = values;
@@ -2510,5 +2574,7 @@ export {
     splitInformation,
     specificity,
     tTest,
+    bellmanEquation,
+    fStatistic,
     hierarchicalClustering
 };
