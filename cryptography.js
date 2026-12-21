@@ -12,3 +12,8 @@ function messageIndistinguishability
 {
 
 }
+
+function perfectSecurity
+{
+
+}
