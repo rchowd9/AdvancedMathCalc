@@ -1,4 +1,9 @@
 function symmetricKeyEncryption
 {
-    
+
+}
+
+function neglibleFunction
+{
+
 }
