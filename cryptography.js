@@ -540,9 +540,36 @@ async function randomizedCounterModeDecrypt(encrypted, key) {
 }
 
 
-function psuedorandomPermutation
-{
+async function psuedorandomPermutation(key, block) {
+    if (!key) {
+        throw new Error("An AES key is required.");
+    }
 
+    if (
+        !(block instanceof Uint8Array) ||
+        block.length !== 16
+    ) {
+        throw new Error(
+            "Input block must contain exactly 16 bytes."
+        );
+    }
+
+    // Encrypting 16 zero bytes with AES-CTR and
+    // using the supplied block as the counter
+    // produces AES_K(block).
+    const zeros = new Uint8Array(16);
+
+    const result = await crypto.subtle.encrypt(
+        {
+            name: "AES-CTR",
+            counter: block,
+            length: 128
+        },
+        key,
+        zeros
+    );
+
+    return new Uint8Array(result);
 }
 
 function AESpsuedorandomPermutation
