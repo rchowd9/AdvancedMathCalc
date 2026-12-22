@@ -572,10 +572,20 @@ async function psuedorandomPermutation(key, block) {
     return new Uint8Array(result);
 }
 
-function AESpsuedorandomPermutation
-{
+async function AESpsuedorandomPermutation(key, block) {
+    const output = await psuedorandomPermutation(
+        key,
+        block
+    );
 
+    return {
+        algorithm: "AES-256",
+        inputBlock: cryptoBytesToHex(block),
+        outputBlock: cryptoBytesToHex(output),
+        blockSize: 128
+    };
 }
+
 
 function authenticationScheme
 {
