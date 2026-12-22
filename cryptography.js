@@ -503,6 +503,41 @@ async function randomizedCounterMode(message, key) {
     };
 }
 
+async function randomizedCounterModeDecrypt(encrypted, key) {
+    if (
+        !encrypted ||
+        typeof encrypted.nonce !== "string" ||
+        typeof encrypted.ciphertext !== "string"
+    ) {
+        throw new Error("Invalid encrypted message.");
+    }
+
+    const nonce = cryptoHexToBytes(encrypted.nonce);
+
+    if (nonce.length !== 8) {
+        throw new Error("Nonce must contain 8 bytes.");
+    }
+
+    const counter = new Uint8Array(16);
+
+    counter.set(nonce, 0);
+
+    const ciphertext = cryptoHexToBytes(
+        encrypted.ciphertext
+    );
+
+    const plaintext = await crypto.subtle.decrypt(
+        {
+            name: "AES-CTR",
+            counter,
+            length: 64
+        },
+        key,
+        ciphertext
+    );
+
+    return new TextDecoder().decode(plaintext);
+}
 
 
 function psuedorandomPermutation
