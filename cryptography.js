@@ -460,3 +460,8 @@ function AESpsuedorandomPermutation
 {
 
 }
+
+function messageAuthentication
+{
+
+} 
