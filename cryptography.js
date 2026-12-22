@@ -587,7 +587,51 @@ async function AESpsuedorandomPermutation(key, block) {
 }
 
 
-function authenticationScheme
-{
+async function authenticationScheme(
+    message,
+    key,
+    tagHex = null
+) {
+    if (!key) {
+        throw new Error("A valid HMAC key is required.");
+    }
 
-} 
+    const data = cryptoEncode(message);
+
+    // Generate authentication tag.
+    if (tagHex === null) {
+        const tag = await crypto.subtle.sign(
+            "HMAC",
+            key,
+            data
+        );
+
+        return {
+            algorithm: "HMAC-SHA256",
+            tag: cryptoBytesToHex(
+                new Uint8Array(tag)
+            )
+        };
+    }
+
+    // Verify authentication tag.
+    const tag = cryptoHexToBytes(tagHex);
+
+    if (tag.length !== 32) {
+        throw new Error(
+            "HMAC-SHA256 tags must contain 32 bytes."
+        );
+    }
+
+    const valid = await crypto.subtle.verify(
+        "HMAC",
+        key,
+        tag,
+        data
+    );
+
+    return {
+        algorithm: "HMAC-SHA256",
+        authenticated: valid
+    };
+}
