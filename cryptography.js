@@ -461,7 +461,7 @@ function AESpsuedorandomPermutation
 
 }
 
-function messageAuthentication
+function authenticationScheme
 {
 
 } 
