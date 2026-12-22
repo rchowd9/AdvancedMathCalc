@@ -455,3 +455,8 @@ function psuedorandomPermutation
 {
 
 }
+
+function AESpsuedorandomPermutation
+{
+
+}
