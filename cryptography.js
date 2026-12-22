@@ -441,9 +441,25 @@ function RC4(data, key) {
     return output;
 }
 
-function psuedorandomFunction
-{
+async function psuedorandomFunction(key, input) {
+    if (!key) {
+        throw new Error("A valid HMAC key is required.");
+    }
 
+    const data = cryptoEncode(input);
+
+    const result = await crypto.subtle.sign(
+        "HMAC",
+        key,
+        data
+    );
+
+    return {
+        algorithm: "HMAC-SHA256",
+        output: cryptoBytesToHex(
+            new Uint8Array(result)
+        )
+    };
 }
 
 function randomizedCounterMode
