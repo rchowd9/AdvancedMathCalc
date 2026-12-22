@@ -636,12 +636,21 @@ async function authenticationScheme(
     };
 }
 
-function CBCMAC
-{
+function CBCMAC(message, key) {
+  // Ensure key is 16 bytes for AES
+  if (key.length !== 16) {
+    throw new Error('Key must be 16 bytes for AES');
+  }
 
-}
+  // Convert message to Buffer (pad to multiple of 16 bytes)
+  const msgBuffer = Buffer.from(message, 'utf8');
+  const blockSize = 16;
+  const padded = Buffer.concat([
+    msgBuffer,
+    Buffer.alloc(blockSize - (msgBuffer.length % blockSize))
+  ]);
 
 function MAC 
 {
-    
+
 }
