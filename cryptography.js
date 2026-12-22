@@ -635,3 +635,13 @@ async function authenticationScheme(
         authenticated: valid
     };
 }
+
+function CBCMAC
+{
+
+}
+
+function MAC 
+{
+    
+}
