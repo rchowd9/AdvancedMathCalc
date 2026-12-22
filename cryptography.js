@@ -462,10 +462,48 @@ async function psuedorandomFunction(key, input) {
     };
 }
 
-function randomizedCounterMode
-{
+async function randomizedCounterMode(message, key) {
+    if (!key) {
+        throw new Error("An AES-CTR key is required.");
+    }
 
+    const plaintext = cryptoEncode(message);
+
+    // Limit message length for this demonstration.
+    if (plaintext.length > 1048576) {
+        throw new Error("Maximum message size is 1 MiB.");
+    }
+
+    // 64-bit random nonce + 64-bit initial counter.
+    const nonce = new Uint8Array(8);
+
+    crypto.getRandomValues(nonce);
+
+    const counter = new Uint8Array(16);
+
+    counter.set(nonce, 0);
+
+    const ciphertext = await crypto.subtle.encrypt(
+        {
+            name: "AES-CTR",
+            counter,
+            length: 64
+        },
+        key,
+        plaintext
+    );
+
+    return {
+        algorithm: "AES-256-CTR",
+        nonce: cryptoBytesToHex(nonce),
+        ciphertext: cryptoBytesToHex(
+            new Uint8Array(ciphertext)
+        ),
+        authenticated: false
+    };
 }
+
+
 
 function psuedorandomPermutation
 {
