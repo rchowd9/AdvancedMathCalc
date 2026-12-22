@@ -443,5 +443,10 @@ function RC4(data, key) {
 
 function psuedorandomFunction
 {
-    
+
+}
+
+function randomizedCounterMode
+{
+
 }
