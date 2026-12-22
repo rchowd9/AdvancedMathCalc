@@ -440,3 +440,8 @@ function RC4(data, key) {
 
     return output;
 }
+
+function psuedorandomFunction
+{
+    
+}
