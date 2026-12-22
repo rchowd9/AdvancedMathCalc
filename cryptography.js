@@ -660,7 +660,9 @@ function CBCMAC(message, key) {
 }
 
 
-function MAC 
-{
-
+function MAC(message, key, algorithm) {
+  if (algorithm === 'CBCMAC') {
+    return CBCMAC(message, key);
+  }
+  // Add other MAC algorithms here
 }
