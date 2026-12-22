@@ -450,3 +450,8 @@ function randomizedCounterMode
 {
 
 }
+
+function psuedorandomPermutation
+{
+
+}
