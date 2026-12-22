@@ -650,6 +650,16 @@ function CBCMAC(message, key) {
     Buffer.alloc(blockSize - (msgBuffer.length % blockSize))
   ]);
 
+  // AES CBC with zero IV
+  const cipher = crypto.createCipheriv('aes-cbc', key, Buffer.alloc(16).fill(0));
+  let ciphertext = cipher.update(padded, 'binary', 'binary');
+  ciphertext = Buffer.concat([ciphertext, cipher.final('binary')]);
+
+  // Return last block as MAC
+  return ciphertext.slice(-blockSize).toString('hex');
+}
+
+
 function MAC 
 {
 
