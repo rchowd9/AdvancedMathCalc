@@ -897,3 +897,8 @@ function chernoffBound(mu, delta, numTrials) {
   let upperBound = Math.pow(Math.exp(delta) / Math.pow(1 + delta, 1 + delta), mu);
   return upperBound;
 }
+
+function fiestelPermutation
+{
+    
+}
