@@ -701,3 +701,8 @@ function oneWayPermutation
 {
 
 }
+
+function subsetSum
+{
+
+}
