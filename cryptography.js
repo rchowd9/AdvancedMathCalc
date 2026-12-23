@@ -900,5 +900,10 @@ function chernoffBound(mu, delta, numTrials) {
 
 function fiestelPermutation
 {
-    
+
+}
+
+function lubyRackoff
+{
+
 }
