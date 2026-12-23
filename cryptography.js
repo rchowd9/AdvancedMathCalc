@@ -706,3 +706,8 @@ function subsetSum()
 {
 
 }
+
+function hardCorePredicate()
+{
+
+}
