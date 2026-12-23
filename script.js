@@ -64,7 +64,8 @@ document.querySelectorAll('[data-kernel-preset]').forEach((button) => {
     plotMaxInput.value = button.dataset.max;
     plotTypeInput.value = 'function';
     plotModeInput.value = 'function';
-    plotScaleInput.value = 'linear';
+    plotScaleInput.value = button.dataset.yScale || 'linear';
+    plotXScaleInput.value = button.dataset.xScale || 'linear';
     updatePlotInputHint();
     plotFunction();
   });
@@ -1475,6 +1476,7 @@ function plotFunction() {
   const plotType = plotTypeInput.value;
   const pointCount = Number(plotPointsInput.value);
   const scale = plotScaleInput.value;
+  const xScale = plotXScaleInput ? plotXScaleInput.value : 'linear';
 
   const expressions = rawExpressions.filter(Boolean);
   const dataChart = plotType === 'scatter' || plotType === 'bar';
@@ -1498,9 +1500,9 @@ function plotFunction() {
     setPlotStatus('The start of the range must be less than its end.');
     return;
   }
-  if (!dataChart && (mode === 'area' || mode === 'parametric' || mode === 'polar') && scale === 'log') {
+  if (!dataChart && (mode === 'area' || mode === 'parametric' || mode === 'polar') && (scale === 'log' || xScale === 'log')) {
     clearPlot();
-    setPlotStatus('Area/parametric/polar modes require a linear y-scale.');
+    setPlotStatus('Area/parametric/polar modes require linear x and y scales.');
     return;
   }
   if (plotType === 'histogram' && (mode === 'parametric' || mode === 'polar')) {
@@ -1511,6 +1513,16 @@ function plotFunction() {
   if (plotType === 'bar' && scale === 'log') {
     clearPlot();
     setPlotStatus('Bar charts require a linear y-scale so zero and negative values remain visible.');
+    return;
+  }
+  if (plotType === 'bar' && xScale === 'log') {
+    clearPlot();
+    setPlotStatus('Bar charts require a linear x-scale because categories are not numeric logarithmic values.');
+    return;
+  }
+  if (!dataChart && xScale === 'log' && (lower <= 0 || upper <= 0)) {
+    clearPlot();
+    setPlotStatus('Logarithmic x-scale requires positive values for the full graph range.');
     return;
   }
 

@@ -413,6 +413,7 @@ function App() {
 
         <div className="kernel-presets" aria-label="Kernel graph presets">
           <span>Kernel graphs</span>
+          <button type="button" className="challenge-chip" data-kernel-preset="log-log" data-expression="x^2" data-min="1" data-max="100" data-x-scale="log" data-y-scale="log">Log-log plot</button>
           <button type="button" className="challenge-chip" data-kernel-preset="polynomial" data-expression="(x + 1)^2" data-min="-5" data-max="5">Polynomial</button>
           <button type="button" className="challenge-chip" data-kernel-preset="rbf" data-expression="exp(-x^2)" data-min="-5" data-max="5">Radial basis (RBF)</button>
           <button type="button" className="challenge-chip" data-kernel-preset="sigmoid" data-expression="tanh(x)" data-min="-5" data-max="5">Sigmoid</button>
