@@ -777,10 +777,19 @@ function encrypt(data, key) {
 }
 
 
-function oneWayFunc()
-{
-
+function oneWayFunc(input) {
+  // Example: simple hash-like transformation
+  let hash = 0;
+  for (let i = 0; i < input.length; i++) {
+    hash = (hash << 5) - hash + input.charCodeAt(i);
+    hash |= 0; // convert to 32-bit integer
+  }
+  return hash;
 }
+
+// Example usage:
+console.log(oneWayFunc("abc")); // some integer
+
 
 function oneWayPermutation()
 {
