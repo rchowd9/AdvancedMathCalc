@@ -807,10 +807,30 @@ function oneWayPermutation(arr) {
   return results;
 }
 
-function subsetSum()
-{
+function subsetSum(arr, target) {
+  const n = arr.length;
+  // dp[i][j] = true if sum j is possible using first i elements
+  const dp = Array(n + 1).fill(null).map(() => Array(target + 1).fill(false));
 
+  // Base case: sum 0 is always possible (empty subset)
+  for (let i = 0; i <= n; i++) dp[i][0] = true;
+
+  // Fill DP table
+  for (let i = 1; i <= n; i++) {
+    for (let j = 1; j <= target; j++) {
+      if (arr[i - 1] > j) {
+        dp[i][j] = dp[i - 1][j]; // cannot include arr[i-1]
+      } else {
+        dp[i][j] = dp[i - 1][j] || dp[i - 1][j - arr[i - 1]]; // include or exclude
+      }
+    }
+  }
+
+  return dp[n][target];
 }
+
+
+
 
 function hardCorePredicate()
 {
