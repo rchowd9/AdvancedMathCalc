@@ -681,10 +681,16 @@ async function encryptThenAuthenticate(data, key, salt) {
 }
 
 
-function encryptAndAuthenticate()
-{
-
+async function encryptAndAuthenticate(data, key, salt) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const encrypted = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', key: key, iv: iv },
+    data
+  );
+  // The ciphertext already includes authentication tag
+  return { ciphertext: encrypted, iv };
 }
+
 
 function AuthenticateThenEncrypt()
 {
