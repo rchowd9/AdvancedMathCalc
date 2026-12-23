@@ -669,5 +669,10 @@ function MAC(message, key, algorithm) {
 
 function encryptThenAuthenticate
 {
-    
+
+}
+
+function encryptAndAuthenticate
+{
+
 }
