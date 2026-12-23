@@ -667,42 +667,42 @@ function MAC(message, key, algorithm) {
   // Add other MAC algorithms here
 }
 
-function encryptThenAuthenticate
+function encryptThenAuthenticate()
 {
 
 }
 
-function encryptAndAuthenticate
+function encryptAndAuthenticate()
 {
 
 }
 
-function AuthenticateThenEncrypt
+function AuthenticateThenEncrypt()
 {
 
 }
 
-function collisionResistantHashFunction
+function collisionResistantHashFunction()
 {
 
 }
 
-function merkleDamgardTransform
+function merkleDamgardTransform()
 {
 
 }
 
-function oneWayFunc
+function oneWayFunc()
 {
 
 }
 
-function oneWayPermutation
+function oneWayPermutation()
 {
 
 }
 
-function subsetSum
+function subsetSum()
 {
 
 }
