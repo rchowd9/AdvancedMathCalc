@@ -676,3 +676,8 @@ function encryptAndAuthenticate
 {
 
 }
+
+function AuthenticateThenEncrypt
+{
+
+}
