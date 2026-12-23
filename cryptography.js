@@ -898,10 +898,37 @@ function chernoffBound(mu, delta, numTrials) {
   return upperBound;
 }
 
-function fiestelPermutation
-{
 
+function feistelPermutation(data, roundFunction, numRounds) {
+  // Convert input to an array of bytes (or bits)
+  let left = data.slice(0, Math.ceil(data.length / 2));
+  let right = data.slice(Math.ceil(data.length / 2));
+
+  for (let round = 0; round < numRounds; round++) {
+    // Apply round function to left half
+    let f = roundFunction(left, round); // your custom round function
+
+    // XOR with right half
+    let newRight = left.map((val, i) => val ^ f[i]);
+
+    // Swap halves
+    [left, right] = [right, newRight];
+  }
+
+  // Combine halves
+  return left.concat(right);
 }
+
+// Example round function: simple substitution
+function roundFunction(left, round) {
+  return left.map(val => (val + round) % 256);
+}
+
+// Example usage
+const data = [1, 2, 3, 4, 5, 6];
+const permuted = feistelPermutation(data, roundFunction, 3);
+console.log(permuted);
+
 
 function lubyRackoff
 {
