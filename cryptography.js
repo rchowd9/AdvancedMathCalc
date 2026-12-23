@@ -681,3 +681,8 @@ function AuthenticateThenEncrypt
 {
 
 }
+
+function collisionResistantHashFunction
+{
+
+}
