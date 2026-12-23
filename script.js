@@ -1540,6 +1540,9 @@ function plotFunction() {
         return { x, y };
       });
       if (!points.length) throw new Error('Enter at least one x, y coordinate pair.');
+      if (xScale === 'log' && points.some(({ x }) => x <= 0)) {
+        throw new Error('Logarithmic x-scale requires every scatterplot x value to be positive.');
+      }
       if (scale === 'log' && points.some(({ y }) => y <= 0)) {
         throw new Error('Logarithmic y-scale requires every scatterplot y value to be positive.');
       }
@@ -1558,11 +1561,11 @@ function plotFunction() {
         hovermode: 'closest',
         showlegend: false,
         shapes: referenceShapes,
-        xaxis: { title: 'x', gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
+        xaxis: { title: 'x', type: xScale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
         yaxis: { title: 'y', type: scale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
-        uirevision: `${plotExprInput.value}:${plotType}:${scale}`
+        uirevision: `${plotExprInput.value}:${plotType}:${xScale}:${scale}`
       }, { responsive: true, displaylogo: false, scrollZoom: true, modeBarButtonsToRemove: ['lasso2d', 'select2d'] });
-      setPlotStatus(`Scatterplot: ${points.length} data point(s).`);
+      setPlotStatus(`Scatterplot: ${points.length} data point(s), ${xScale} x-scale, ${scale} y-scale.`);
       state.xp += 15;
       saveGameState();
       updateGameHud();
@@ -1672,7 +1675,7 @@ function plotFunction() {
         showlegend: true,
         legend: { orientation: 'h', y: 1.12, x: 0 },
         shapes: referenceShapes,
-        xaxis: { title: 'x', gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
+        xaxis: { title: 'x', type: xScale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
         yaxis: { title: 'y', type: scale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
         uirevision: `${expressions.join(';')}:${variable}:${lower}:${upper}:${mode}:${pointCount}:${scale}`
       }, { responsive: true, displaylogo: false, scrollZoom: true, modeBarButtonsToRemove: ['lasso2d', 'select2d'] });
@@ -1724,7 +1727,7 @@ function plotFunction() {
         showlegend: true,
         legend: { orientation: 'h', y: 1.12, x: 0 },
         shapes: referenceShapes,
-        xaxis: { title: 'x', gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
+        xaxis: { title: 'x', type: xScale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
         yaxis: { title: 'y', type: scale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
         uirevision: `${expressions.join(';')}:${variable}:${lower}:${upper}:${mode}:${pointCount}:${scale}`
       }, { responsive: true, displaylogo: false, scrollZoom: true, modeBarButtonsToRemove: ['lasso2d', 'select2d'] });
@@ -1754,7 +1757,9 @@ function plotFunction() {
       const yValues = [];
 
       for (let index = 0; index < pointCount; index += 1) {
-        const x = lower + index * stepData;
+        const x = xScale === 'log'
+          ? lower * Math.pow(upper / lower, index / (pointCount - 1))
+          : lower + index * stepData;
         let y;
         try {
           y = compiled.evaluate({ [variable]: x });
@@ -1762,11 +1767,14 @@ function plotFunction() {
           y = NaN;
         }
         xValues.push(x);
-        yValues.push(typeof y === 'number' && Number.isFinite(y) ? y : null);
+        const finiteValue = typeof y === 'number' && Number.isFinite(y) ? y : null;
+        yValues.push(scale === 'log' && finiteValue !== null && finiteValue <= 0 ? null : finiteValue);
       }
 
       if (!yValues.some((value) => value !== null)) {
-        throw new Error(`No real values were found for ${expression} in this range.`);
+        throw new Error(scale === 'log'
+          ? `No positive real values were found for ${expression} in this range. Logarithmic y-scale requires positive outputs.`
+          : `No real values were found for ${expression} in this range.`);
       }
 
       const traceName = mode === 'derivative' ? `d/d${variable} (${expression})` : expression;
@@ -1855,9 +1863,9 @@ function plotFunction() {
       showlegend: true,
       legend: { orientation: 'h', y: 1.12, x: 0 },
       shapes: referenceShapes,
-      xaxis: { title: plotType === 'histogram' ? 'Function values' : variable, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
+      xaxis: { title: plotType === 'histogram' ? 'Function values' : variable, type: xScale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
       yaxis: { title: plotType === 'histogram' ? 'Frequency' : mode === 'derivative' ? `d/d${variable} (${graphTitle})` : graphTitle, type: scale, gridcolor: '#334155', zerolinecolor: '#64748b', showgrid: showAxes, zeroline: showAxes, showline: showAxes, showspikes: true, spikemode: 'across' },
-      uirevision: `${expressions.join(';')}:${variable}:${lower}:${upper}:${mode}:${plotType}:${pointCount}:${scale}`
+      uirevision: `${expressions.join(';')}:${variable}:${lower}:${upper}:${mode}:${plotType}:${pointCount}:${xScale}:${scale}`
     }, { responsive: true, displaylogo: false, scrollZoom: true, modeBarButtonsToRemove: ['lasso2d', 'select2d'] });
     const modeLabel = mode === 'derivative' ? 'Derivative' : mode === 'area' ? 'Area' : mode === 'parametric' ? 'Parametric' : mode === 'polar' ? 'Polar' : 'Function';
     const interceptNote = scale === 'log' ? '; intercept markers require linear y-scale' : '';
@@ -1868,7 +1876,7 @@ function plotFunction() {
     const rootSummary = plotType === 'function'
       ? `; ${rootCount} ${mode === 'derivative' ? 'stationary point(s)' : 'x-intercept(s)'} detected${interceptNote}`
       : '';
-    setPlotStatus(`${plotTypeLabel}: ${graphSummary}, ${scale} y-scale${rootSummary} over [${lower}, ${upper}].`);
+    setPlotStatus(`${plotTypeLabel}: ${graphSummary}, ${xScale} x-scale, ${scale} y-scale${rootSummary} over [${lower}, ${upper}].`);
     if (plotInsightsEl) {
       plotInsightsEl.textContent = curveSummaries.map((summary) => {
         const maxima = summary.maxima.length

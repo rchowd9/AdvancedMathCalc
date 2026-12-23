@@ -666,3 +666,8 @@ function MAC(message, key, algorithm) {
   }
   // Add other MAC algorithms here
 }
+
+function encryptThenAuthenticate
+{
+    
+}
