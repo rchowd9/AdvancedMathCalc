@@ -711,3 +711,8 @@ function hardCorePredicate()
 {
 
 }
+
+function goldreichLevin()
+{
+
+}
