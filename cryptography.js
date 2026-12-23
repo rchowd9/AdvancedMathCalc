@@ -667,10 +667,19 @@ function MAC(message, key, algorithm) {
   // Add other MAC algorithms here
 }
 
-function encryptThenAuthenticate()
-{
+async function encryptThenAuthenticate(data, key, salt) {
+  // Step 1: Encrypt
+  const encrypted = await crypto.subtle.encrypt(
+    { name: 'AES-GCM', key: key, iv: salt },
+    data
+  );
 
+  // Step 2: Authenticate (e.g., sign the ciphertext)
+  const signature = await crypto.subtle.sign('RSA-PSS', privateKey, encrypted);
+
+  return { ciphertext: encrypted, signature };
 }
+
 
 function encryptAndAuthenticate()
 {
