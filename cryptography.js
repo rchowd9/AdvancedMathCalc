@@ -686,3 +686,8 @@ function collisionResistantHashFunction
 {
 
 }
+
+function merkleDamgardTransform
+{
+
+}
