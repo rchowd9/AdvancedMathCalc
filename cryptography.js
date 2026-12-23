@@ -841,10 +841,51 @@ function hardCorePredicate(num) {
 }
 
 
-function goldreichLevin()
-{
+function goldreichLevin(f, delta, numQueries) {
+  // f: oracle function {-1,1}^n -> {-1,1}
+  // delta: threshold for "heavy" Fourier coefficients
+  // numQueries: number of random queries allowed
 
+  let heavySets = [];
+
+  // Initialize with the root bucket (all subsets)
+  let buckets = [new Set()]; // each bucket is a set of subsets
+
+  while (buckets.length > 0) {
+    let bucket = buckets.pop();
+    if (bucket.size <= 1) continue;
+
+    // Split into two sub-buckets
+    let B0 = new Set();
+    let B1 = new Set();
+    for (let s of bucket) {
+      if (s.has(bucket[0])) B1.add(s);
+      else B0.add(s);
+    }
+
+    // Estimate weight of each sub-bucket
+    let w0 = estimateWeight(f, B0, delta);
+    let w1 = estimateWeight(f, B1, delta);
+
+    if (w0 >= (delta * delta) / 2) heavySets.push(...B0);
+    if (w1 >= (delta * delta) / 2) heavySets.push(...B1);
+
+    buckets.push(B0, B1);
+  }
+
+  return heavySets;
 }
+
+function estimateWeight(f, subset, delta) {
+  // Sample random x in {-1,1}^n and compute Fourier weight estimate
+  let sum = 0;
+  for (let i = 0; i < delta / 4; i++) {
+    let x = randomBitString();
+    sum += f(x) * productOfBits(x, subset);
+  }
+  return sum / (delta / 4);
+}
+
 
 function chernoffBound(mu, delta, numTrials) {
   // mu: expected value of the sum
