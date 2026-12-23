@@ -930,7 +930,29 @@ const permuted = feistelPermutation(data, roundFunction, 3);
 console.log(permuted);
 
 
-function lubyRackoff
-{
+function lubyRackoffEncrypt(plaintext, roundKeys) {
+    if (plaintext.length % 2 !== 0) {
+        throw new Error("Plaintext length must be even.");
+    }
+    if (roundKeys.length < 4) {
+        throw new Error("Need at least 4 round keys for Luby–Rackoff.");
+    }
 
+    let left = plaintext.slice(0, plaintext.length / 2);
+    let right = plaintext.slice(plaintext.length / 2);
+
+    // 4 rounds
+    for (let i = 0; i < 4; i++) {
+        const f = roundFunction(right, roundKeys[i]);
+        const newLeft = Buffer.alloc(left.length);
+        for (let j = 0; j < left.length; j++) {
+            newLeft[j] = left[j] ^ f[j]; // XOR
+        }
+        // Swap halves
+        left = right;
+        right = newLeft;
+    }
+
+    // Final swap to match Feistel output
+    return Buffer.concat([left, right]);
 }
