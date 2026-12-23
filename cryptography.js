@@ -846,7 +846,13 @@ function goldreichLevin()
 
 }
 
-function chernoffBound()
-{
+function chernoffBound(mu, delta, numTrials) {
+  // mu: expected value of the sum
+  // delta: allowed multiplicative deviation
+  // numTrials: number of independent Bernoulli trials
 
+  // Chernoff bound for upper tail:
+  // P(X >= (1+delta)mu) <= (e^{delta} / (1+delta)^{1+delta})^mu
+  let upperBound = Math.pow(Math.exp(delta) / Math.pow(1 + delta, 1 + delta), mu);
+  return upperBound;
 }
