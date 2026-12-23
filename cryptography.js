@@ -691,3 +691,8 @@ function merkleDamgardTransform
 {
 
 }
+
+function oneWay
+{
+
+}
