@@ -692,20 +692,90 @@ async function encryptAndAuthenticate(data, key, salt) {
 }
 
 
-function AuthenticateThenEncrypt()
-{
+// 1. AuthenticateThenEncrypt
+// Assumes we have a secure key and a hash function
+function AuthenticateThenEncrypt(data, key) {
+  // Step 1: Compute a collision‑resistant hash of the data
+  const hash = collisionResistantHashFunction(data);
 
+  // Step 2: Authenticate by combining hash with a MAC (e.g., HMAC)
+  const mac = hmac(key, hash); // hypothetical HMAC function
+
+  // Step 3: Encrypt the data (e.g., AES‑GCM)
+  const encrypted = encrypt(data, key); // hypothetical encryption function
+
+  // Return both the encrypted data and the authentication tag
+  return {
+    ciphertext: encrypted,
+    tag: mac
+  };
 }
 
-function collisionResistantHashFunction()
-{
-
+// 2. Collision‑Resistant Hash Function
+// In practice, use a standard hash like SHA‑256
+function collisionResistantHashFunction(message) {
+  // Example: using Web Crypto API
+  return crypto.subtle.digest('SHA-256', new TextEncoder().encode(message));
 }
 
-function merkleDamgardTransform()
-{
+// 3. Merkle‑Damgård Transform (conceptual)
+// This is a generic block‑processing scheme; in JS we simulate it
+function merkleDamgardTransform(compressionFunction, message, blockLength) {
+  // Pad message to multiple of blockLength
+  const padded = padMessage(message, blockLength);
 
+  // Split into blocks
+  const blocks = splitIntoBlocks(padded, blockLength);
+
+  // Initialize with IV
+  let state = iv; // fixed initial vector
+
+  // Iteratively apply compression function
+  for (let i = 0; i < blocks.length; i++) {
+    state = compressionFunction(state, blocks[i]);
+  }
+
+  // Return final hash
+  return state;
 }
+
+// Helper: pad message to block length
+function padMessage(message, blockLength) {
+  const len = message.length;
+  const paddingLen = blockLength - (len % blockLength);
+  return message + Array(paddingLen).fill(0).join('');
+}
+
+// Helper: split into blocks
+function splitIntoBlocks(message, blockLength) {
+  const blocks = [];
+  for (let i = 0; i < message.length; i += blockLength) {
+    blocks.push(message.slice(i, i + blockLength));
+  }
+  return blocks;
+}
+
+// Example compression function (must be collision‑resistant)
+function compressionFunction(state, block) {
+  // In real use, this would be a cryptographic compression function
+  return crypto.subtle.digest('SHA‑256', new TextEncoder().encode(state + block));
+}
+
+// Example IV
+const iv = new Uint8Array(32).fill(0);
+
+// Example HMAC (hypothetical)
+function hmac(key, data) {
+  // In real use, use Web Crypto API's subtle.hmac
+  return crypto.subtle.digest('SHA‑256', new TextEncoder().encode(data));
+}
+
+// Example encryption (hypothetical)
+function encrypt(data, key) {
+  // In real use, use Web Crypto API's subtle.encrypt
+  return crypto.subtle.encrypt({ name: 'AES-GCM', key: key }, new TextEncoder().encode(data));
+}
+
 
 function oneWayFunc()
 {
