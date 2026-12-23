@@ -791,9 +791,20 @@ function oneWayFunc(input) {
 console.log(oneWayFunc("abc")); // some integer
 
 
-function oneWayPermutation()
-{
-
+function oneWayPermutation(arr) {
+  const results = [];
+  function permute(current, remaining) {
+    if (remaining.length === 0) {
+      results.push([...current]);
+      return;
+    }
+    for (let i = 0; i < remaining.length; i++) {
+      const [first, ...rest] = remaining;
+      permute(current.concat(first), rest);
+    }
+  }
+  permute([], arr);
+  return results;
 }
 
 function subsetSum()
