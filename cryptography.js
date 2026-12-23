@@ -692,7 +692,12 @@ function merkleDamgardTransform
 
 }
 
-function oneWay
+function oneWayFunc
+{
+
+}
+
+function oneWayPermutation
 {
 
 }
