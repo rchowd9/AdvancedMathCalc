@@ -28,6 +28,7 @@ const plotModeInput = document.getElementById('plotMode');
 const plotTypeInput = document.getElementById('plotType');
 const plotPointsInput = document.getElementById('plotPoints');
 const plotScaleInput = document.getElementById('plotScale');
+const plotXScaleInput = document.getElementById('plotXScale');
 const plotReferenceLinesInput = document.getElementById('plotReferenceLines');
 const plotGridToggleInput = document.getElementById('plotGridToggle');
 const plotInsightsEl = document.getElementById('plotInsights');

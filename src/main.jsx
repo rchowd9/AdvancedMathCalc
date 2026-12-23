@@ -393,6 +393,13 @@ function App() {
               <option value="log">Logarithmic</option>
             </select>
           </label>
+          <label>
+            X scale
+            <select id="plotXScale" defaultValue="linear">
+              <option value="linear">Linear</option>
+              <option value="log">Logarithmic</option>
+            </select>
+          </label>
           <label className="inline-field">
             <input id="plotGridToggle" type="checkbox" defaultChecked />
             Show axes and guides
