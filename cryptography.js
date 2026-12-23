@@ -716,3 +716,8 @@ function goldreichLevin()
 {
 
 }
+
+function chernoffBound()
+{
+
+}
