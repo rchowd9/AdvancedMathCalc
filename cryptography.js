@@ -986,10 +986,40 @@ function decisionDiffieHellman(myPrivateKey, peerPublicKey) {
   return sharedSecret;
 }
 
-function elGamalEncryption()
-{
+function elGamalEncryption(message, publicKey, privateKey) {
+  // publicKey = { p, g, y }, privateKey = { x }
+  const { p, g, y } = publicKey;
+  const { x } = privateKey;
 
+  // Convert message to number (simple example: ASCII sum)
+  const m = message.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % (p - 1);
+
+  // Random k
+  const k = Math.floor(Math.random() * (p - 1)) + 1;
+
+  // Compute a = g^k mod p
+  const a = modPow(g, k, p);
+
+  // Compute b = y^k mod p
+  const b = modPow(y, k, p);
+
+  // Compute c = m + k*x mod (p-1)
+  const c = (m + k * x) % (p - 1);
+
+  return { a, b, c };
 }
+
+function modPow(base, exp, mod) {
+  let result = 1;
+  base = base % mod;
+  while (exp > 0) {
+    if (exp & 1) result = (result * base) % mod;
+    exp >>= 1;
+    base = (base * base) % mod;
+  }
+  return result;
+}
+
 
 function hybridEncryption()
 {
