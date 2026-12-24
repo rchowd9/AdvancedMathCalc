@@ -1021,10 +1021,23 @@ function modPow(base, exp, mod) {
 }
 
 
-function hybridEncryption()
-{
+function hybridEncryption(message, publicKey, aesKey, rsaPrivateKey) {
+  // 1. Encrypt message with AES
+  const aesCipher = new CryptoJS.AES(aesKey, CryptoJS.mode.CBC, CryptoJS.pad.Pkcs7);
+  const aesCiphertext = aesCipher.encrypt(message).toString();
 
+  // 2. Encrypt AES key with RSA public key
+  const rsa = new RSA({ entropy: 'random' });
+  const rsaPublicKey = rsa.generateKeyPair();
+  const rsaCiphertext = rsa.encrypt(rsaPublicKey, aesKey);
+
+  // Return both ciphertexts
+  return {
+    aesCiphertext,
+    rsaCiphertext
+  };
 }
+
 
 function RSA()
 {
