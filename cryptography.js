@@ -996,3 +996,8 @@ function oneTimeSignature()
 {
 
 }
+
+function randomOracleModel()
+{
+
+}
