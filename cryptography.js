@@ -1051,10 +1051,38 @@ function RSA(message, publicKey) {
 }
 
 
-function trapdoorPermutation()
-{
+function trapdoorPermutation() {
+  // Generate two large primes (demo only)
+  function prime(n) {
+    if (n < 2) return false;
+    for (let i = 2; i <= Math.sqrt(n); i++) if (n % i === 0) return false;
+    return true;
+  }
+  let p = 17, q = 19; // small primes for demo
+  let n = p * q;
+  let phi = (p - 1) * (q - 1);
+  let e = 3; // public exponent
+  let d = 13; // private exponent (trapdoor)
 
+  // Public key
+  let pk = { n, e };
+  // Secret key
+  let sk = { p, q, d };
+
+  return {
+    publicKey: pk,
+    privateKey: sk,
+    encrypt: (msg) => {
+      let m = msg % n;
+      return Math.pow(m, e, n);
+    },
+    decrypt: (c) => {
+      let m = Math.pow(c, d, n);
+      return m;
+    }
+  };
 }
+
 
 function signatureScheme()
 {
