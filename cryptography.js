@@ -981,3 +981,8 @@ function RSA()
 {
 
 }
+
+function trapdoorPermutation()
+{
+
+}
