@@ -966,3 +966,8 @@ function decisionDiffieHellman()
 {
 
 }
+
+function elGamalEncryption()
+{
+
+}
