@@ -986,3 +986,13 @@ function trapdoorPermutation()
 {
 
 }
+
+function signatureScheme()
+{
+
+}
+
+function oneTimeSignature()
+{
+
+}
