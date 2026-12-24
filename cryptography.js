@@ -1039,10 +1039,17 @@ function hybridEncryption(message, publicKey, aesKey, rsaPrivateKey) {
 }
 
 
-function RSA()
-{
+function RSA(message, publicKey) {
+  const { n, e } = publicKey;
+  // Convert message to number (simple example)
+  const m = message.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % n;
 
+  // Encrypt: c = m^e mod n
+  const c = modPow(m, e, n);
+
+  return c;
 }
+
 
 function trapdoorPermutation()
 {
