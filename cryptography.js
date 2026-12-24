@@ -957,9 +957,24 @@ function lubyRackoffEncrypt(plaintext, roundKeys) {
     return Buffer.concat([left, right]);
 }
 
-function publicKeyEncryption()
-{
+function publicKeyEncryption(message, peerPublicKey) {
+  // Generate a random private key
+  const privateKey = crypto.generateKeyPairSync('x25519');
+  const dh = crypto.diffieHellman({
+    privateKey: privateKey.privateKey,
+    publicKey: peerPublicKey
+  });
+  const sharedSecret = dh.generateSecret();
 
+  // Derive an AES key from the shared secret
+  const aesKey = Buffer.from(crypto.hkdfSync('sha256', sharedSecret, Buffer.alloc(32), 'app v1 key', 32));
+
+  // Encrypt with AES-GCM
+  const cipher = crypto.createCipheriv('aes-256-gcm', aesKey, Buffer.alloc(16));
+  const encrypted = cipher.update(message, 'utf8', 'hex') + cipher.final('hex');
+  const tag = cipher.getAuthTag();
+
+  return { encrypted, tag };
 }
 
 function decisionDiffieHellman()
