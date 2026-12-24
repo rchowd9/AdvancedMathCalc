@@ -977,9 +977,13 @@ function publicKeyEncryption(message, peerPublicKey) {
   return { encrypted, tag };
 }
 
-function decisionDiffieHellman()
-{
-
+function decisionDiffieHellman(myPrivateKey, peerPublicKey) {
+  const dh = crypto.diffieHellman({
+    privateKey: myPrivateKey,
+    publicKey: peerPublicKey
+  });
+  const sharedSecret = dh.generateSecret();
+  return sharedSecret;
 }
 
 function elGamalEncryption()
