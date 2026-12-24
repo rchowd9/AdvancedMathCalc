@@ -1106,9 +1106,34 @@ function signatureScheme() {
 }
 
 
-function oneTimeSignature()
-{
+function oneTimeSignature() {
+  const m = 2; // number of bits per message
+  const n = 128; // hash output bits (demo)
+  const secretKey = Array.from({ length: 2 * m }, () =>
+    Array.from({ length: n }, () => Math.random() > 0.5 ? 1 : 0)
+  );
+  const publicKey = secretKey.map(row =>
+    row.map(bit => (bit ? 1 : 0) * 2 ** (n - 1 - bit))
+  );
 
+  return {
+    secretKey,
+    publicKey,
+    sign: (msg) => {
+      let sig = [];
+      for (let i = 0; i < m; i++) {
+        let bit = msg[i];
+        sig.push(secretKey[i][bit]);
+      }
+      return sig;
+    },
+    verify: (msg, sig) => {
+      for (let i = 0; i < m; i++) {
+        if (sig[i] !== secretKey[i][msg[i]]) return false;
+      }
+      return true;
+    }
+  };
 }
 
 function randomOracleModel()
