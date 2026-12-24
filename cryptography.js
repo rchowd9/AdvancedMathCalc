@@ -1136,7 +1136,21 @@ function oneTimeSignature() {
   };
 }
 
-function randomOracleModel()
-{
+function randomOracleModel() {
+  // Internal storage: key -> value
+  const oracleTable = new Map();
 
+  return {
+    // Query the oracle
+    query: function(input) {
+      // If input already in table, return stored value
+      if (oracleTable.has(input)) {
+        return oracleTable.get(input);
+      }
+      // Otherwise, generate a random output and store it
+      const output = crypto.getRandomValues(new Uint8Array(32))[0]; // 32-byte random number
+      oracleTable.set(input, output);
+      return output;
+    }
+  };
 }
