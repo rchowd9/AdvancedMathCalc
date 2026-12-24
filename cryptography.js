@@ -961,3 +961,8 @@ function publicKeyEncryption()
 {
 
 }
+
+function decisionDiffieHellman()
+{
+
+}
