@@ -1084,10 +1084,27 @@ function trapdoorPermutation() {
 }
 
 
-function signatureScheme()
-{
+function signatureScheme() {
+  let p = 17, q = 19, n = p * q;
+  let phi = (p - 1) * (q - 1);
+  let e = 3, d = 13;
+  let pk = { n, e };
+  let sk = { d };
 
+  return {
+    publicKey: pk,
+    privateKey: sk,
+    sign: (msg) => {
+      let m = msg % n;
+      return Math.pow(m, d, n);
+    },
+    verify: (msg, sig) => {
+      let m = Math.pow(sig, e, n);
+      return m === msg;
+    }
+  };
 }
+
 
 function oneTimeSignature()
 {
