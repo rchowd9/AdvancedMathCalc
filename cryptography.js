@@ -956,3 +956,8 @@ function lubyRackoffEncrypt(plaintext, roundKeys) {
     // Final swap to match Feistel output
     return Buffer.concat([left, right]);
 }
+
+function publicKeyEncryption()
+{
+
+}
