@@ -971,3 +971,8 @@ function elGamalEncryption()
 {
 
 }
+
+function hybridEncryption()
+{
+
+}
