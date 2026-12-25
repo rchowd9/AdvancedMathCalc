@@ -1199,10 +1199,36 @@ export async function zeroKnowledgeProof(secret, publicCommitment) {
 }
 
 
-function identificationScheme
-{
-    
+export async function identificationScheme(secret, publicCommitment, message, nonce) {
+  // Step 1: Zero‑knowledge proof of identity
+  const zkp = await zeroKnowledgeProof(secret, publicCommitment);
+
+  // Step 2: Derive encryption key from secret (e.g., via hash)
+  const key = await crypto.subtle.importKey(
+    'raw',
+    Buffer.from(secret),
+    'PBKDF2',
+    false,
+    ['deriveKey'],
+    { name: 'PBKDF2', salt: Buffer.from(publicCommitment), iterations: 100000, hash: 'SHA-256' }
+  );
+  const encKey = await crypto.subtle.deriveKey(
+    { name: 'PBKDF2', salt: Buffer.from(nonce), iterations: 100000, hash: 'SHA-256' },
+    key,
+    { name: 'ChaCha20', length: 256 },
+    false,
+    ['encrypt']
+  );
+
+  // Step 3: Encrypt message
+  const ciphertext = await crypto.subtle.encrypt(
+    { name: 'ChaCha20', key: encKey },
+    message
+  );
+
+  return { ciphertext, zkp };
 }
+
 
 function NonIsomorphismProtocol
 {
