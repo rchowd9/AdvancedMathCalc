@@ -1174,3 +1174,8 @@ function NonIsomorphismProtocol
 {
     
 }
+
+function honestVerifierPerfectZero
+{
+    
+}
