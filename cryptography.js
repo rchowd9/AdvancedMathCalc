@@ -1325,9 +1325,15 @@ function proofOfKnowledge(claim, proof, challenge) {
   return { verified: verified, message: verified ? 'Proof of knowledge valid' : 'Proof invalid' };
 }
 
-function commitmentScheme
-{
-    
+// Example: commitmentScheme
+// In a real crypto context, this would implement a commitment protocol.
+function commitmentScheme(message, salt) {
+  // Placeholder: in real use, hash message + salt
+  const hash = message + salt;
+  return {
+    commitment: hash,
+    salt: salt
+  };
 }
 
 function threeColoring
