@@ -1154,3 +1154,8 @@ function randomOracleModel() {
     }
   };
 }
+
+function CCAEncryption
+{
+    
+}
