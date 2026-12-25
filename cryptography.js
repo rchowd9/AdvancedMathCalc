@@ -1170,7 +1170,7 @@ function identificationScheme
     
 }
 
-function graphNonIsomorphismProtocol
+function NonIsomorphismProtocol
 {
     
 }
