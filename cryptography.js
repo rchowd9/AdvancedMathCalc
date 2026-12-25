@@ -1194,3 +1194,8 @@ function commitmentScheme
 {
     
 }
+
+function 3Coloring
+{
+    
+}
