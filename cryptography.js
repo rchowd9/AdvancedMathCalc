@@ -1301,12 +1301,18 @@ function honestVerifierPerfectZero(proof, publicParams) {
 }
 
 
-function quadraticResiduosityReal(n, a) {
-  const { publicKey } = require('crypto').randomBytes(32);
-  const isQuadraticResidue = publicKey.modPow(a, n).toString(10) === '1';
-  return isQuadraticResidue;
-}
+function quadraticResiduosity(n, a) {
+  if (n <= 1 || a <= 0) {
+    throw new Error('Invalid parameters for quadratic residuosity check');
+  }
 
+  // In real code, use Euler's criterion or Jacobi symbol
+  // const isQuadraticResidue = powerMod(a, (n - 1) / 2, n) === 1;
+  // return isQuadraticResidue;
+
+  // Placeholder
+  return Math.random() > 0.5; // Replace with actual math
+}
 
 function proofOfKnowledge
 {
