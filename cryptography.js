@@ -1343,7 +1343,7 @@ function threeColoring(graph) {
   return colors;
 }
 
-function simulability
-{
-    
+function simulability(process, conditions) {
+  // Placeholder: return true if simulatable, else false
+  return process.length > 0 && conditions.includes("allowed");
 }
