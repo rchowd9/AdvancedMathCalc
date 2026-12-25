@@ -1293,10 +1293,12 @@ function honestVerifierPerfectZero
     
 }
 
-function quadraticresiduosity
-{
-    
+function quadraticResiduosityReal(n, a) {
+  const { publicKey } = require('crypto').randomBytes(32);
+  const isQuadraticResidue = publicKey.modPow(a, n).toString(10) === '1';
+  return isQuadraticResidue;
 }
+
 
 function proofOfKnowledge
 {
