@@ -1314,9 +1314,15 @@ function quadraticResiduosity(n, a) {
   return Math.random() > 0.5; // Replace with actual math
 }
 
-function proofOfKnowledge
-{
-    
+function proofOfKnowledge(claim, proof, challenge) {
+  if (!claim || !proof || !challenge) {
+    throw new Error('Missing claim, proof, or challenge');
+  }
+
+  // Simulate PoK verification (replace with actual protocol logic)
+  const verified = verifyProofOfKnowledge(claim, proof, challenge);
+
+  return { verified: verified, message: verified ? 'Proof of knowledge valid' : 'Proof invalid' };
 }
 
 function commitmentScheme
