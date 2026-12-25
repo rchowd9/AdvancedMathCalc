@@ -1184,3 +1184,8 @@ function quadraticresiduosity
 {
     
 }
+
+function proofOfKnowledge
+{
+    
+}
