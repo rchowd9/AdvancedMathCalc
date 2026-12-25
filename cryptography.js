@@ -1155,10 +1155,27 @@ function randomOracleModel() {
   };
 }
 
-function CCAEncryption
-{
-    
+import { chacha20 } from '@noble/ciphers/chacha';
+import { ProofOfEncryption } from '@prifilabs/zk-toolbox'; // hypothetical ZK library
+
+export async function CCAEncryption(plaintext, encryptionKey, nonce) {
+  // Step 1: Encrypt with ChaCha20
+  const ciphertext = chacha20.encrypt(plaintext, encryptionKey, nonce);
+
+  // Step 2: Prepare ZK proof inputs
+  // Public: nonce, ciphertext
+  // Private: plaintext, encryptionKey
+  // ZK proof asserts: ciphertext = E(key, nonce, plaintext)
+
+  // In a real system, you'd call the ZK proof generator here
+  // const proof = await ProofOfEncryption.create({
+  //   public: { nonce, ciphertext },
+  //   private: { plaintext, encryptionKey }
+  // });
+
+  return { ciphertext, proof };
 }
+
 
 function zeroKnowledgeProof
 {
