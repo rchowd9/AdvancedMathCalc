@@ -1179,3 +1179,8 @@ function honestVerifierPerfectZero
 {
     
 }
+
+function quadraticresiduosity
+{
+    
+}
