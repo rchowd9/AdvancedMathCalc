@@ -1177,10 +1177,27 @@ export async function CCAEncryption(plaintext, encryptionKey, nonce) {
 }
 
 
-function zeroKnowledgeProof
-{
-    
+import { snarkjs } from 'snarkjs';
+
+export async function zeroKnowledgeProof(secret, publicCommitment) {
+  // Define a Circom circuit in auth.circom:
+  //   input secret (private), input commitment (public)
+  //   assert: hash(secret) == commitment
+
+  // Compile and setup (done once in dev)
+  const { r1cs, wasm, zkey } = await snarkjs.compile('auth.circom', {
+    r1cs: true, wasm: true, zkey: true
+  });
+
+  // Generate proof
+  const { proof } = await snarkjs.groth16.prove(r1cs, wasm, zkey, {
+    secret,
+    commitment
+  });
+
+  return proof;
 }
+
 
 function identificationScheme
 {
