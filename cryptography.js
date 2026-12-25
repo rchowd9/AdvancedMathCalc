@@ -1189,3 +1189,8 @@ function proofOfKnowledge
 {
     
 }
+
+function commitmentScheme
+{
+    
+}
