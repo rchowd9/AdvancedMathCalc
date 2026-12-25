@@ -1159,3 +1159,8 @@ function CCAEncryption
 {
     
 }
+
+function zeroKnowledgeProof
+{
+    
+}
