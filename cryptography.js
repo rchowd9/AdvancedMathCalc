@@ -1164,3 +1164,8 @@ function zeroKnowledgeProof
 {
     
 }
+
+function identificationScheme
+{
+    
+}
