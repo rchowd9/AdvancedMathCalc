@@ -87,7 +87,7 @@ export function caesarCipher(text, shift) {
   return output;
 }
 
-export function quadraticResiduosity(n, a) {
+export function quadraticResidue(a, n) {
   if (!Number.isSafeInteger(n) || n <= 1 || !Number.isSafeInteger(a)) {
     throw new Error("Use quadraticResidue(a, n) with integers and n > 1.");
   }
@@ -100,7 +100,9 @@ export function quadraticResiduosity(n, a) {
   return { residue, modulus: n, roots, isQuadraticResidue: roots.length > 0 };
 }
 
-export const quadraticResidue = quadraticResiduosity;
+export function quadraticResiduosity(n, a) {
+  return quadraticResidue(a, n);
+}
 
 export async function sha256(message) {
   if (typeof message !== "string") {
@@ -372,7 +374,7 @@ export function solveCryptography(expression) {
   }
   if (canonicalName === "quadraticresidue") {
     if (args.length !== 2) throw new Error("Use quadraticResidue(a, n).");
-    return formatResult(canonicalName, args, quadraticResiduosity(args[1], args[0]));
+    return formatResult(canonicalName, args, quadraticResidue(args[0], args[1]));
   }
   if (canonicalName === "sha256") {
     if (args.length !== 1) throw new Error("Use sha256(text).");

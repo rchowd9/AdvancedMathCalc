@@ -21,6 +21,7 @@ import { STATISTICS_MODE_NAMES, solveStatistics } from '../statistics.js';
 import { DIFFERENTIAL_EQUATION_MODE_NAMES, solveDifferentialEquation } from '../differentialEquations.js';
 import { GENETICS_FORMULAS, solveGenetics } from '../genetics.js';
 import { STOCHASTIC_MODE_NAMES, solveStochasticExpression } from '../stochasticProcess.js';
+import { CRYPTOGRAPHY_MODE_NAMES, solveCryptography } from '../cryptography.js';
 import * as computerScienceFunctions from '../computerSci.js';
 import * as binaryFunctions from '../binary.js';
 import '../style.css';
@@ -52,6 +53,8 @@ window.GENETICS_FORMULAS = GENETICS_FORMULAS;
 window.solveGenetics = solveGenetics;
 window.STOCHASTIC_MODE_NAMES = STOCHASTIC_MODE_NAMES;
 window.solveStochasticProcess = solveStochasticExpression;
+window.CRYPTOGRAPHY_MODE_NAMES = CRYPTOGRAPHY_MODE_NAMES;
+window.solveCryptography = solveCryptography;
 window.COMPUTER_SCIENCE_FUNCTIONS = computerScienceFunctions;
 window.BINARY_FUNCTIONS = binaryFunctions;
 window.COMPUTER_SCIENCE_EXPLANATIONS = computerScienceFunctions.COMPUTER_SCIENCE_EXPLANATIONS;
@@ -213,6 +216,9 @@ function App() {
           <button className="challenge-chip" data-expression="combinations(6, 3)" type="button">Combinatorics</button>
           <button className="challenge-chip" data-expression="master_theorem(2, 2, n^2)" type="button">Master theorem</button>
           <button className="challenge-chip" data-expression="binary_to_decimal(1011)" type="button">Binary conversion</button>
+          <button className="challenge-chip" data-expression="caesarCipher('Meet me at noon', 3)" type="button">Caesar cipher</button>
+          <button className="challenge-chip" data-expression="modularExponentiation(7, 128, 13)" type="button">Cryptographic modular power</button>
+          <button className="challenge-chip" data-expression="sha256('Brain Boost Lab')" type="button">SHA-256 hash</button>
           <button className="challenge-chip" data-expression="volumeOfRevolution(x^2, x, 0, 2)" type="button">Solid of revolution</button>
           <button className="challenge-chip" data-expression="totient(36)" type="button">Euler totient</button>
           <button className="challenge-chip" data-expression="modularExponentiation(7, 128, 13)" type="button">Modular power</button>

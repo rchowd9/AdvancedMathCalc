@@ -107,7 +107,7 @@ challengeButtons.forEach((button) => {
   });
 });
 
-evalBtn.addEventListener('click', () => {
+evalBtn.addEventListener('click', async () => {
   const expr = exprInput.value.trim();
   if (!expr) {
     resultEl.textContent = 'Please enter an expression.';
@@ -234,6 +234,13 @@ evalBtn.addEventListener('click', () => {
     }
 
     const subjectModeMatch = expr.match(/^([a-zA-Z]\w*)\(/);
+    if (subjectModeMatch && window.CRYPTOGRAPHY_MODE_NAMES?.has(subjectModeMatch[1].toLowerCase())) {
+      solvedMessage = await window.solveCryptography(expr);
+      awardProgress(40, 'Cryptography problem solved!', 'cryptography');
+      resultEl.textContent = solvedMessage;
+      return;
+    }
+
     if (subjectModeMatch && window.NUMBER_THEORY_MODE_NAMES?.has(subjectModeMatch[1].toLowerCase())) {
       solvedMessage = window.solveNumberTheory(expr);
       awardProgress(40, 'Number theory solved!', 'numbertheory');
